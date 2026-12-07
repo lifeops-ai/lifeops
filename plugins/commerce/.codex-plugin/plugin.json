@@ -1,0 +1,27 @@
+{
+  "name": "commerce",
+  "version": "0.1.0",
+  "description": "Make every purchase count. Evidence-based product research and verified deal hunting for household purchases.",
+  "author": {
+    "name": "LifeOps household"
+  },
+  "keywords": [
+    "shopping",
+    "product-research",
+    "deals",
+    "household"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Commerce",
+    "shortDescription": "Make every purchase count",
+    "longDescription": "Commerce bundles the Worthwhile skill: independent-evidence product research, a user-approved shortlist, then verified deal hunting that separates guaranteed cash due from conditional savings. Read-only: it never places orders.",
+    "developerName": "LifeOps household",
+    "category": "Lifestyle",
+    "capabilities": [],
+    "defaultPrompt": [
+      "I want to buy a robot vacuum.",
+      "Find the best price for this exact model; skip research."
+    ]
+  }
+}

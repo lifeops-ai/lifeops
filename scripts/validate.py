@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""Structural checks for the LifeOps repo. Stdlib only. Exit 1 on any problem.
+
+Checks: Agent Skills frontmatter, relative Markdown links, JSON manifests and
+marketplace sources, registry table completeness, secret patterns, and that no
+private household data files are tracked.
+"""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+SECRET_RES = [
+    re.compile(p) for p in (
+        r"gh[pousr]_[A-Za-z0-9]{30,}",          # GitHub tokens
+        r"github_pat_[A-Za-z0-9_]{40,}",
+        r"sk-[A-Za-z0-9_-]{20,}",               # OpenAI / Anthropic style keys
+        r"fc-[a-f0-9]{24,}",                    # Firecrawl keys
+        r"AKIA[0-9A-Z]{16}",                    # AWS access key id
+        r"xox[abpr]-[A-Za-z0-9-]{10,}",         # Slack
+        r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
+        r"\b(?:\d[ -]?){15,16}\b(?=.*(?:card|visa|amex|mastercard))",
+    )
+]
+PRIVATE_NAME_RES = [re.compile(p) for p in (
+    r"(^|/)\.env(\.|$)", r"(^|/)preferences\.md$", r"(^|/)cases/", r"(^|/)\.lifeops/", r"\.zip$", r"(^|/)\.remember/",
+)]
+
+
+def parse_frontmatter(text):
+    """Minimal YAML subset: top-level 'key: value' and one nested mapping level."""
+    if not text.startswith("---\n"):
+        raise ValueError("missing opening --- frontmatter fence")
+    end = text.find("\n---\n", 4)
+    if end < 0:
+        raise ValueError("missing closing --- frontmatter fence")
+    data, parent = {}, None
+    for line in text[4:end].splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        m = re.match(r"^(\s*)([A-Za-z0-9_-]+):\s*(.*)$", line)
+        if not m:
+            raise ValueError(f"unparseable frontmatter line: {line!r}")
+        indent, key, value = m.groups()
+        value = value.strip().strip('"').strip("'")
+        if indent:
+            if parent is None or not isinstance(data.get(parent), dict):
+                raise ValueError(f"nested key without parent mapping: {key}")
+            data[parent][key] = value
+        elif value == "":
+            data[key], parent = {}, key
+        else:
+            data[key], parent = value, None
+    return data
+
+
+def check_skill(skill_dir):
+    problems = []
+    md = skill_dir / "SKILL.md"
+    if not md.is_file():
+        return [f"{skill_dir}: SKILL.md missing"]
+    text = md.read_text(encoding="utf-8")
+    try:
+        fm = parse_frontmatter(text)
+    except ValueError as e:
+        return [f"{md}: {e}"]
+    name, desc = fm.get("name", ""), fm.get("description", "")
+    if not (1 <= len(name) <= 64 and NAME_RE.match(name)):
+        problems.append(f"{md}: invalid name {name!r}")
+    if name != skill_dir.name:
+        problems.append(f"{md}: name {name!r} must match directory {skill_dir.name!r}")
+    if not (1 <= len(desc) <= 1024):
+        problems.append(f"{md}: description must be 1-1024 chars (got {len(desc)})")
+    if "compatibility" in fm and not (1 <= len(fm["compatibility"]) <= 500):
+        problems.append(f"{md}: compatibility must be 1-500 chars")
+    if "metadata" in fm and not isinstance(fm["metadata"], dict):
+        problems.append(f"{md}: metadata must be a mapping")
+    if text.count("\n") > 500:
+        problems.append(f"{md}: over 500 lines; move detail to references/")
+    return problems
+
+
+def check_links(md_files):
+    problems = []
+    for md in md_files:
+        text = re.sub(r"```.*?```", "", md.read_text(encoding="utf-8"), flags=re.S)
+        for target in re.findall(r"\]\(([^)\s]+)\)", text):
+            if re.match(r"^(https?:|mailto:|#)", target):
+                continue
+            path = (md.parent / target.split("#")[0]).resolve()
+            if not path.exists():
+                problems.append(f"{md.relative_to(ROOT)}: broken link {target}")
+    return problems
+
+
+def check_json():
+    problems = []
+    for jf in ROOT.glob("**/*.json"):
+        if ".git" in jf.parts:
+            continue
+        try:
+            json.loads(jf.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            problems.append(f"{jf.relative_to(ROOT)}: invalid JSON: {e}")
+    if problems:
+        return problems
+    claude_mp = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
+    codex_mp = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
+    for key in ("name", "owner", "plugins"):
+        if key not in claude_mp:
+            problems.append(f".claude-plugin/marketplace.json: missing {key}")
+    claude_names = {p["name"] for p in claude_mp.get("plugins", [])}
+    codex_names = {p["name"] for p in codex_mp.get("plugins", [])}
+    if claude_names != codex_names:
+        problems.append(f"marketplaces list different plugins: {claude_names} vs {codex_names}")
+    if claude_mp.get("name") != codex_mp.get("name"):
+        problems.append("marketplace names differ between Claude and Codex catalogs")
+    versions = set()
+    for entry in claude_mp.get("plugins", []):
+        src = entry["source"]
+        if not (isinstance(src, str) and src.startswith("./") and (ROOT / src).is_dir()):
+            problems.append(f"claude marketplace: bad source for {entry['name']}: {src}")
+            continue
+        if "version" in entry:
+            versions.add(entry["version"])
+        for manifest in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
+            mf = ROOT / src / manifest
+            if not mf.is_file():
+                problems.append(f"{src}: missing {manifest}")
+                continue
+            m = json.loads(mf.read_text())
+            if m.get("name") != entry["name"]:
+                problems.append(f"{mf.relative_to(ROOT)}: name != marketplace entry")
+            versions.add(m.get("version"))
+        codex = json.loads((ROOT / src / ".codex-plugin/plugin.json").read_text())
+        ui = codex.get("interface", {})
+        for field, limit in (("displayName", 30), ("shortDescription", 30)):
+            if not (0 < len(ui.get(field, "")) <= limit):
+                problems.append(f"{src}/.codex-plugin/plugin.json: interface.{field} must be 1-{limit} chars")
+        skills_dir = ROOT / src / "skills"
+        for skill in sorted(p for p in skills_dir.iterdir() if p.is_dir()):
+            problems += check_skill(skill)
+            fm = parse_frontmatter((skill / "SKILL.md").read_text())
+            versions.add(fm.get("metadata", {}).get("version"))
+    for entry in codex_mp.get("plugins", []):
+        path = entry.get("source", {}).get("path", "")
+        if not (path.startswith("./") and (ROOT / path).is_dir()):
+            problems.append(f"codex marketplace: bad source path for {entry['name']}: {path}")
+        for key in ("policy", "category"):
+            if key not in entry:
+                problems.append(f"codex marketplace: {entry['name']} missing {key}")
+    versions.discard(None)
+    if len(versions) > 1:
+        problems.append(f"version mismatch across manifests/skill metadata: {sorted(versions)}")
+    return problems
+
+
+def table_rows(text, header_start):
+    """Rows of the first Markdown table whose header begins with header_start."""
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith(header_start):
+            header = [c.strip() for c in line.strip("|").split("|")]
+            rows = []
+            for row in lines[i + 2:]:
+                if not row.startswith("|"):
+                    break
+                rows.append([c.strip() for c in re.split(r"(?<!\\)\|", row.strip().strip("|"))])
+            return header, rows
+    return None, []
+
+
+def check_registries(skill_dir):
+    problems = []
+    for fname, header_start in (("trusted-sources.md", "| Category | Source |"),
+                                ("retailers.md", "| Type | Retailer |")):
+        f = skill_dir / "references" / fname
+        header, rows = table_rows(f.read_text(encoding="utf-8"), header_start)
+        if not header:
+            problems.append(f"{fname}: registry table not found")
+            continue
+        if not rows:
+            problems.append(f"{fname}: registry table is empty")
+        for row in rows:
+            if len(row) != len(header) or any(not c for c in row):
+                problems.append(f"{fname}: incomplete row {row[:2]}")
+            if not re.search(r"\d{4}-\d{2}-\d{2}|n/a", row[-1]):
+                problems.append(f"{fname}: row {row[:2]} lacks a verification date")
+    return problems
+
+
+def tracked_files():
+    try:
+        out = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout
+        return [ROOT / f for f in out.splitlines()]
+    except (OSError, subprocess.CalledProcessError):
+        return [p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts]
+
+
+def check_secrets_and_privacy(files):
+    problems = []
+    for f in files:
+        rel = f.relative_to(ROOT).as_posix()
+        if any(r.search(rel) for r in PRIVATE_NAME_RES) and not rel.startswith("tests/fixtures/"):
+            problems.append(f"{rel}: private-data or secret file would be committed")
+        if not f.is_file() or f.stat().st_size > 2_000_000:
+            continue
+        try:
+            text = f.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        if rel.startswith("tests/fixtures/") or rel == "scripts/validate.py":
+            continue  # fixtures hold deliberate fake secrets; this file holds the patterns
+        for r in SECRET_RES:
+            if r.search(text):
+                problems.append(f"{rel}: matches secret pattern {r.pattern[:30]}")
+    return problems
+
+
+def main():
+    files = tracked_files()
+    md_files = [f for f in files if f.suffix == ".md" and f.is_file()]
+    skill_dir = ROOT / "plugins/commerce/skills/worthwhile"
+    problems = check_json() + check_links(md_files) + check_registries(skill_dir) \
+        + check_secrets_and_privacy(files)
+    for p in problems:
+        print(f"FAIL {p}")
+    print(f"{'FAILED' if problems else 'OK'}: {len(problems)} problem(s), {len(files)} files checked")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

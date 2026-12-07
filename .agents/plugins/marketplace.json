@@ -1,0 +1,20 @@
+{
+  "name": "lifeops",
+  "interface": {
+    "displayName": "LifeOps"
+  },
+  "plugins": [
+    {
+      "name": "commerce",
+      "source": {
+        "source": "local",
+        "path": "./plugins/commerce"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Lifestyle"
+    }
+  ]
+}

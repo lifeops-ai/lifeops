@@ -1,0 +1,26 @@
+# Session/hook state
+.remember/
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Private household data (keep outside the repo; these are belt-and-braces)
+.lifeops/
+cases/
+preferences.md
+**/preferences.md
+!**/preferences.example.md
+purchase-records/
+
+# Browser state, caches, build output
+browser-state/
+.cache/
+__pycache__/
+.pytest_cache/
+dist/
+*.zip
+.DS_Store

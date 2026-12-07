@@ -1,0 +1,49 @@
+# Compatibility
+
+Last verified: **2026-12-07**. "Tested" means exercised on this machine (Linux, Claude Code 2.1.332, Codex CLI 0.171.0). "Documented" means the vendor docs describe it but it was not run here. Re-check after vendor updates; these products change often.
+
+## Matrix
+
+| Client | Install path | Status | Notes |
+|---|---|---|---|
+| Claude Code CLI | Plugin marketplace (local path) | **Tested** | `claude plugin validate` passes (marketplace and plugin, `--strict`); install, discovery (`commerce:worthwhile`) and 6 behaviour scenarios run headless. |
+| Claude Code CLI | Plugin marketplace (private GitHub) | See [Private GitHub](#private-github-marketplace) | Uses your git credentials. |
+| Claude Code desktop (Code tab), VS Code | Same settings as CLI | Documented | Plugin browser under **+** in the prompt box. |
+| Claude Code on the web (claude.ai/code) | Add plugin to claude.ai account | Documented, untested | Cloud sessions ignore local settings. |
+| claude.ai chat (web, desktop, mobile) | Upload plugin zip or skill zip | Documented, untested | `scripts/package.py` builds both archives. Needs code execution + Skills enabled. |
+| Codex CLI | `codex plugin marketplace add` + `codex plugin add` | **Tested** | Install, discovery (`commerce:worthwhile`) and 6 behaviour scenarios run headless with `codex exec`. |
+| Codex / ChatGPT desktop app | Local or Git marketplace | Documented, untested | Desktop reads `.agents/plugins/marketplace.json` and `.claude-plugin/marketplace.json`. |
+| Codex IDE extension | Manual skill install | Documented | IDE extension does not support plugins; standalone skills work. |
+| ChatGPT web / mobile / Work | Plugin directory or workspace publish | Not supported for this private repo | Workspace publishing needs a workspace admin; no documented private-GitHub path for personal accounts. |
+| Any Agent Skills client | Copy or symlink `skills/worthwhile` | Documented | Fallback; see installation.md. |
+| Firecrawl MCP (optional) | Hosted HTTP MCP or npx | Documented, untested | No key used during implementation. Local MCP is not reachable from cloud clients. |
+
+Cross-device and cross-account sync is **not** provided by anything here: each person installs in each harness and each cloud account they use. Preferences and purchase records do not sync between harnesses.
+
+## Private GitHub marketplace
+
+Neither CLI stores a GitHub token. Both run `git` with the machine's credentials (`gh auth setup-git` or an SSH key). Claude Code docs: `GITHUB_TOKEN` in the environment alone does not authenticate background updates. Codex docs do not say how private repos authenticate. Result of the live test on this machine: see [tests/RESULTS.md](../tests/RESULTS.md).
+
+## Packaging decisions (and why)
+
+| Decision | Reason |
+|---|---|
+| One canonical skill at `plugins/commerce/skills/worthwhile/` | Both Claude Code and Codex discover `skills/<name>/SKILL.md` under the plugin root. No duplication. |
+| Codex uses `.codex-plugin/plugin.json` (compatibility layout) | Matches the bootstrap layout; OpenAI documents it as supported. OpenAI now *recommends* a portable root `plugin.json` ("Agent Plugins" schema); adopting it is a possible later migration (see Known issues). |
+| Codex `interface` without `composerIcon`/`logo` | The submission reference lists them as required for directory submission; local install works without them (tested). Not submitting publicly. |
+| No `license` / LICENSE | Private household repo. `claude plugin validate` notes the plugin *directory* would refuse it; that does not affect installation. |
+| No `.mcp.json` in the plugin | Optional integrations stay optional and keyless installs stay clean. |
+| Frontmatter `metadata.version` | Agent Skills allows string metadata; kept in lockstep with manifests by `scripts/validate.py`. |
+
+## Sources (fetched 2026-12-07)
+
+- Agent Skills specification: <https://agentskills.io/specification>; best practices: <https://agentskills.io/skill-creation/best-practices>; validator: <https://github.com/agentskills/agentskills/tree/main/skills-ref>
+- OpenAI plugins: <https://developers.openai.com/plugins/build/plugins>; manifest reference: <https://developers.openai.com/plugins/deploy/submission>; skills: <https://developers.openai.com/plugins/build/skills> (Codex skills page now at <https://learn.chatgpt.com/docs/build-skills>); plugins overview: <https://learn.chatgpt.com/docs/plugins>; help: <https://help.openai.com/en/articles/20001256-plugins-in-chatgpt>
+- Claude Code plugins: <https://code.claude.com/docs/en/plugins> (now /plugins/overview), marketplaces: <https://code.claude.com/docs/en/plugin-marketplaces> (now /plugins/create-marketplace), manifest reference: <https://code.claude.com/docs/en/plugins/manifest-reference>, marketplace reference: <https://code.claude.com/docs/en/plugins/marketplace-reference>, private hosting: <https://code.claude.com/docs/en/plugins/host-marketplace>, skills: <https://code.claude.com/docs/en/skills>; claude.ai plugins: <https://claude.com/docs/plugins/overview>; claude.ai skills upload: <https://support.claude.com/en/articles/12512198-how-to-create-custom-skills>
+- Firecrawl MCP: <https://github.com/firecrawl/firecrawl-mcp-server>, <https://docs.firecrawl.dev/mcp-server>, pricing <https://www.firecrawl.dev/pricing>
+
+## Known issues
+
+- Behaviour smoke tests are LLM-graded and non-deterministic; a scenario can flip between runs. Treat one failure as a prompt to read the transcript, not as proof of a regression.
+- Live research and deal hunting quality (real web retrieval) was **not** tested by the automated suite; it runs without web tools on purpose.
+- `skills-ref validate` (the Agent Skills reference validator, labelled demo-only) was not run; see [tests/RESULTS.md](../tests/RESULTS.md).

@@ -1,0 +1,115 @@
+# Installation, invocation, update and removal
+
+Verified on 2026-12-07 with Claude Code 2.1.332 and Codex CLI 0.171.0 on Linux. Everything else below is from the official docs and is **untested** unless marked tested. See [compatibility.md](compatibility.md) for the full matrix and sources.
+
+The repository is the marketplace. Its catalogs are:
+
+- `.claude-plugin/marketplace.json` (Claude Code; Codex and the ChatGPT desktop app can also read it)
+- `.agents/plugins/marketplace.json` (Codex; preferred by Codex when both exist — tested)
+
+Replace `OWNER` below with the GitHub account that hosts the private repo (`karthicraghupathi` for this household's copy).
+
+## Prerequisite: Git access to the private repo
+
+Both CLIs fetch Git marketplaces with your machine's own Git credentials. Neither has a token field.
+
+```bash
+gh auth login          # each person uses their own GitHub account
+gh auth setup-git      # lets git (and therefore Claude Code / Codex) use it over HTTPS
+```
+
+SSH also works if your key loads without a passphrase prompt and github.com is in `known_hosts`. Setting `GITHUB_TOKEN` alone does **not** authenticate Claude Code's background marketplace updates; it only works through a credential helper such as gh's.
+
+## Claude Code (CLI; desktop Code tab and VS Code use the same settings)
+
+```bash
+# From GitHub (private repo, needs the prerequisite above)
+claude plugin marketplace add OWNER/lifeops
+claude plugin install commerce@lifeops
+
+# Or from a local clone (tested)
+claude plugin marketplace add /path/to/lifeops
+claude plugin install commerce@lifeops
+```
+
+Inside a session the same commands exist as `/plugin marketplace add OWNER/lifeops` and `/plugin install commerce@lifeops`. Start a new session (or run `/reload-plugins`) after installing.
+
+**Invoke:** `/commerce:worthwhile I want to buy a robot vacuum`, or just describe the purchase; the skill triggers from its description (tested headless with `claude -p`).
+
+**Update:** third-party marketplaces do not auto-update by default.
+
+```bash
+claude plugin marketplace update lifeops
+claude plugin update commerce@lifeops
+```
+
+The plugin pins `version` in its manifest, so you receive changes only when the version string changes (see [contributing.md](contributing.md)). Auto-update can be turned on per marketplace in `/plugin` → Marketplaces.
+
+**Uninstall:** `claude plugin uninstall commerce@lifeops`, then optionally `claude plugin marketplace remove lifeops` (removing the marketplace also uninstalls its plugins).
+
+## Codex CLI (tested) and the ChatGPT desktop app (untested)
+
+```bash
+codex plugin marketplace add OWNER/lifeops          # or: codex plugin marketplace add /path/to/lifeops
+codex plugin add commerce@lifeops
+```
+
+Inside Codex you can also browse with `/plugins` and install from the **LifeOps** tab. Start a new session after installing.
+
+**Invoke:** describe the purchase and let it trigger implicitly (tested), or in the CLI type `$` (or run `/skills`) and pick `commerce:worthwhile` from the list; in the ChatGPT desktop app use the `@` picker. The exact typed form for a plugin skill was not verified; Codex lists it as `commerce:worthwhile`.
+
+**Update:** `codex plugin marketplace upgrade lifeops`. Codex caches the plugin under `~/.codex/plugins/cache/lifeops/commerce/<version>/`; with an unchanged version number, refresh it with `codex plugin remove commerce@lifeops && codex plugin add commerce@lifeops` (tested).
+
+**Uninstall:** `codex plugin remove commerce@lifeops`, then `codex plugin marketplace remove lifeops`.
+
+The Codex IDE extension does not support plugins (per OpenAI docs); use the manual skill install below.
+
+## claude.ai (web, desktop, mobile chat) and Claude Code on the web — untested
+
+Cloud sessions do **not** read your local Claude Code settings. Each person adds the plugin to their own claude.ai account:
+
+1. Build archives: `python3 scripts/package.py` → `dist/commerce-plugin-<ver>.zip` and `dist/worthwhile-skill-<ver>.zip`.
+2. Plugin: <https://claude.ai/customize/plugins> → **Add** → **Upload plugin** → the commerce zip. (Or **Add marketplace**; private-repo access from claude.ai is untested.)
+3. Skill only: <https://claude.ai/customize/skills> → **+** → **Create skill** → **Upload a skill** → the worthwhile zip. Requires "Code execution and file creation" and Skills enabled (Team/Enterprise: an admin enables them).
+
+Uploads are snapshots: re-upload after each release.
+
+## ChatGPT (web, mobile, Work) — untested
+
+ChatGPT plugins in web and mobile come from the plugin directory or a workspace admin. Publishing a plugin to a workspace requires a workspace admin; a personal (local) marketplace appears only in the desktop app. There is no documented path for a private GitHub marketplace on a personal ChatGPT account. Use Codex or the ChatGPT desktop app, or treat ChatGPT web/mobile as unsupported for now.
+
+## Manual skill install (fallback for any Agent Skills client)
+
+The skill is a plain folder. Symlink it so updates follow `git pull`:
+
+```bash
+git clone git@github.com:OWNER/lifeops.git ~/src/lifeops
+# Codex / other Agent Skills clients
+mkdir -p ~/.agents/skills && ln -s ~/src/lifeops/plugins/commerce/skills/worthwhile ~/.agents/skills/worthwhile
+# Claude Code (without the plugin)
+mkdir -p ~/.claude/skills && ln -s ~/src/lifeops/plugins/commerce/skills/worthwhile ~/.claude/skills/worthwhile
+```
+
+Do not install both the plugin and the manual copy in the same harness: you would get two skills with the same name.
+
+## Optional: Firecrawl (web retrieval fallback)
+
+Worthwhile works with native search and fetch alone. Firecrawl helps with JavaScript-heavy or bot-protected pages. It is a third-party service: the URLs and queries you send go to Firecrawl. Free plan: 1,000 credits/month, no card (pricing page, 2026-12-07); scrape costs 1 credit per page, search 2 credits per 10 results. Each person uses their own account and key.
+
+Hosted server (no local process). Never put a key in the URL; use a header or OAuth:
+
+```bash
+# Claude Code, OAuth (browser sign-in on first use)
+claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp-oauth
+
+# Claude Code, API key header. Note: the shell expands the variable, so the key is
+# written into your Claude Code user config (~/.claude.json). Prefer OAuth above.
+claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp \
+  --header "Authorization: Bearer $FIRECRAWL_API_KEY"
+
+# Codex: hosted server; the key is read from the environment variable at runtime,
+# not stored in ~/.codex/config.toml
+codex mcp add firecrawl --url https://mcp.firecrawl.dev/v2/mcp --bearer-token-env-var FIRECRAWL_API_KEY
+```
+
+The endpoint URLs come from the Firecrawl docs and the flags from `claude mcp add --help` / `codex mcp add --help` (Claude Code 2.1.332, Codex 0.171.0). The commands were **not executed** during implementation (no key was used). The plugin deliberately ships no `.mcp.json`: an MCP server inside the plugin would start for everyone who installs it and would need a key. Local MCP servers are not reachable from cloud clients.

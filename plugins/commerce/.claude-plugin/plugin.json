@@ -1,0 +1,15 @@
+{
+  "name": "commerce",
+  "displayName": "Commerce",
+  "version": "0.1.0",
+  "description": "Make every purchase count. Evidence-based product research and verified deal hunting for household purchases.",
+  "author": {
+    "name": "LifeOps household"
+  },
+  "keywords": [
+    "shopping",
+    "product-research",
+    "deals",
+    "household"
+  ]
+}
