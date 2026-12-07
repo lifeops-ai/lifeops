@@ -23,7 +23,7 @@ SSH also works if your key loads without a passphrase prompt and github.com is i
 ## Claude Code (CLI; desktop Code tab and VS Code use the same settings)
 
 ```bash
-# From GitHub (private repo, needs the prerequisite above)
+# From GitHub (private repo; tested over SSH — Claude Code probes SSH first, then HTTPS)
 claude plugin marketplace add OWNER/lifeops
 claude plugin install commerce@lifeops
 
@@ -50,7 +50,9 @@ The plugin pins `version` in its manifest, so you receive changes only when the 
 ## Codex CLI (tested) and the ChatGPT desktop app (untested)
 
 ```bash
-codex plugin marketplace add OWNER/lifeops          # or: codex plugin marketplace add /path/to/lifeops
+codex plugin marketplace add git@github.com:OWNER/lifeops.git   # SSH (tested with the private repo)
+# or: codex plugin marketplace add OWNER/lifeops   (HTTPS; needs `gh auth setup-git`, else "could not read Username")
+# or: codex plugin marketplace add /path/to/lifeops
 codex plugin add commerce@lifeops
 ```
 

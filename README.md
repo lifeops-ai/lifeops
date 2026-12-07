@@ -31,7 +31,7 @@ claude plugin install commerce@lifeops
 Codex:
 
 ```bash
-codex plugin marketplace add karthicraghupathi/lifeops
+codex plugin marketplace add git@github.com:karthicraghupathi/lifeops.git   # SSH; the owner/repo form uses HTTPS and needs `gh auth setup-git`
 codex plugin add commerce@lifeops
 ```
 

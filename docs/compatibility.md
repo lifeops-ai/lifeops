@@ -7,7 +7,8 @@ Last verified: **2026-12-07**. "Tested" means exercised on this machine (Linux, 
 | Client | Install path | Status | Notes |
 |---|---|---|---|
 | Claude Code CLI | Plugin marketplace (local path) | **Tested** | `claude plugin validate` passes (marketplace and plugin, `--strict`); install, discovery (`commerce:worthwhile`) and 6 behaviour scenarios run headless. |
-| Claude Code CLI | Plugin marketplace (private GitHub) | See [Private GitHub](#private-github-marketplace) | Uses your git credentials. |
+| Claude Code CLI | Plugin marketplace (private GitHub) | **Tested** | `claude plugin marketplace add OWNER/lifeops` over SSH; install and discovery pass. |
+| Codex CLI | Git marketplace (private GitHub) | **Tested** (SSH URL) | `git@github.com:OWNER/lifeops.git` works. `OWNER/lifeops` (HTTPS) fails without a git credential helper. |
 | Claude Code desktop (Code tab), VS Code | Same settings as CLI | Documented | Plugin browser under **+** in the prompt box. |
 | Claude Code on the web (claude.ai/code) | Add plugin to claude.ai account | Documented, untested | Cloud sessions ignore local settings. |
 | claude.ai chat (web, desktop, mobile) | Upload plugin zip or skill zip | Documented, untested | `scripts/package.py` builds both archives. Needs code execution + Skills enabled. |
@@ -22,7 +23,7 @@ Cross-device and cross-account sync is **not** provided by anything here: each p
 
 ## Private GitHub marketplace
 
-Neither CLI stores a GitHub token. Both run `git` with the machine's credentials (`gh auth setup-git` or an SSH key). Claude Code docs: `GITHUB_TOKEN` in the environment alone does not authenticate background updates. Codex docs do not say how private repos authenticate. Result of the live test on this machine: see [tests/RESULTS.md](../tests/RESULTS.md).
+Neither CLI stores a GitHub token. Both run `git` with the machine's credentials (`gh auth setup-git` or an SSH key). Claude Code docs: `GITHUB_TOKEN` in the environment alone does not authenticate background updates. Codex docs do not say how private repos authenticate. Live test on this machine (2026-12-07, private repo `karthicraghupathi/lifeops`): Claude Code `OWNER/repo` succeeded (it uses SSH when `ssh -T git@github.com` works). Codex `OWNER/repo` cloned over HTTPS and failed with `could not read Username` (no credential helper configured); the SSH URL succeeded. Details: [tests/RESULTS.md](../tests/RESULTS.md).
 
 ## Packaging decisions (and why)
 

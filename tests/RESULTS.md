@@ -12,6 +12,9 @@ Environment: Linux; Claude Code 2.1.332; Codex CLI 0.171.0. Plugin installed fro
 | `claude plugin validate plugins/commerce --strict` | Pass. Directory-submission notes only: no LICENSE, no icon (intentional, see compatibility.md) |
 | `codex plugin marketplace add` + `codex plugin add commerce@lifeops` | Pass; Codex reads `.agents/plugins/marketplace.json` |
 | `claude plugin marketplace add` + `claude plugin install commerce@lifeops` | Pass |
+| Private GitHub install, Claude Code (`claude plugin marketplace add karthicraghupathi/lifeops`) | Pass (SSH); install + discovery OK |
+| Private GitHub install, Codex (`owner/repo`, HTTPS) | Fail: `could not read Username` without a git credential helper |
+| Private GitHub install, Codex (`git@github.com:…/lifeops.git`) | Pass; install + discovery OK |
 | Skill discovery, `claude -p` | Pass: lists `commerce:worthwhile` |
 | Skill discovery, `codex exec` | Pass: lists `commerce:worthwhile` |
 | `python3 scripts/package.py` | Pass: skill zip (13 files, `worthwhile/` at root) and plugin zip (16 files) |

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Docs: record the private-GitHub install results. Codex needs the SSH URL, or `gh auth setup-git` for HTTPS.
+
 ## 0.1.0 — 2026-12-07
 
 This is the first version. It is structurally validated and smoke-tested. It has not yet been used for a real purchase.
