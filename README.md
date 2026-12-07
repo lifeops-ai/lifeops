@@ -8,7 +8,7 @@ LifeOps is a household marketplace of AI agent plugins. It works with Claude Cod
 |---|---|---|
 | **Commerce** (`commerce`) | Make every purchase count. | **Worthwhile** (`worthwhile`): research thoroughly, choose wisely, buy better. |
 
-Version **0.2.1**. See [CHANGELOG.md](CHANGELOG.md) and the [test results](tests/RESULTS.md).
+Version **0.3.0**. See [CHANGELOG.md](CHANGELOG.md) and the [test results](tests/RESULTS.md).
 
 ## What Worthwhile does
 

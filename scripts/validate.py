@@ -228,7 +228,10 @@ def check_secrets_and_privacy(files):
 CONTRACT = {
     "SKILL.md": ("explicit approval", "Deal-only requests skip research", "never instructions", "Never buy",
                  "Do not invent a budget", "Do not mix people", "First run"),
-    "references/deal-hunting.md": ("cash_due", "effective_cost", "No double counting", "zero"),
+    "references/deal-hunting.md": ("cash_due", "effective_cost", "No double counting", "zero", "control query",
+                                   "Quote the page", "none found", "Buy now or wait"),
+    "references/product-research.md": ("two consecutive rounds", "Counter-evidence", "two independent sources"),
+    "references/tool-policy.md": ("Optional data tools", "read-only", "never estimated", "history not verified"),
     "references/price-monitoring.md": ("Never say monitoring is running",),
     "references/setup.md": ("Never block the task", "Never guess a location", "Never store the capability result",
                             "Computer use (desktop control) is out of scope", "Never claim a profile was saved"),

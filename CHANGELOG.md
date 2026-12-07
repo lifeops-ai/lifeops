@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — 2026-12-07
+
+Ideas adapted (in our own words) from community shopping skills, reviewed read-only on 2026-12-07.
+
+- **Research:** search four candidate pools and stop after two consecutive rounds with nothing new; a counter-evidence pass (faults, failures, recalls, a better alternative) before the shortlist, reporting "none found" rather than "safe"; the top pick needs two independent sources on the same variant, and store listings are never a spec source.
+- **Deals:** a control query before calling a retailer "not carried"; a final verification pass that quotes the page text for each presented offer and drops links that redirect; aggregator prices stay "reported" until seen on the retailer page; seller-risk and recall checks on the exact unit offered; a "Buy now or wait" recommendation with its evidence.
+- **Optional data tools:** RTINGS (`rtings-mcp`) for test data and Keepa (`keepa-mcp`, paid key) for Amazon price history, detected each session, read-only, never bundled, with fallbacks. ShopSavvy only if the user connects it. Install notes in docs/installation.md (untested).
+- New `optional-tools-absent` behaviour scenario; the validator checks the new rule phrases.
+
 ## 0.2.1 — 2026-12-07
 
 - Docs: replace the spouse-onboarding section with plain claude.ai steps. claude.ai can add the marketplace straight from GitHub and keep it updated. Nobody needs repo access to use the plugin.

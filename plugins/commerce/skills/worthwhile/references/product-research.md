@@ -35,26 +35,35 @@ Look for: competitors the authorities omitted, new generations, discontinued mod
 - Verify specs against the manufacturer's spec sheet or manual. Label each spec as **measured** (independent test), **claimed** (manufacturer) or **reported** (owner).
 - Model numbers vary by retailer, size and region. Record the exact variant each piece of evidence covers.
 
-## 5. Retrieval
+## 5. Candidate breadth and stop rule
+
+Build candidates from four pools: the same price band; the same brand one tier up and down; a cheaper alternative to the premium pick; refurbished or used where sensible. Research is done when two consecutive rounds of searching add no new valid candidate.
+
+## 6. Retrieval
 
 Use native search and fetch first; then browser or Firecrawl if configured and if ordinary retrieval fails. See [tool-policy.md](tool-policy.md). Respect paywalls and logins. If you could not read a source, list it as inaccessible. Do not summarize a page you did not read.
 
-## 6. Reconcile
+## 7. Reconcile
 
 Compare professional findings, owner experience and competing models. When sources disagree, say who says what, explain likely causes (test conditions, firmware version, sample variation, variant differences) and how it affects the ranking. List evidence gaps.
 
-## 7. Rank
+## 8. Counter-evidence pass
 
-Use [scoring-methodology.md](scoring-methodology.md). Hard constraints filter first. State the weights. Score quality separately from value. Explain why each candidate earns its position, and its main limitation.
+Before presenting the shortlist, look on purpose for what could rule each model out: common faults, failure reports, bad reviews and recalls. Also look for a better alternative to the top pick. Scale it: brief for cheap items, full for expensive ones. Report what you found with links. If nothing turns up, write "none found" and name where you looked. Never write "safe".
 
-## 8. Present
+## 9. Rank
+
+Use [scoring-methodology.md](scoring-methodology.md). Hard constraints filter first. State the weights. Score quality separately from value. The top recommendation needs two independent sources on the same variant. Store listings are never a source for specs. Explain why each candidate earns its position, and its main limitation.
+
+## 10. Present
 
 1. One-paragraph answer: best overall, best value, and when you would choose something else.
 2. Comparison table ([../assets/product-comparison.md](../assets/product-comparison.md)).
 3. Source-by-source findings with links and dates.
-4. Trade-offs in practical terms.
-5. Coverage report: sources read, sources inaccessible, assumptions.
-6. Only the questions that would change the ranking.
-7. Next step: "Tell me which models to shortlist, or ask follow-ups."
+4. Risks and counter-evidence for each shortlisted model.
+5. Trade-offs in practical terms.
+6. Coverage report: sources read, sources inaccessible, assumptions.
+7. Only the questions that would change the ranking.
+8. Next step: "Tell me which models to shortlist, or ask follow-ups."
 
 Create or update the purchase record ([../assets/purchase-record.md](../assets/purchase-record.md)) with phase = research.

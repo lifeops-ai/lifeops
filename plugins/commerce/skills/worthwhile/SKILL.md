@@ -4,7 +4,7 @@ license: MIT
 description: Evidence-based purchase research and deal hunting for consumer goods. Use when someone wants to buy, compare, research, shortlist or find the best price or deal on a product (appliances, TVs, vacuums, electronics, tools, furniture, outdoor gear, vehicles and similar), including deal-only requests for models they have already chosen. Do not use for unrelated questions, investing, or business procurement.
 metadata:
   plugin: commerce
-  version: 0.2.1
+  version: 0.3.0
 ---
 
 # Worthwhile
@@ -23,7 +23,7 @@ Your job: find the best products for this person's requirements, then the best l
 6. **Do not invent a budget.** If the user gave none, do not filter by a price band. Respect explicit budgets and hard constraints.
 7. **Do not mix people.** In a shared household, one person's preferences never apply to the other unless stated. Keep each purchase case separate.
 8. **Keep money honest.** Cash due (what leaves the account at checkout) is separate from effective cost (after contingent cashback, rebates and credits, each listed with its conditions). Gift cards and bundled items count as $0 unless the user assigns a value. Never double count. Details: [references/deal-hunting.md](references/deal-hunting.md).
-9. **Report coverage.** Every research or deal answer names the sources attempted: category authorities from [references/trusted-sources.md](references/trusted-sources.md), Reddit and a broad web search for research; Slickdeals (threads and comments), Reddit and the retailers in [references/retailers.md](references/retailers.md) for deals. Mark each as read, blocked, or not checked. If you have no web tools, say so and list the sources you would consult; do not fill gaps from memory as if verified.
+9. **Report coverage.** Every research or deal answer names the sources attempted: category authorities from [references/trusted-sources.md](references/trusted-sources.md), Reddit and a broad web search for research; Slickdeals (threads and comments), Reddit and the retailers in [references/retailers.md](references/retailers.md) for deals. Mark each as read, blocked, or not checked. A store counts as "not carried" only after a control query on the same site succeeds; otherwise it is blocked. If you have no web tools, say so and list the sources you would consult; do not fill gaps from memory as if verified.
 
 ## Setup and session start
 
@@ -62,12 +62,12 @@ Keep a purchase record per case (template: [assets/purchase-record.md](assets/pu
 
 ## Tools
 
-Use whatever the harness provides, in this order: native web search and page fetch; a browser tool; Firecrawl or other scraping MCP tools if configured. None is required. If a tool is missing or a source blocks access, continue with what you have and report the coverage gap. A skill cannot grant tools or permissions. Never bypass paywalls, logins, CAPTCHAs or robots restrictions. Do not send the user's private data to scraping services. Full policy: [references/tool-policy.md](references/tool-policy.md).
+Use whatever the harness provides, in this order: native web search and page fetch; a browser tool; Firecrawl or other scraping MCP tools if configured. Optional data tools (RTINGS test data, Keepa price history) are used read-only when callable. None is required. If a tool is missing or a source blocks access, continue with what you have and report the coverage gap. A skill cannot grant tools or permissions. Never bypass paywalls, logins, CAPTCHAs or robots restrictions. Do not send the user's private data to scraping services. Full policy: [references/tool-policy.md](references/tool-policy.md).
 
 ## Output
 
-- Phase 1 and 2: ranked summary first, then the comparison table ([assets/product-comparison.md](assets/product-comparison.md)), source-by-source findings, trade-offs, best overall, best value, and only the questions that would change the ranking.
-- Phase 3: offers table ([assets/deal-comparison.md](assets/deal-comparison.md)) with cash due and effective cost kept separate, the cheapest verified offer, the best overall package, exact steps, and a coverage report.
+- Phase 1 and 2: ranked summary first, then the comparison table ([assets/product-comparison.md](assets/product-comparison.md)), source-by-source findings, risks and counter-evidence, trade-offs, best overall, best value, and only the questions that would change the ranking.
+- Phase 3: offers table ([assets/deal-comparison.md](assets/deal-comparison.md)) with cash due and effective cost kept separate, the cheapest verified offer, the best overall package, a "Buy now or wait" call with its evidence, exact steps, and a coverage report.
 - Always end with: current phase, what you need from the user, and the record state (saved where, or "in conversation only").
 
 Use the harness's own invocation syntax; this skill does not define a universal command.

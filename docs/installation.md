@@ -117,3 +117,23 @@ codex mcp add firecrawl --url https://mcp.firecrawl.dev/v2/mcp --bearer-token-en
 ```
 
 The endpoint URLs come from the Firecrawl docs and the flags from `claude mcp add --help` / `codex mcp add --help` (Claude Code 2.1.332, Codex 0.171.0). The commands were **not executed** during implementation (no key was used). The plugin deliberately ships no `.mcp.json`: an MCP server inside the plugin would start for everyone who installs it and would need a key. Local MCP servers are not reachable from cloud clients.
+
+## Optional: RTINGS and Keepa data tools
+
+Two optional MCP servers give Worthwhile structured data. Both are third-party projects, **untested here** (vetted from their READMEs on 2026-12-07). Worthwhile works without them.
+
+- **RTINGS** (`rtings-mcp`, needs Python 3.12+, no key): lab test data for research. Paywalled values come back empty and are reported as not available.
+- **Keepa** (`keepa-mcp`, unofficial, needs Node 18+ and a paid Keepa API key): Amazon price history, used at deal time. Amazon only. It sends the key in the URL query string to api.keepa.com.
+
+```bash
+# Claude Code
+claude mcp add rtings -- uvx rtings-mcp
+# -e writes the key into your Claude Code config. Prefer exporting KEEPA_API_KEY in your shell first.
+claude mcp add keepa -e KEEPA_API_KEY=... -- npx -y keepa-mcp
+
+# Codex (--env writes the key into ~/.codex/config.toml)
+codex mcp add rtings -- uvx rtings-mcp
+codex mcp add keepa --env KEEPA_API_KEY=... -- npx -y keepa-mcp
+```
+
+The flags match `claude mcp add --help` and `codex mcp add --help`; the commands were **not executed**. The plugin ships no MCP config on purpose: a bundled server would start for everyone and Keepa needs a paid key. The skill only makes read-only calls.

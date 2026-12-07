@@ -21,6 +21,12 @@ Label specs as measured, claimed or reported. Unknown stays "unknown".
 
 - **<Source>** (<date>, <link>): <finding>.
 
+## Risks and counter-evidence
+
+- **<Model>:** <faults, failure reports, bad reviews, recalls, with links and dates, or "none found" and where you looked>.
+- **Better alternative to the top pick:** <model and why, or "none found">.
+- **Top pick evidence:** two independent sources on the same variant: <source 1>, <source 2>.
+
 ## Disagreements and gaps
 
 - <who says what, likely reason, effect on ranking>
