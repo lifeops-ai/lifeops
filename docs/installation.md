@@ -122,18 +122,25 @@ The endpoint URLs come from the Firecrawl docs and the flags from `claude mcp ad
 
 Two optional MCP servers give Worthwhile structured data. Both are third-party projects, **untested here** (vetted from their READMEs on 2026-12-07). Worthwhile works without them.
 
-- **RTINGS** (`rtings-mcp`, needs Python 3.12+, no key): lab test data for research. Paywalled values come back empty and are reported as not available.
+- **RTINGS** (`rtings-mcp`, needs Python 3.12+ and `uv` installed for `uvx`, no key): lab test data for research. Paywalled values come back empty and are reported as not available.
 - **Keepa** (`keepa-mcp`, unofficial, needs Node 18+ and a paid Keepa API key): Amazon price history, used at deal time. Amazon only. It sends the key in the URL query string to api.keepa.com.
 
 ```bash
 # Claude Code
-claude mcp add rtings -- uvx rtings-mcp
+claude mcp add rtings -- uvx rtings-mcp@<version>
 # -e stores the key in your Claude Code config file.
-claude mcp add keepa -e KEEPA_API_KEY=... -- npx -y keepa-mcp
+claude mcp add keepa -e KEEPA_API_KEY=... -- npx -y keepa-mcp@<version>
 
 # Codex (--env writes the key into ~/.codex/config.toml)
-codex mcp add rtings -- uvx rtings-mcp
-codex mcp add keepa --env KEEPA_API_KEY=... -- npx -y keepa-mcp
+codex mcp add rtings -- uvx rtings-mcp@<version>
+codex mcp add keepa --env KEEPA_API_KEY=... -- npx -y keepa-mcp@<version>
 ```
 
 The flags match `claude mcp add --help` and `codex mcp add --help`; the commands were **not executed**. The plugin ships no MCP config on purpose: a bundled server would start for everyone and Keepa needs a paid key. The skill only makes read-only calls.
+
+Safety notes:
+
+- These servers run third-party code on your machine with your user permissions. Replace `<version>` with the version you reviewed, pin it as shown, and re-review before upgrading.
+- Typing the key on the command line stores it in your shell history as well as the config file. Prefer exporting `KEEPA_API_KEY` from a secrets manager or a shell profile you control.
+- Deny write and sign-in tools in your harness permission settings. In Claude Code, add `mcp__rtings__rt_sign_in` and `mcp__rtings__rt_auth_status` to `permissions.deny` (rule form `mcp__<server>__<tool>`; check the current Claude Code permissions docs). Other harnesses: use their own deny list.
+- Local MCP servers are not reachable from cloud clients (claude.ai, Claude Code on the web).

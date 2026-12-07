@@ -37,7 +37,9 @@ Look for: competitors the authorities omitted, new generations, discontinued mod
 
 ## 5. Candidate breadth and stop rule
 
-Build candidates from four pools: the same price band; the same brand one tier up and down; a cheaper alternative to the premium pick; refurbished or used where sensible. Research is done when two consecutive rounds of searching add no new valid candidate.
+Build candidates from four pools: the same brand one tier up and down; a cheaper alternative to the premium pick; refurbished or used where sensible; and models near the lead candidates' prices. Price bands only broaden discovery around the lead candidates. They never filter. Only the user's own budget filters.
+
+A round is one search pass across the pools. Count variants of one model (size, color, retailer SKU) as one candidate. Research is done when two consecutive rounds add no new valid candidate. Cap the rounds by purchase size: about 1 for cheap items, at most 3 for major purchases. If you hit the cap, write "stopped at the round limit, not exhausted" in the coverage report.
 
 ## 6. Retrieval
 
@@ -47,15 +49,19 @@ Use native search and fetch first; then browser or Firecrawl if configured and i
 
 Compare professional findings, owner experience and competing models. When sources disagree, say who says what, explain likely causes (test conditions, firmware version, sample variation, variant differences) and how it affects the ranking. List evidence gaps.
 
-## 8. Counter-evidence pass
+## 8. Provisional ranking
 
-Before presenting the shortlist, look on purpose for what could rule each model out: common faults, failure reports, bad reviews and recalls. Also look for a better alternative to the top pick. Scale it: brief for cheap items, full for expensive ones. Report what you found with links. If nothing turns up, write "none found" and name where you looked. Never write "safe".
+Rank once with [scoring-methodology.md](scoring-methodology.md). Hard constraints filter first. State the weights. This order is provisional.
 
-## 9. Rank
+## 9. Counter-evidence pass
 
-Use [scoring-methodology.md](scoring-methodology.md). Hard constraints filter first. State the weights. Score quality separately from value. The top recommendation needs two independent sources on the same variant. Store listings are never a source for specs. Explain why each candidate earns its position, and its main limitation.
+Before presenting the shortlist, look on purpose for what could rule each model out: common faults, failure reports, bad reviews and recalls. Also look for a better alternative to the provisional top pick. Scale it: brief for cheap items, full for expensive ones. Report what you found with links. If nothing turns up, write "none found in A, B" and name where you looked. If you could not read a source, say so: "none found in A, B; could not read C". With no web tools, write "not checked", never "none found". Never write "safe".
 
-## 10. Present
+## 10. Final ranking
+
+Adjust the provisional order once for the counter-evidence. Do not loop. Score quality separately from value. The top recommendation needs two independent sources on the same variant. Independent means different testers with no shared data; the same lab read via a tool and via its website is one source. If two independent sources on the same variant do not exist, label the pick "provisional, single source" and say so in the coverage report. Store listings are never a source for specs. Explain why each candidate earns its position, and its main limitation.
+
+## 11. Present
 
 1. One-paragraph answer: best overall, best value, and when you would choose something else.
 2. Comparison table ([../assets/product-comparison.md](../assets/product-comparison.md)).

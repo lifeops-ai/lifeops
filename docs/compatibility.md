@@ -6,18 +6,18 @@ Last verified: **2026-12-07**. "Tested" means exercised on this machine (Linux, 
 
 | Client | Install path | Status | Notes |
 |---|---|---|---|
-| Claude Code CLI | Plugin marketplace (local path) | **Tested** | `claude plugin validate` passes (marketplace and plugin, `--strict`); install, discovery (`commerce:worthwhile`) and 6 behaviour scenarios run headless. |
+| Claude Code CLI | Plugin marketplace (local path) | **Tested** | `claude plugin validate` passes (marketplace and plugin, `--strict`); install, discovery (`commerce:worthwhile`) and the behaviour scenarios run headless. |
 | Claude Code CLI | Plugin marketplace (private GitHub) | **Tested** | `claude plugin marketplace add OWNER/lifeops` over SSH; install and discovery pass. |
 | Codex CLI | Git marketplace (private GitHub) | **Tested** (SSH URL) | `git@github.com:OWNER/lifeops.git` works. `OWNER/lifeops` (HTTPS) fails without a git credential helper. |
 | Claude Code desktop (Code tab), VS Code | Same settings as CLI | Documented | Plugin browser under **+** in the prompt box. |
 | Claude Code on the web (claude.ai/code) | Add plugin to claude.ai account (marketplace from GitHub, or zip) | Documented, untested | Cloud sessions ignore local settings. |
 | claude.ai chat (web, desktop, mobile) | Add marketplace from GitHub, or upload plugin zip or skill zip | Documented, untested | `scripts/package.py` builds the zips on request. Needs code execution + Skills enabled. |
-| Codex CLI | `codex plugin marketplace add` + `codex plugin add` | **Tested** | Install, discovery (`commerce:worthwhile`) and 6 behaviour scenarios run headless with `codex exec`. |
+| Codex CLI | `codex plugin marketplace add` + `codex plugin add` | **Tested** | Install, discovery (`commerce:worthwhile`) and the behaviour scenarios run headless with `codex exec`. |
 | Codex / ChatGPT desktop app | Local or Git marketplace | Documented, untested | Desktop reads `.agents/plugins/marketplace.json` and `.claude-plugin/marketplace.json`. |
 | Codex IDE extension | Manual skill install | Documented | IDE extension does not support plugins; standalone skills work. |
 | ChatGPT web / desktop / mobile | Upload skill zip (Business, Enterprise, Healthcare, Edu) | Documented, untested | Free/Plus/Pro not mentioned. |
 | Other Agent Skills clients (Copilot, Gemini CLI, Cursor, OpenCode, …) | Copy or symlink `skills/worthwhile` into the tool's skill folder | Documented | See installation.md. |
-| RTINGS / Keepa MCP (optional) | Local stdio MCP (`uvx rtings-mcp`, `npx -y keepa-mcp`) | Documented, untested | Third-party; Keepa needs a paid API key. Read-only use only. |
+| RTINGS / Keepa MCP (optional) | Local stdio MCP (`uvx rtings-mcp`, `npx -y keepa-mcp`) | Documented, untested | Third-party; Keepa needs a paid API key. Read-only use only. Not reachable from cloud clients. |
 | Firecrawl MCP (optional) | Hosted HTTP MCP or npx | Documented, untested | No key used during implementation. Local MCP is not reachable from cloud clients. |
 
 Cross-device and cross-account sync is **not** provided by anything here: each person installs in each harness and each cloud account they use. Preferences and purchase records do not sync between harnesses.

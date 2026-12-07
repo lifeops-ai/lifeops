@@ -26,7 +26,7 @@ These are two separate things:
 
 Ask everything in **one short message**, and let the user skip any question:
 
-1. **Country and market.** The default assumption is United States, but ask; do not assume it.
+1. **Country and market.** Ask for country and market; there is no default.
 2. **City or metro area**, for local retailers, stock and tax. City or metro is enough. Use a ZIP code only if the user offers one. Never ask for a street address.
 3. **Memberships actually held**: Costco, Sam's Club, Amazon Prime, Best Buy, Target Circle, and so on. Membership-only offers depend on this.
 4. **Whose profile is this?** A label is enough ("Alex", "Person A"). Also ask whether any of it is shared with a household.
@@ -61,7 +61,7 @@ At the start of a research or deal task, look at the tools you can actually call
 
 `Tools this session: web search ✓ · page fetch ✓ · browser ✗ · Firecrawl ✗`
 
-- Add an optional data tool (RTINGS, Keepa; see [tool-policy](tool-policy.md#optional-data-tools)) to the line only when you can call it, for example `· RTINGS ✓`. Do not list missing optional tools. They never block the task.
+- Add an optional data tool (RTINGS, Keepa; see [tool-policy](tool-policy.md#optional-data-tools)) to the line only when you can call it, for example `· RTINGS ✓`. Do not list missing optional tools on that line. They never block the task. If the user asked for an optional tool (or ShopSavvy, if the user connected it), or its absence limits coverage, say in the coverage report that it was not available.
 - Only mark a tool ✓ if you can call it in this session. Do not infer tools from the profile, earlier conversations or another device.
 - Plan coverage around what is available, and say which sources that puts out of reach. For example, many retailers block plain fetching, so without a browser or Firecrawl their stock and prices go into the coverage report as "not checked".
 - When fetching is weak, mention once per conversation that Firecrawl (optional, third-party; see the plugin docs) or a browser tool would improve retailer coverage. Do not repeat this, and do not require it.

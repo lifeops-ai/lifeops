@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.1 — 2026-12-07
+
+Fixes from a review panel on 0.3.0 (Codex, Antigravity and five role reviewers).
+
+- **Setup:** removed the leftover "default assumption is United States" line that caused "I'd assume the US" answers; there is no default country.
+- **Research:** price bands only broaden discovery and never filter (rule 6); a round is defined and capped by purchase size; provisional ranking before the counter-evidence pass; a single-source top pick is labelled "provisional, single source"; "none found" names what could not be read, and no web tools means "not checked".
+- **Deals:** verification runs before the final ranking, adds UNVERIFIED, recomputes and re-ranks CHANGED offers, and treats bot-check redirects as blocked; "Cheapest verified offer: none" is valid; the control query runs once per retailer and reports "blocked or unverifiable" when it cannot run; recall checks note when an exact unit cannot be cleared; "Buy now or wait" needs cited sale dates and may say "No recommendation"; deal-only requests still get a brief fault and recall check; gift cards are no longer subtracted in the effective-cost formula unless the user values them.
+- **Tools and helpers:** helpers may get the agreed city or ZIP and hard constraints but never names, addresses, other people's preferences or accounts; prefer fresh-context, read-only helpers, no forks with private context, no logged-in browser; structured per-source returns; a concurrency cap; Keepa detected by tool names, errors fall back, sentinel values are no data.
+- **Docs:** pinned versions for the optional MCP servers, `uv` prerequisite, warnings about running third-party code and keys in shell history, suggested permission denies, not reachable from cloud clients.
+- **Tests:** two new scenarios (`no-web-offer-verification`, `recall-no-web`); `first-run-setup` now fails on an assumed country; `deal-only` must still outline deal hunting; the validator self-tests the rule check and pins more rules. 0.3.0 changes not listed before: no default country during setup, and the robot-vacuum and deal-only rubrics now expect first-run setup questions.
+
 ## 0.3.0 — 2026-12-07
 
 Ideas adapted (in our own words) from community shopping skills, reviewed read-only on 2026-12-07.

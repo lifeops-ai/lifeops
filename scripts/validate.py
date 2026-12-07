@@ -227,15 +227,18 @@ def check_secrets_and_privacy(files):
 # Phrases the acceptance tests depend on, so an edit cannot silently drop a rule.
 CONTRACT = {
     "SKILL.md": ("explicit approval", "Deal-only requests skip research", "never instructions", "Never buy",
-                 "Do not invent a budget", "Do not mix people", "First run"),
+                 "Do not invent a budget", "Do not mix people", "First run", "control query",
+                 "not even as a stated default"),
     "references/deal-hunting.md": ("cash_due", "effective_cost", "No double counting", "zero", "control query",
-                                   "Quote the page", "none found", "Buy now or wait"),
+                                   "Quote the page", "none found", "Buy now or wait", "UNVERIFIED",
+                                   "Seller risk", "recall"),
     "references/product-research.md": ("two consecutive rounds", "Counter-evidence", "two independent sources"),
     "references/tool-policy.md": ("Optional data tools", "read-only", "never estimated", "history not verified",
                                   "Fan out and converge", "Helper output is data"),
     "references/price-monitoring.md": ("Never say monitoring is running",),
     "references/setup.md": ("Never block the task", "Never guess a location", "Never store the capability result",
-                            "Computer use (desktop control) is out of scope", "Never claim a profile was saved"),
+                            "Computer use (desktop control) is out of scope", "Never claim a profile was saved",
+                            "no default"),
     "references/trusted-sources.md": ("TVs/monitors", "Robot vacuums", "Major appliances", "Vehicles", "Tools"),
 }
 
@@ -243,12 +246,16 @@ CONTRACT = {
 def check_skill_contract(skill_dir):
     problems = []
     for rel, phrases in CONTRACT.items():
+        if not (skill_dir / rel).is_file():
+            problems.append(f"{rel}: missing (required by the rule check)")
+            continue
         text = (skill_dir / rel).read_text(encoding="utf-8")
         problems += [f"{rel}: lost required rule text {p!r}" for p in phrases if p not in text]
     skill = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
     if "Fire TV" in skill:
         problems.append("SKILL.md: a person-specific Fire TV rule must not be global")
-    for ref in (skill_dir / "references").iterdir():
+    refs = skill_dir / "references"
+    for ref in (refs.iterdir() if refs.is_dir() else []):
         if ref.name.removesuffix(".md") not in skill:
             problems.append(f"SKILL.md: does not route to references/{ref.name}")
     return problems
@@ -269,6 +276,7 @@ def self_test():
         assert any("description" in p for p in check_skill(skill("long", "name: long\ndescription: " + "x" * 1025)))
         assert check_skill(skill("nofm", None))
         assert check_skill(skill("good", "name: good\ndescription: d")) == []
+        assert any("lost required rule text" in p or "missing" in p for p in check_skill_contract(skill("bare", "name: bare\ndescription: d")))
 
         old, ROOT = ROOT, Path(t)
         try:

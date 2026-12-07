@@ -2,7 +2,7 @@
 
 Make every purchase count.
 
-Commerce is the shopping plugin in the LifeOps marketplace. Version 0.1.0 ships one skill.
+Commerce is the shopping plugin in the LifeOps marketplace. It ships one skill.
 
 | Skill | What it does |
 |---|---|
