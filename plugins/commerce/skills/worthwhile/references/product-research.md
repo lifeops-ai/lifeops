@@ -59,7 +59,7 @@ Before presenting the shortlist, look on purpose for what could rule each model 
 
 ## 10. Final ranking
 
-Adjust the provisional order once for the counter-evidence. Do not loop. Score quality separately from value. The top recommendation needs two independent sources on the same variant. Independent means different testers with no shared data; the same lab read via a tool and via its website is one source. If two independent sources on the same variant do not exist, label the pick "provisional, single source" and say so in the coverage report. Store listings are never a source for specs. Explain why each candidate earns its position, and its main limitation.
+Adjust the provisional order once for the counter-evidence. Do not loop. Score quality separately from value. The top recommendation needs two independent sources on the same variant. Independent means different testers with no shared data; the same lab read via a tool and via its website is one source. With only one independent source on the same variant, label the pick "provisional, single source"; with none, label it "no independent evidence". Say so in the coverage report. Store listings are never a source for specs. Explain why each candidate earns its position, and its main limitation.
 
 ## 11. Present
 

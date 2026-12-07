@@ -4,7 +4,7 @@ Precondition: the user approved these exact models (or asked for deals on exact 
 
 Goal: the cheapest verified offer and the best overall package for **each** approved model, with honest math.
 
-A deal-only request skips Phase 1, but phase 3 still runs a brief fault and recall check on the named model.
+A deal-only request skips Phase 1, but phase 3 still runs a brief fault and recall check on the named model (the seller risk and recall checks in section 3, plus a quick search for common faults).
 
 ## 1. Pin down the variant
 
@@ -39,7 +39,7 @@ Check the offer on the retailer's own page whenever possible. Record for each of
 
 **Seller risk check** on the cheapest offer and the recommended offer: third-party marketplace sellers, counterfeit or grey-market signs, refurbished condition grades, return policy. If nothing turns up, write "none found in A, B; could not read C", never "safe". With no web tools write "not checked".
 
-**Recall check:** search for a recall on the exact unit offered, especially refurbished, open-box and older revisions. Report the source and date, or "none found in A, B; could not read C" ("not checked" with no web tools). A model-level search cannot clear an exact unit. If serial or production identifiers are missing, say recall applicability is unknown and tell the buyer which identifier to check. Use the recall authority for the user's market once known; do not assume a country.
+**Recall check:** search for a recall on the exact unit offered, especially refurbished, open-box and older revisions. Report the source and date, or "none found in A, B; could not read C" ("not checked" with no web tools). Write "none found" only after at least one relevant recall source was actually read; if every source was blocked, the check is "unverifiable". A model-level search cannot clear an exact unit. If serial or production identifiers are missing, say recall applicability is unknown and tell the buyer which identifier to check. Use the recall authority for the user's market once known; do not assume a country.
 
 Never claim checkout verification unless you actually performed it (you normally will not). Account-specific prices (member pricing, targeted coupons, card offers) need the user to check their own account: tell them exactly what to check. Never ask for passwords or card numbers.
 
@@ -81,7 +81,7 @@ Worked example:
 
 Verify before the final ranking, then rank by: guaranteed cash due, then conditional net cost, seller reliability, warranty, returns, practical convenience (delivery date, installation, haul-away). Use [../assets/deal-comparison.md](../assets/deal-comparison.md).
 
-**Final verification pass**, before the final ranking: revisit each offer you will present, but re-fetch only offers not already read in this turn (aggregator leads, helper results without a quote, older offers). Quote the page: copy the exact text you fetched for price, stock and seller (short, max ~200 chars), with the time. Mark each OK, CHANGED, OUT OF STOCK, GONE or UNVERIFIED (with the reason: blocked, JS-only page, no quotable text). With no web tools every offer is "not verified" and no quote is given. A CHANGED offer gets its cash due and effective cost recomputed and its seller and variant re-checked, then re-rank all offers. A redirect to a search or home page drops the offer only when the product looks gone; a bot-check, region or login redirect means "blocked", not gone. Only offers seen on the retailer's own page rank as verified; others are listed as reported (aggregator prices stay "reported"). "Cheapest verified offer: none" is a valid answer.
+**Final verification pass**, before the final ranking: revisit each offer you will present, but re-fetch every finalist unless you fetched its retailer page yourself in this turn (helper results, aggregator leads and older offers are always re-checked). Quote the page: copy the exact text you fetched for price, stock and seller (short, max ~200 chars), with the time. Mark each OK, CHANGED, OUT OF STOCK, GONE or UNVERIFIED (with the reason: blocked, JS-only page, no quotable text). With no web tools every offer is "not verified" and no quote is given. A CHANGED offer gets its cash due and effective cost recomputed and its seller and variant re-checked, then re-rank all offers. A redirect to a search or home page drops the offer only when the product looks gone; a bot-check, region or login redirect means "blocked", not gone. Only OK or CHANGED offers seen on the retailer's own page and in stock rank as verified; OUT OF STOCK, GONE and UNVERIFIED offers go to the unranked list, and others are listed as reported (aggregator prices stay "reported"). "Cheapest verified offer: none" is a valid answer.
 
 Present for each approved model:
 
@@ -90,7 +90,7 @@ Present for each approved model:
 3. Historical context: is this a typical low, all-time low, or ordinary price? Distinguish current from expired deals.
 4. **Buy now or wait:** one line, labelled as a recommendation, with its evidence (price history; any named sale needs a cited source and date). With missing evidence write "No recommendation: price history not verified".
 5. Caveats and expiry.
-6. **Coverage report**: every retailer and lane attempted, with result (found, not carried, out of stock, blocked, requires login, not checked). Do not silently omit blocked retailers.
+6. **Coverage report**: every retailer and lane attempted, with result (found, not carried, out of stock, blocked or unverifiable, not found via web search, login required, not checked), plus seller-risk, recall and fault check results. Do not silently omit blocked retailers.
 
 If you find a better or newer model during the search, flag it and offer to return to alignment. Do not substitute.
 

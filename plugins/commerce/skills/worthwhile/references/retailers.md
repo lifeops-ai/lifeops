@@ -1,6 +1,6 @@
 # Retailer and deal-source registry
 
-Attempt every relevant retailer for each approved model, and report the result for each one (found, not carried, out of stock, blocked, login required, not checked). Do not assume every retailer sells every product or that the user holds every membership: ask, or list membership-only offers separately.
+Attempt every relevant retailer for each approved model, and report the result for each one (found, not carried, out of stock, blocked or unverifiable, not found via web search, login required, not checked). Do not assume every retailer sells every product or that the user holds every membership: ask, or list membership-only offers separately.
 
 Many retailers block automated retrieval. "Blocked automated check" below came from a plain HTTP request during implementation; a browser tool may still work. If all tools are blocked, say so and give the user the direct search URL to check themselves.
 

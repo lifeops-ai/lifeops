@@ -251,6 +251,8 @@ def check_skill_contract(skill_dir):
             continue
         text = (skill_dir / rel).read_text(encoding="utf-8")
         problems += [f"{rel}: lost required rule text {p!r}" for p in phrases if p not in text]
+    if not (skill_dir / "SKILL.md").is_file():
+        return problems
     skill = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
     if "Fire TV" in skill:
         problems.append("SKILL.md: a person-specific Fire TV rule must not be global")
@@ -276,7 +278,10 @@ def self_test():
         assert any("description" in p for p in check_skill(skill("long", "name: long\ndescription: " + "x" * 1025)))
         assert check_skill(skill("nofm", None))
         assert check_skill(skill("good", "name: good\ndescription: d")) == []
-        assert any("lost required rule text" in p or "missing" in p for p in check_skill_contract(skill("bare", "name: bare\ndescription: d")))
+        bare = check_skill_contract(skill("bare", "name: bare\ndescription: d"))
+        assert any(p.startswith("SKILL.md: lost required rule text") for p in bare), bare
+        assert any(p.startswith("references/setup.md: missing") for p in bare), bare
+        assert check_skill_contract(Path(t) / "absent")  # no SKILL.md: reports, does not crash
 
         old, ROOT = ROOT, Path(t)
         try:

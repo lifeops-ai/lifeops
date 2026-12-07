@@ -4,7 +4,7 @@ Checked: <YYYY-MM-DD HH:MM TZ> · Market/ZIP: <…> · Tax basis: <known rate | 
 
 ## Best picks
 
-- **Cheapest verified (cash due):** <merchant> — <$>
+- **Cheapest verified (cash due):** <merchant> — <$> (or "none")
 - **Best overall package:** <merchant> — <$> — premium of <$> buys <warranty/delivery/returns>
 
 ## Offers — new condition
@@ -22,7 +22,7 @@ Checked: <YYYY-MM-DD HH:MM TZ> · Market/ZIP: <…> · Tax basis: <known rate | 
 
 ## Seller risk and recall
 
-- <offer>: <findings | "none found in A, B; could not read C" | "not checked">. Recall: <source and date | identifier the buyer must check>
+- <offer>: <findings | "none found in A, B; could not read C" | "not checked">. Recall: <source and date | "none found in A, B; could not read C" | "unverifiable" | "not checked" | identifier the buyer must check>
 
 ## Historical context
 
@@ -30,7 +30,7 @@ Checked: <YYYY-MM-DD HH:MM TZ> · Market/ZIP: <…> · Tax basis: <known rate | 
 
 ## Expired or unverified offers (not ranked)
 
-- <offer — why excluded (expired on …, reported only, membership not held)>
+- <offer — why excluded (OUT OF STOCK, GONE, UNVERIFIED with reason, expired on …, reported only, membership not held)>
 
 ## Coverage
 
@@ -38,6 +38,6 @@ Checked: <YYYY-MM-DD HH:MM TZ> · Market/ZIP: <…> · Tax basis: <known rate | 
 |---|---|
 | Slickdeals threads + comments | |
 | Reddit | |
-| <retailer> | found / not carried / out of stock / blocked / login required / not checked |
+| <retailer> | found / not carried / out of stock / blocked or unverifiable / not found via web search / login required / not checked |
 
 Notes: Cash due excludes contingent benefits. Gift cards and bundled items are valued at $0 unless you assign a value. Account-specific offers (card-linked, member coupons) need you to check your own account.

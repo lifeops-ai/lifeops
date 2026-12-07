@@ -141,6 +141,6 @@ The flags match `claude mcp add --help` and `codex mcp add --help`; the commands
 Safety notes:
 
 - These servers run third-party code on your machine with your user permissions. Replace `<version>` with the version you reviewed, pin it as shown, and re-review before upgrading.
-- Typing the key on the command line stores it in your shell history as well as the config file. Prefer exporting `KEEPA_API_KEY` from a secrets manager or a shell profile you control.
+- These commands store the key in plain text in the harness config, and typing it also puts it in your shell history. Use a Keepa key with a low quota and rotate it if it leaks.
 - Deny write and sign-in tools in your harness permission settings. In Claude Code, add `mcp__rtings__rt_sign_in` and `mcp__rtings__rt_auth_status` to `permissions.deny` (rule form `mcp__<server>__<tool>`; check the current Claude Code permissions docs). Other harnesses: use their own deny list.
 - Local MCP servers are not reachable from cloud clients (claude.ai, Claude Code on the web).

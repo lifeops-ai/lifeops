@@ -17,7 +17,7 @@ Last verified: **2026-12-07**. "Tested" means exercised on this machine (Linux, 
 | Codex IDE extension | Manual skill install | Documented | IDE extension does not support plugins; standalone skills work. |
 | ChatGPT web / desktop / mobile | Upload skill zip (Business, Enterprise, Healthcare, Edu) | Documented, untested | Free/Plus/Pro not mentioned. |
 | Other Agent Skills clients (Copilot, Gemini CLI, Cursor, OpenCode, …) | Copy or symlink `skills/worthwhile` into the tool's skill folder | Documented | See installation.md. |
-| RTINGS / Keepa MCP (optional) | Local stdio MCP (`uvx rtings-mcp`, `npx -y keepa-mcp`) | Documented, untested | Third-party; Keepa needs a paid API key. Read-only use only. Not reachable from cloud clients. |
+| RTINGS / Keepa MCP (optional) | Local stdio MCP, version-pinned (see installation.md) | Documented, untested | Third-party; Keepa needs a paid API key. Read-only use only. Not reachable from cloud clients. |
 | Firecrawl MCP (optional) | Hosted HTTP MCP or npx | Documented, untested | No key used during implementation. Local MCP is not reachable from cloud clients. |
 
 Cross-device and cross-account sync is **not** provided by anything here: each person installs in each harness and each cloud account they use. Preferences and purchase records do not sync between harnesses.

@@ -25,7 +25,7 @@ Label specs as measured, claimed or reported. Unknown stays "unknown".
 
 - **<Model>:** <faults, failure reports, bad reviews, recalls, with links and dates, "none found in A, B; could not read C" with where you looked, or "not checked" if you had no web tools>.
 - **Better alternative to the top pick:** <model and why, or "none found in A, B; could not read C", or "not checked">.
-- **Top pick evidence:** two independent sources on the same variant: <source 1>, <source 2>. If fewer than two independent sources, label the pick "provisional, single source".
+- **Top pick evidence:** two independent sources on the same variant: <source 1>, <source 2>. With one independent source, label the pick "provisional, single source"; with none, "no independent evidence".
 
 ## Disagreements and gaps
 
