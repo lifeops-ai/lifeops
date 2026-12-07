@@ -129,11 +129,11 @@ Two optional MCP servers give Worthwhile structured data. Both are third-party p
 # Claude Code
 claude mcp add rtings -- uvx rtings-mcp@<version>
 # -e stores the key in your Claude Code config file.
-claude mcp add keepa -e KEEPA_API_KEY=... -- npx -y keepa-mcp@<version>
+claude mcp add keepa -e KEEPA_API_KEY="$KEEPA_API_KEY" -- npx -y keepa-mcp@<version>
 
 # Codex (--env writes the key into ~/.codex/config.toml)
 codex mcp add rtings -- uvx rtings-mcp@<version>
-codex mcp add keepa --env KEEPA_API_KEY=... -- npx -y keepa-mcp@<version>
+codex mcp add keepa --env KEEPA_API_KEY="$KEEPA_API_KEY" -- npx -y keepa-mcp@<version>
 ```
 
 The flags match `claude mcp add --help` and `codex mcp add --help`; the commands were **not executed**. The plugin ships no MCP config on purpose: a bundled server would start for everyone and Keepa needs a paid key. The skill only makes read-only calls.
@@ -141,6 +141,6 @@ The flags match `claude mcp add --help` and `codex mcp add --help`; the commands
 Safety notes:
 
 - These servers run third-party code on your machine with your user permissions. Replace `<version>` with the version you reviewed, pin it as shown, and re-review before upgrading.
-- These commands store the key in plain text in the harness config, and typing it also puts it in your shell history. Use a Keepa key with a low quota and rotate it if it leaks.
+- Set `KEEPA_API_KEY` in your shell first (not typed into the command), so the key stays out of shell history. The commands still store it in plain text in the harness config. Rotate it if it leaks.
 - Deny write and sign-in tools in your harness permission settings. In Claude Code, add `mcp__rtings__rt_sign_in` and `mcp__rtings__rt_auth_status` to `permissions.deny` (rule form `mcp__<server>__<tool>`; check the current Claude Code permissions docs). Other harnesses: use their own deny list.
 - Local MCP servers are not reachable from cloud clients (claude.ai, Claude Code on the web).

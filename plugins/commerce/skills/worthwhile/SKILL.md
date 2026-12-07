@@ -67,7 +67,7 @@ Use whatever the harness provides, in this order: native web search and page fet
 ## Output
 
 - Phase 1 and 2: ranked summary first, then the comparison table ([assets/product-comparison.md](assets/product-comparison.md)), source-by-source findings, risks and counter-evidence, trade-offs, best overall, best value, and only the questions that would change the ranking.
-- Phase 3: offers table ([assets/deal-comparison.md](assets/deal-comparison.md)) with cash due and effective cost kept separate, the cheapest verified offer, the best overall package, a "Buy now or wait" call with its evidence, exact steps, and a coverage report.
+- Phase 3: offers table ([assets/deal-comparison.md](assets/deal-comparison.md)) with cash due and effective cost kept separate, the cheapest verified offer, the best overall package, a "Buy now or wait" call with its evidence, exact steps, and a coverage report. Without verified price history, give no buy, wait or good-deal verdict: say "No recommendation: price history not verified".
 - Always end with: current phase, what you need from the user, and the record state (saved where, or "in conversation only").
 
 Use the harness's own invocation syntax; this skill does not define a universal command.

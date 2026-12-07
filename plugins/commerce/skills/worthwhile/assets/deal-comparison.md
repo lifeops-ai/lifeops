@@ -5,17 +5,17 @@ Checked: <YYYY-MM-DD HH:MM TZ> · Market/ZIP: <…> · Tax basis: <known rate | 
 ## Best picks
 
 - **Cheapest verified (cash due):** <merchant> — <$> (or "none")
-- **Best overall package:** <merchant> — <$> — premium of <$> buys <warranty/delivery/returns>
+- **Best overall package:** <merchant> — <$> (or "none") — premium of <$> buys <warranty/delivery/returns> (only when both picks exist)
 
 ## Offers — new condition
 
-| Rank | Model/variant | Merchant / seller / fulfilment | Condition | Advertised price | Immediate discount | Fees (ship/install/haul) | Tax | **Cash due** | Contingent benefits (each with conditions) | Effective cost if paid | Availability | Warranty / returns | Exact steps | Sources | Verified at | Evidence (status OK/CHANGED/OUT OF STOCK/GONE/UNVERIFIED; page quote, time) | Confidence |
+| Rank | Model/variant | Merchant / seller / fulfilment | Condition | Advertised price | Immediate discount | Fees (ship/install/haul) | Tax | **Cash due** | Contingent benefits (each with conditions) | Effective cost if paid | Availability | Warranty / returns | Exact steps | Sources | Verified at | Evidence (status OK/CHANGED; page quote, time) | Confidence |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | | | New | | | | | | | | | | | | | | |
 
 ## Offers — open-box / refurbished / used (separate)
 
-| Rank | Model/variant | Merchant / seller | Condition and who refurbished | Cash due | Warranty source and length | Returns | Sources | Verified at | Evidence (status OK/CHANGED/OUT OF STOCK/GONE/UNVERIFIED; page quote, time) |
+| Rank | Model/variant | Merchant / seller | Condition and who refurbished | Cash due | Warranty source and length | Returns | Sources | Verified at | Evidence (status OK/CHANGED; page quote, time) |
 |---|---|---|---|---|---|---|---|---|---|
 
 **Buy now or wait** (recommendation): <buy now | wait until …> — evidence: <price history, named upcoming sale with source and date> — or "No recommendation: price history not verified"
