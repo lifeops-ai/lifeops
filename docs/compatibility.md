@@ -10,8 +10,8 @@ Last verified: **2026-12-07**. "Tested" means exercised on this machine (Linux, 
 | Claude Code CLI | Plugin marketplace (private GitHub) | **Tested** | `claude plugin marketplace add OWNER/lifeops` over SSH; install and discovery pass. |
 | Codex CLI | Git marketplace (private GitHub) | **Tested** (SSH URL) | `git@github.com:OWNER/lifeops.git` works. `OWNER/lifeops` (HTTPS) fails without a git credential helper. |
 | Claude Code desktop (Code tab), VS Code | Same settings as CLI | Documented | Plugin browser under **+** in the prompt box. |
-| Claude Code on the web (claude.ai/code) | Add plugin to claude.ai account | Documented, untested | Cloud sessions ignore local settings. |
-| claude.ai chat (web, desktop, mobile) | Upload plugin zip or skill zip | Documented, untested | `scripts/package.py` builds both archives. Needs code execution + Skills enabled. |
+| Claude Code on the web (claude.ai/code) | Add plugin to claude.ai account (marketplace from GitHub, or zip) | Documented, untested | Cloud sessions ignore local settings. |
+| claude.ai chat (web, desktop, mobile) | Add marketplace from GitHub, or upload plugin zip or skill zip | Documented, untested | Zips are attached to each GitHub release (`scripts/package.py` builds them). Needs code execution + Skills enabled. |
 | Codex CLI | `codex plugin marketplace add` + `codex plugin add` | **Tested** | Install, discovery (`commerce:worthwhile`) and 6 behaviour scenarios run headless with `codex exec`. |
 | Codex / ChatGPT desktop app | Local or Git marketplace | Documented, untested | Desktop reads `.agents/plugins/marketplace.json` and `.claude-plugin/marketplace.json`. |
 | Codex IDE extension | Manual skill install | Documented | IDE extension does not support plugins; standalone skills work. |

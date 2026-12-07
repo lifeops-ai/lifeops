@@ -66,15 +66,16 @@ Inside Codex you can also browse with `/plugins` and install from the **LifeOps*
 
 The Codex IDE extension does not support plugins (per OpenAI docs); use the manual skill install below.
 
-## claude.ai (web, desktop, mobile chat) and Claude Code on the web — untested
+## claude.ai (web, desktop, mobile chat) and Claude Code on the web
 
-Cloud sessions do **not** read your local Claude Code settings. Each person adds the plugin to their own claude.ai account:
+Documented by Anthropic, **untested** here. Cloud sessions do **not** read your local Claude Code settings or a repo's `extraKnownMarketplaces`. Each person adds the plugin to their own claude.ai account; Claude Code on the web then uses it in new sessions.
 
-1. Build archives: `python3 scripts/package.py` → `dist/commerce-plugin-<ver>.zip` and `dist/worthwhile-skill-<ver>.zip`.
-2. Plugin: <https://claude.ai/customize/plugins> → **Add** → **Upload plugin** → the commerce zip. (Or **Add marketplace**; private-repo access from claude.ai is untested.)
-3. Skill only: <https://claude.ai/customize/skills> → **+** → **Create skill** → **Upload a skill** → the worthwhile zip. Requires "Code execution and file creation" and Skills enabled (Team/Enterprise: an admin enables them).
+**Plugin from GitHub (recommended; updates itself).** <https://claude.ai/customize/plugins> → **Add** → **Add marketplace** → `OWNER/lifeops` (or the full GitHub URL), then install **Commerce**. For a private repo, the dialog asks you to connect GitHub and give the Claude GitHub App access to the repo. To get new versions, choose **Check for updates**, or turn on **Sync automatically**. The docs do not list which plans can add a personal marketplace; on Team and Enterprise an Owner decides whether members may. Source: <https://claude.com/docs/plugins/overview>.
 
-Uploads are snapshots: re-upload after each release.
+**Zip uploads (snapshots; re-upload after each release).** Download from the GitHub release, or build with `python3 scripts/package.py`:
+
+1. Plugin: <https://claude.ai/customize/plugins> → **Add** → **Upload plugin** → `commerce-plugin-<ver>.zip`.
+2. Skill only: <https://claude.ai/customize/skills> → **+** → **Create skill** → **Upload a skill** → `worthwhile-skill-<ver>.zip`. Skills cannot be installed from GitHub directly. They are available on all plans, including Free, and need code execution turned on (Team/Enterprise: an admin enables Skills). Source: <https://support.claude.com/en/articles/12512180-use-skills-in-claude>.
 
 ## ChatGPT (web, mobile, Work) — untested
 

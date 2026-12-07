@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Docs: replace the spouse-onboarding section with plain claude.ai steps. claude.ai can add the marketplace straight from GitHub and keep it updated; the skill-only route is still a zip upload. Nobody needs repo access to use the plugin.
+
 ## 0.2.0 — 2026-12-07
 
 - **First-run setup** (`references/setup.md`):

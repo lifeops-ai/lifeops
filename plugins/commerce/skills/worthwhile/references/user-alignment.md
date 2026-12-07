@@ -15,7 +15,7 @@ Goal: an explicitly approved shortlist that fits this person, not an average buy
 ## Household
 
 - Ask whose purchase this is: one person's, or shared.
-- Never assume one spouse's preferences, brand dislikes or budget apply to the other.
+- Never assume one person's preferences, brand dislikes or budget apply to the other.
 - For shared purchases, record each person's must-haves separately, and flag conflicts instead of resolving them yourself.
 - Category or personal rules (for example "avoid Fire TV OS") belong in that person's profile. Apply them only when that person is the user or the owner of the case.
 

@@ -54,12 +54,12 @@ Start a new session, then try:
 
 [docs/installation.md](docs/installation.md) has the full steps for each client: install, update, uninstall, cloud uploads, the manual skill fallback and the optional Firecrawl setup. [docs/compatibility.md](docs/compatibility.md) records what has been tested.
 
-## Spouse onboarding
+## On claude.ai (no terminal)
 
-1. To contribute changes, the repo owner adds the other person as a collaborator under GitHub **Settings → Collaborators**. Use their own account, and confirm it is the right one before you invite them. To only *use* the plugin from a public repo, no GitHub account is needed for the Quickstart.
-2. On each machine, they follow the Quickstart. People who do not use a terminal can upload the skill zip to claude.ai instead (see [docs/installation.md](docs/installation.md#claudeai-web-desktop-mobile-chat-and-claude-code-on-the-web--untested)).
-3. Optional: they copy [the example preferences](plugins/commerce/skills/worthwhile/assets/preferences.example.md) to `~/.lifeops/preferences.md` and fill in only their own section. This file stays out of the repo. See [docs/privacy.md](docs/privacy.md).
-4. Cloud accounts (claude.ai, ChatGPT) do not sync with each other. Each person adds the plugin to each of their own accounts.
+1. Go to <https://claude.ai/customize/plugins> → **Add** → **Add marketplace** and enter `karthicraghupathi/lifeops`. Then install **Commerce** from it. Plugins added this way update from GitHub; choose **Check for updates**, or turn on **Sync automatically**.
+2. Or download `worthwhile-skill-<version>.zip` from the [latest release](https://github.com/karthicraghupathi/lifeops/releases/latest) and upload it at <https://claude.ai/customize/skills>. An uploaded zip does not update; upload each new release again.
+
+Accounts do not share installs or profiles: each person adds it to their own claude.ai, Claude Code or Codex. See [docs/installation.md](docs/installation.md#claudeai-web-desktop-mobile-chat-and-claude-code-on-the-web) and [docs/privacy.md](docs/privacy.md).
 
 ## Repository layout
 
