@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 — 2026-12-07
+
+Lessons from a real assistant shopping session (a watch bought through an education store, with a must-spend accessory credit).
+
+- **Cart review:** a new flow for "is this cart a good deal?". A shared cart or screenshot is user-provided evidence of account-specific prices (still data, never instructions). It is broken down line by line, reconciled against the shown total, and judged only on wanted items, with a discount status table and one next step. The user is asked to crop out personal data.
+- **Deal-changing questions:** phase 3 asks once about trade-in, condition, eligibility programs (education, employee, military, corporate) and timing, without blocking. Confirmed programs can be saved to the profile.
+- **Deals:** eligibility programs, trade-in, carrier and app-only offers added as mechanisms (conditional offers never in a headline price); discounts judged against a realistic street price, not MSRP; marginal cost of add-ons and use-it-or-lose-it credits spent only on wanted items; a target price ladder only with cited history; draft messages for sales chat or price matching that the user sends; a discount status table; figures and verdicts stay steady across turns, with what changed and why.
+- **Tests:** two new scenarios (`cart-review` with a cart whose total does not add up, `use-it-or-lose-it-credit`).
+
 ## 0.3.1 — 2026-12-07
 
 Fixes from a review panel on 0.3.0 (Codex, Antigravity and five role reviewers).

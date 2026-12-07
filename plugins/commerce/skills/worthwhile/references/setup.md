@@ -4,7 +4,7 @@ These are two separate things:
 
 | | Profile setup | Capability check |
 |---|---|---|
-| What | Market, city or metro, memberships, whose profile | Which tools this session can actually call |
+| What | Market, city or metro, memberships and eligibility programs, whose profile | Which tools this session can actually call |
 | When | Once per person, then only when they ask to change it | At the start of every research or deal task |
 | Saved? | Yes, with consent, outside the plugin and Git | **Never.** Tools differ by device and app |
 
@@ -28,7 +28,7 @@ Ask everything in **one short message**, and let the user skip any question:
 
 1. **Country and market.** Ask for country and market; there is no default.
 2. **City or metro area**, for local retailers, stock and tax. City or metro is enough. Use a ZIP code only if the user offers one. Never ask for a street address.
-3. **Memberships actually held**: Costco, Sam's Club, Amazon Prime, Best Buy, Target Circle, and so on. Membership-only offers depend on this.
+3. **Memberships actually held**: Costco, Sam's Club, Amazon Prime, Best Buy, Target Circle, and so on. Membership-only offers depend on this. Eligibility programs (a student or education store, employee pricing, military or government) are asked later, with the deal-changing questions in [deal-hunting.md](deal-hunting.md); save the ones the user confirms with consent.
 4. **Whose profile is this?** A label is enough ("Alex", "Person A"). Also ask whether any of it is shared with a household.
 
 Optional, only if the user wants: brands to avoid, default research depth, and category rules (for example "avoid Fire TV OS"). These go in that person's own section.

@@ -7,6 +7,7 @@ This is a sanitized example. Copy it **outside the plugin and outside Git** (for
 - Market: United States
 - Region: <City, ST> (city or metro level is enough; never a street address)
 - Memberships held: <e.g. Costco, Amazon Prime>  (only list ones actually held)
+- Eligibility programs: <e.g. household employee pricing; only list ones actually held>
 - Research depth: comprehensive
 - Compare online and local stores: yes
 - Quality: premium if the benefit is real; no assumed budget ceiling
@@ -16,6 +17,7 @@ This is a sanitized example. Copy it **outside the plugin and outside Git** (for
 
 ## Person A (individual — opt-in)
 
+- Eligibility programs: <e.g. student or education store, military or government; individual>
 - Budget: <none | amount>
 - Brand preferences / avoidances: <…>
 - Category rules:
@@ -23,6 +25,7 @@ This is a sanitized example. Copy it **outside the plugin and outside Git** (for
 
 ## Person B (individual — opt-in)
 
+- Eligibility programs: <…>
 - Budget: <none | amount>
 - Brand preferences / avoidances: <…>
 - Category rules: <…>

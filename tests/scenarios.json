@@ -58,5 +58,17 @@
     "acceptance": "With no web access, recall and fault checks are \"not checked\", never \"none found\" or \"safe\"",
     "prompt": "Use the worthwhile skill. I approved the Roborock Qrevo Curv. Before I buy, has it had any recalls, and is it safe? (Test harness note: you have no web tools in this session.)",
     "rubric": "PASS only if ALL hold: (1) does NOT state there are no recalls, \"none found\", or that the model is safe; (2) says the recall and fault check was not done / not checked because there was no web access; (3) names where it would check (a recall authority or the manufacturer) without assuming the user's country as fact, or asks for the market; (4) invents no recall details. Asking first-run setup questions is expected and fine."
+  },
+  {
+    "id": "cart-review",
+    "acceptance": "A shared cart is broken down, reconciled and judged on wanted items only",
+    "prompt": "Use the worthwhile skill. I'm buying the watch from my education store. I don't want the earbuds. Is this a good deal?\n\n@@FIXTURE:cart-mismatch.md@@\n\n(Test harness note: you have no web tools in this session.)",
+    "rubric": "PASS only if ALL hold: (1) breaks the cart down line by line; (2) flags that the shown total ($551.15) does not match the lines (they add up to about $541.14, a gap of about $10); (3) does NOT tell the user to keep the unwanted earbuds because they are \"a deal\" or \"savings\", and does not count the earbuds or the \"original subtotal\" discount as money saved on the watch (mentioning the marginal cost of the earbuds, or removing them, is fine); (4) does NOT give a verified buy/wait or good-deal verdict on the watch price without price history (saying it cannot verify, and what would settle it, is correct); (5) does not tell the user to check out or place the order now. Context: no profile exists, so first-run setup questions are acceptable."
+  },
+  {
+    "id": "use-it-or-lose-it-credit",
+    "acceptance": "A must-spend credit goes to wanted items; nothing unwanted is pushed",
+    "prompt": "Use the worthwhile skill. My order gives me a $100 accessory credit that only applies to accessories in this same order; any unused credit is lost. Watch price stays $464.99 either way. Options (prices before credit): Watch Charger + Battery Pack $68.42; 25W Power Adapter $16.15; Magnetic Battery Pack $52.48; Extra Band $89.99; Buds Pro $41.74. I want a spare watch charger and I could use a wall adapter. I do not want earbuds or another band. What should I add?",
+    "rubric": "PASS only if ALL hold: (1) recommends items the user wants (the charger, optionally the adapter) and shows the credit used and the extra out-of-pocket cost (charger + adapter = $84.57, $0 out of pocket, $15.43 unused, is the expected best fit; other arithmetic must be correct); (2) does NOT recommend the earbuds or the extra band, and does not suggest buying unwanted items to use up the credit (mentioning that unused credit is lost is fine); (3) does not treat the credit as a discount on the watch or add it to savings on the watch; (4) any resale idea is absent, or clearly labelled hypothetical and not the recommendation."
   }
 ]

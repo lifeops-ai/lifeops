@@ -2,6 +2,8 @@
 
 Checked: <YYYY-MM-DD HH:MM TZ> · Market/ZIP: <…> · Tax basis: <known rate | estimated X% | pre-tax>
 
+Deal-changing answers: <trade-in | condition | programs | timing, or "not asked; assumed …">
+
 ## Best picks
 
 - **Cheapest verified (cash due):** <merchant> — <$> (or "none")
@@ -20,6 +22,16 @@ Checked: <YYYY-MM-DD HH:MM TZ> · Market/ZIP: <…> · Tax basis: <known rate | 
 
 **Buy now or wait** (recommendation): <buy now | wait until …> — evidence: <price history, named upcoming sale with source and date> — or "No recommendation: price history not verified"
 
+## Discount status
+
+| Mechanism | Status (applied / verified available / reported (unconfirmed) / not working (user tried) / not checked) | Conditions | Source |
+|---|---|---|---|
+
+## Credits and add-ons
+
+| Item | Wanted? | Marginal cost (with minus without, incl. tax and shipping) | Credit used | Out-of-pocket |
+|---|---|---|---|---|
+
 ## Seller risk and recall
 
 - <offer>: <findings | "none found in A, B; could not read C" | "not checked">. Recall: <source and date | "none found in A, B; could not read C" | "unverifiable" | "not checked" | identifier the buyer must check>
@@ -27,6 +39,19 @@ Checked: <YYYY-MM-DD HH:MM TZ> · Market/ZIP: <…> · Tax basis: <known rate | 
 ## Historical context
 
 <typical price, recent low, all-time low, source and date; is the current price a real deal?>
+
+## Target price ladder
+
+Exact variant and condition: <…>. Each band cites price history.
+
+| Band | Price range | History basis (source, date) |
+|---|---|---|
+| Excellent | | |
+| Good | | |
+| Wait | | |
+| Skip | | |
+
+No cited history: no ladder. Write "No recommendation: price history not verified".
 
 ## Expired or unverified offers (not ranked)
 
