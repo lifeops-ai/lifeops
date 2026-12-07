@@ -13,14 +13,14 @@ Use when the user shares a cart or checkout (screenshot, pasted text or a list) 
 
 1. **Lines:** for each item list variant, condition, list price, discount, price paid.
 2. **Adjustments:** promotions, credits, shipping, tax, and rewards or points redeemed (the user's own value spent, shown separately, not a merchant saving). An eligibility discount the cart already applies counts in cash due, labelled "applied, eligibility user-reported".
-3. **Reconcile:** the lines must add up to the shown total. If they do not, report both: the shown total as **cash_due (user-provided, unreconciled)** and your computed total, with the gap and the likely cause (rewards applied, a hidden bundle discount, a stale page). Keep the gap marked unresolved until a new cart explains it.
+3. **Reconcile:** write out the sum (item subtotal − credits − rewards + shipping + tax = computed total) and compare it with the shown total; never say a total adds up without showing this. If they do not, report both: the shown total as **cash_due (user-provided, unreconciled)** and your computed total, with the gap and the likely cause (rewards applied, a hidden bundle discount, a stale page). Keep the gap marked unresolved until a new cart explains it.
 4. **Page differences:** if a configuration page and the cart show different prices, flag it. Prefer the cart figure, still as an unverified user-provided quote.
 
 ## Judge the value
 
 - Mark which items the user actually wants. Bundled or free items count as zero unless the user assigns a value. No double counting.
 - Work out the **marginal cost** of each optional item from two comparable totals: cart with it minus cart without it, each with the credits and rewards that cart actually earns (removing an item can forfeit a credit). With only line prices, label it an estimate and ask for the cart without the item.
-- Compare the wanted item with a realistic street price and any cited price history ([deal-hunting.md](deal-hunting.md#2-search-attempt-every-lane-report-what-failed)). Never compare with the inflated "original subtotal".
+- Compare the wanted item with a realistic street price and any cited price history ([deal-hunting.md](deal-hunting.md#2-search-attempt-every-lane-report-what-failed)). Never measure the deal by the discount off list price or the inflated "original subtotal".
 
 ## Report
 
