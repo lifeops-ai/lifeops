@@ -128,7 +128,7 @@ Two optional MCP servers give Worthwhile structured data. Both are third-party p
 ```bash
 # Claude Code
 claude mcp add rtings -- uvx rtings-mcp
-# -e writes the key into your Claude Code config. Prefer exporting KEEPA_API_KEY in your shell first.
+# -e stores the key in your Claude Code config file.
 claude mcp add keepa -e KEEPA_API_KEY=... -- npx -y keepa-mcp
 
 # Codex (--env writes the key into ~/.codex/config.toml)

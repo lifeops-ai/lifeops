@@ -15,8 +15,8 @@ Checked: <YYYY-MM-DD HH:MM TZ> · Market/ZIP: <…> · Tax basis: <known rate | 
 
 ## Offers — open-box / refurbished / used (separate)
 
-| Rank | Model/variant | Merchant / seller | Condition and who refurbished | Cash due | Warranty source and length | Returns | Sources | Verified at |
-|---|---|---|---|---|---|---|---|---|
+| Rank | Model/variant | Merchant / seller | Condition and who refurbished | Cash due | Warranty source and length | Returns | Sources | Verified at | Evidence (page quote, time) |
+|---|---|---|---|---|---|---|---|---|---|
 
 **Buy now or wait** (recommendation): <buy now | wait until …> — evidence: <price history, named upcoming sale and date>
 

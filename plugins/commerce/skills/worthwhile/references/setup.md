@@ -59,9 +59,9 @@ Local retailers are not collected during setup. Discover them during the first d
 
 At the start of a research or deal task, look at the tools you can actually call **now**. Report them in one line at the top of the answer:
 
-`Tools this session: web search ✓ · page fetch ✓ · browser ✗ · Firecrawl ✗ · RTINGS ✗ · Keepa ✗`
+`Tools this session: web search ✓ · page fetch ✓ · browser ✗ · Firecrawl ✗`
 
-- List an optional data tool (RTINGS, Keepa; see [tool-policy](tool-policy.md#optional-data-tools)) only if you can call it or it would help. Optional tools never block the task.
+- Add an optional data tool (RTINGS, Keepa; see [tool-policy](tool-policy.md#optional-data-tools)) to the line only when you can call it, for example `· RTINGS ✓`. Do not list missing optional tools. They never block the task.
 - Only mark a tool ✓ if you can call it in this session. Do not infer tools from the profile, earlier conversations or another device.
 - Plan coverage around what is available, and say which sources that puts out of reach. For example, many retailers block plain fetching, so without a browser or Firecrawl their stock and prices go into the coverage report as "not checked".
 - When fetching is weak, mention once per conversation that Firecrawl (optional, third-party; see the plugin docs) or a browser tool would improve retailer coverage. Do not repeat this, and do not require it.
