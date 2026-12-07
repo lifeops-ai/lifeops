@@ -52,6 +52,8 @@ Start a new session, then try:
 - "Find the best price for this exact model; skip product research."
 - "Let me know when either drops below $800."
 
+Other coding agents (GitHub Copilot, Gemini CLI, Cursor, OpenCode, Goose, Amp, Windsurf and more): `gh skill install karthicraghupathi/lifeops worthwhile --agent universal --scope user`.
+
 [docs/installation.md](docs/installation.md) has the full steps for each client: install, update, uninstall, cloud uploads, the manual skill fallback and the optional Firecrawl setup. [docs/compatibility.md](docs/compatibility.md) records what has been tested.
 
 ## On claude.ai (no terminal)

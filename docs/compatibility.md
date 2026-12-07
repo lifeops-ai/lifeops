@@ -15,8 +15,8 @@ Last verified: **2026-12-07**. "Tested" means exercised on this machine (Linux, 
 | Codex CLI | `codex plugin marketplace add` + `codex plugin add` | **Tested** | Install, discovery (`commerce:worthwhile`) and 6 behaviour scenarios run headless with `codex exec`. |
 | Codex / ChatGPT desktop app | Local or Git marketplace | Documented, untested | Desktop reads `.agents/plugins/marketplace.json` and `.claude-plugin/marketplace.json`. |
 | Codex IDE extension | Manual skill install | Documented | IDE extension does not support plugins; standalone skills work. |
-| ChatGPT web / mobile / Work | Plugin directory or workspace publish | Not supported for this private repo | Workspace publishing needs a workspace admin; no documented private-GitHub path for personal accounts. |
-| Any Agent Skills client | Copy or symlink `skills/worthwhile` | Documented | Fallback; see installation.md. |
+| ChatGPT web / desktop / mobile | Upload skill zip (Business, Enterprise, Healthcare, Edu) | Documented, untested | Zip layout not documented by OpenAI. Free/Plus/Pro not mentioned. |
+| Other Agent Skills clients (Copilot, Gemini CLI, Cursor, OpenCode, Goose, Amp, Windsurf, …) | `gh skill install OWNER/lifeops worthwhile` or copy/symlink | Install **tested** (`--agent universal`); clients untested | gh finds the skill under `plugins/` and installs the latest release tag. |
 | Firecrawl MCP (optional) | Hosted HTTP MCP or npx | Documented, untested | No key used during implementation. Local MCP is not reachable from cloud clients. |
 
 Cross-device and cross-account sync is **not** provided by anything here: each person installs in each harness and each cloud account they use. Preferences and purchase records do not sync between harnesses.

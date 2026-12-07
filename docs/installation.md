@@ -77,23 +77,43 @@ Documented by Anthropic, **untested** here. Cloud sessions do **not** read your 
 1. Plugin: <https://claude.ai/customize/plugins> → **Add** → **Upload plugin** → `commerce-plugin-<ver>.zip`.
 2. Skill only: <https://claude.ai/customize/skills> → **+** → **Create skill** → **Upload a skill** → `worthwhile-skill-<ver>.zip`. Skills cannot be installed from GitHub directly. They are available on all plans, including Free, and need code execution turned on (Team/Enterprise: an admin enables Skills). Source: <https://support.claude.com/en/articles/12512180-use-skills-in-claude>.
 
-## ChatGPT (web, mobile, Work) — untested
+## ChatGPT (web, desktop, mobile) — untested
 
-ChatGPT plugins in web and mobile come from the plugin directory or a workspace admin. Publishing a plugin to a workspace requires a workspace admin; a personal (local) marketplace appears only in the desktop app. There is no documented path for a private GitHub marketplace on a personal ChatGPT account. Use Codex or the ChatGPT desktop app, or treat ChatGPT web/mobile as unsupported for now.
+ChatGPT itself (not Codex) can use skills on eligible Business, Enterprise, Healthcare and Edu plans, if the workspace allows it. Free, Plus and Pro are not mentioned in OpenAI's docs. Sidebar → **Plugins** → **Skills** → **Add** → **Upload from your computer**, then upload `worthwhile-skill-<ver>.zip` from the GitHub release. ChatGPT may mark an upload "Needs Review". It uses the skill automatically, or pick it with `@`. OpenAI does not document the accepted zip layout, so this route is untested. Source: <https://help.openai.com/en/articles/20001066-skills-in-chatgpt>.
 
-## Manual skill install (fallback for any Agent Skills client)
+## Other Agent Skills clients (GitHub Copilot, Gemini CLI, Cursor, OpenCode, Goose, Amp, Windsurf and more)
 
-The skill is a plain folder. Symlink it so updates follow `git pull`:
+Worthwhile is a plain [Agent Skills](https://agentskills.io/) folder, so most coding agents can use it. The simplest install is the GitHub CLI (`gh` 2.90 or later; `gh skill` is in preview). It finds the skill inside `plugins/`, installs the latest release, and can update it later:
 
 ```bash
-git clone git@github.com:OWNER/lifeops.git ~/src/lifeops
-# Codex / other Agent Skills clients
-mkdir -p ~/.agents/skills && ln -s ~/src/lifeops/plugins/commerce/skills/worthwhile ~/.agents/skills/worthwhile
-# Claude Code (without the plugin)
-mkdir -p ~/.claude/skills && ln -s ~/src/lifeops/plugins/commerce/skills/worthwhile ~/.claude/skills/worthwhile
+gh skill install OWNER/lifeops worthwhile --agent universal --scope user   # → ~/.agents/skills/worthwhile (tested)
+gh skill install OWNER/lifeops worthwhile --agent gemini-cli --scope user  # or name your agent; see gh skill install --help
+gh skill update                                                            # later, to pick up a new release
 ```
 
-Do not install both the plugin and the manual copy in the same harness: you would get two skills with the same name.
+`~/.agents/skills` is read by Codex, GitHub Copilot, Gemini CLI, OpenCode, Goose, Amp and Windsurf, per their docs. For a client that uses its own folder, pass its `--agent` value. `gh` lists about 50.
+
+| Client | Its own install route | User skill folder | Invoke |
+|---|---|---|---|
+| GitHub Copilot (CLI, VS Code agent mode) | `gh skill install` (default agent) | `~/.copilot/skills` or `~/.agents/skills` | Automatic, or `/worthwhile` |
+| Gemini CLI | `gemini skills install https://github.com/OWNER/lifeops --path plugins/commerce/skills/worthwhile --scope user` | `~/.gemini/skills` or `~/.agents/skills` | Automatic (asks consent) |
+| OpenCode | Copy or symlink the folder | `~/.config/opencode/skills`; also reads `~/.agents/skills`, `~/.claude/skills` | Automatic, or `@worthwhile` |
+| Goose | Copy or symlink the folder | `~/.agents/skills`; also reads `~/.claude/skills` | Automatic, or `/skills worthwhile` |
+| Amp | `amp skill add <url> --global` (subfolder support undocumented; use `gh skill`) | `~/.config/agents/skills` or `~/.agents/skills` | Automatic |
+| Windsurf (Devin Local) | Copy or symlink the folder | `~/.config/devin/skills` or `~/.agents/skills` | Automatic, or `/worthwhile` |
+| Cursor | `gh skill install … --agent cursor` | Cursor's docs could not be checked | — |
+
+Sources (read 2026-12-07): [Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md), [OpenCode](https://opencode.ai/docs/skills/), [Goose](https://block.github.io/goose/docs/guides/context-engineering/using-skills), [Amp](https://ampcode.com/docs/customize/skills), [Windsurf](https://docs.devin.ai/desktop/cascade/skills), [full client list](https://agentskills.io/clients). Only the `gh skill install --agent universal` line was run here. None of these clients was tested with the skill.
+
+**Manual install with a symlink.** Updates then follow `git pull`:
+
+```bash
+git clone https://github.com/OWNER/lifeops.git ~/src/lifeops
+mkdir -p ~/.agents/skills && ln -s ~/src/lifeops/plugins/commerce/skills/worthwhile ~/.agents/skills/worthwhile
+# Claude Code without the plugin: use ~/.claude/skills instead
+```
+
+Install it **once per client**. Several clients read both `~/.agents/skills` and `~/.claude/skills`, and Claude Code also loads the plugin. Two copies give you two skills with the same name. If you use the Claude Code plugin, do not also put the skill in `~/.claude/skills`.
 
 ## First run and profile
 
