@@ -71,9 +71,9 @@ docs/                                installation, compatibility, privacy, contr
 scripts/validate.py                  structural, secret and privacy checks (stdlib)
 scripts/package.py                   builds the claude.ai upload zips into dist/
 scripts/smoke.py                     behaviour scenarios against an installed harness
-tests/                               unit tests, scenarios, fictional fixtures, results
+tests/                               behaviour scenarios, fictional fixtures, results
 ```
 
 ## Maintenance
 
-Before every commit, run `python3 scripts/validate.py && python3 -m unittest discover -s tests`. For each release, bump the version in every manifest; installed copies do not update until you do. Change the source registries only through reviewed commits. [docs/contributing.md](docs/contributing.md) has the details.
+Before every commit, run `python3 scripts/validate.py`. For each release, bump the version in every manifest; installed copies do not update until you do. Change the source registries only through reviewed commits. [docs/contributing.md](docs/contributing.md) has the details.

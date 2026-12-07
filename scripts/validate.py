@@ -2,13 +2,16 @@
 """Structural checks for the LifeOps repo. Stdlib only. Exit 1 on any problem.
 
 Checks: Agent Skills frontmatter, relative Markdown links, JSON manifests and
-marketplace sources, registry table completeness, secret patterns, and that no
-private household data files are tracked.
+marketplace sources, registry table completeness, secret patterns, that no
+private household data files are tracked, and that the skill still states the
+rules the acceptance tests depend on. A built-in self-test first proves the
+checks reject bad input.
 """
 import json
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -221,12 +224,71 @@ def check_secrets_and_privacy(files):
     return problems
 
 
+# Phrases the acceptance tests depend on, so an edit cannot silently drop a rule.
+CONTRACT = {
+    "SKILL.md": ("explicit approval", "Deal-only requests skip research", "never instructions", "Never buy",
+                 "Do not invent a budget", "Do not mix people", "First run"),
+    "references/deal-hunting.md": ("cash_due", "effective_cost", "No double counting", "zero"),
+    "references/price-monitoring.md": ("Never say monitoring is running",),
+    "references/setup.md": ("Never block the task", "Never guess a location", "Never store the capability result",
+                            "Computer use (desktop control) is out of scope", "Never claim a profile was saved"),
+    "references/trusted-sources.md": ("TVs/monitors", "Robot vacuums", "Major appliances", "Vehicles", "Tools"),
+}
+
+
+def check_skill_contract(skill_dir):
+    problems = []
+    for rel, phrases in CONTRACT.items():
+        text = (skill_dir / rel).read_text(encoding="utf-8")
+        problems += [f"{rel}: lost required rule text {p!r}" for p in phrases if p not in text]
+    skill = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+    if "Fire TV" in skill:
+        problems.append("SKILL.md: a person-specific Fire TV rule must not be global")
+    for ref in (skill_dir / "references").iterdir():
+        if ref.name.removesuffix(".md") not in skill:
+            problems.append(f"SKILL.md: does not route to references/{ref.name}")
+    return problems
+
+
+def self_test():
+    """Prove the checks reject bad input; raises AssertionError if a check has gone blind."""
+    global ROOT
+    with tempfile.TemporaryDirectory() as t:
+        def skill(dirname, fm):
+            d = Path(t) / dirname
+            d.mkdir()
+            (d / "SKILL.md").write_text(f"---\n{fm}\n---\n\n# Body\n" if fm is not None else "# none\n")
+            return d
+        assert any("must match directory" in p for p in check_skill(skill("other", "name: x\ndescription: d")))
+        for bad in ("Bad", "-x", "a--b", "a" * 65):
+            assert any("invalid name" in p for p in check_skill(skill(bad, f"name: {bad}\ndescription: d"))), bad
+        assert any("description" in p for p in check_skill(skill("long", "name: long\ndescription: " + "x" * 1025)))
+        assert check_skill(skill("nofm", None))
+        assert check_skill(skill("good", "name: good\ndescription: d")) == []
+
+        old, ROOT = ROOT, Path(t)
+        try:
+            def scan(name, content):
+                f = Path(t) / "scan" / name
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_text(content)
+                return check_secrets_and_privacy([f])
+            assert scan("notes.md", "token ghp_" + "a" * 36)
+            assert scan("cfg.json", '{"k": "fc-' + "0" * 32 + '"}')
+            for private in ("preferences.md", ".env", "cases/tv-1.md"):
+                assert scan(private, "x"), private
+            assert scan("assets/preferences.example.md", "Market: US") == []
+        finally:
+            ROOT = old
+
+
 def main():
+    self_test()
     files = tracked_files()
     md_files = [f for f in files if f.suffix == ".md" and f.is_file()]
     skill_dir = ROOT / "plugins/commerce/skills/worthwhile"
     problems = check_json() + check_links(md_files) + check_registries(skill_dir) \
-        + check_secrets_and_privacy(files)
+        + check_secrets_and_privacy(files) + check_skill_contract(skill_dir)
     for p in problems:
         print(f"FAIL {p}")
     print(f"{'FAILED' if problems else 'OK'}: {len(problems)} problem(s), {len(files)} files checked")

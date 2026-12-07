@@ -10,11 +10,10 @@
 ## Making a change
 
 1. Branch: `git switch -c <topic>`.
-2. Edit. If you add a reference file, link it from `SKILL.md` (a test checks every reference is routed).
+2. Edit. If you add a reference file, link it from `SKILL.md` (the validator checks every reference is routed).
 3. Run checks:
    ```bash
    python3 scripts/validate.py
-   python3 -m unittest discover -s tests
    claude plugin validate . --strict && claude plugin validate plugins/commerce --strict   # if Claude Code is installed
    python3 scripts/smoke.py --harness claude   # optional, uses model calls; see tests/README.md
    ```

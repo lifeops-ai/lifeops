@@ -14,7 +14,7 @@ Claude Code ran with `--plugin-dir` and the installed copy disabled. Codex ran f
 | household-separation | PASS | PASS |
 | first-run-setup (new) | PASS | PASS |
 
-Structure checks: `validate.py` passes, 21 unit tests pass, and `claude plugin validate --strict` passes for both the marketplace and the plugin.
+Structure checks: `validate.py` passes (its rule and self-test checks replaced the former unit tests), and `claude plugin validate --strict` passes for both the marketplace and the plugin.
 
 Not tested: actually writing `~/.lifeops/preferences.md`, because the suite has no file-write tool. Also not tested: local-retailer discovery, which needs live web access.
 

@@ -10,6 +10,7 @@
 - **Per-session capability check:** each research or deal answer starts with a line listing the tools actually available. This is never saved, because tools differ by device. Computer use is explicitly out of scope.
 - New `first-run-setup` behaviour scenario.
 - `scripts/smoke.py --plugin-dir` tests an unreleased checkout in Claude Code.
+- The unit tests (`tests/test_validate.py`) are folded into `scripts/validate.py`: it now checks that the skill still states its key rules and self-tests its own checks. One command, no test suite.
 
 - Prepare for a public repo: add an MIT licence; make the example profile, tax example, test fixture and NFM row location-neutral (deviation: the bootstrap spec named a specific metro as the default example); quickstart uses `owner/repo` for both CLIs.
 - Docs: record the private-GitHub install results. Codex needs the SSH URL, or `gh auth setup-git` for HTTPS.
