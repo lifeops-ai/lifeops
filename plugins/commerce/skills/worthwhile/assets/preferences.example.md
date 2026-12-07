@@ -7,7 +7,7 @@ This is a sanitized example. Copy it **outside the plugin and outside Git** (for
 - Market: United States
 - Region: <City, ST> (city or metro level is enough; never a street address)
 - Memberships held: <e.g. Costco, Amazon Prime>  (only list ones actually held)
-- Eligibility programs: <e.g. household employee pricing; only list ones actually held>
+- Eligibility programs: <none; programs are individual and go in each person's section>
 - Research depth: comprehensive
 - Compare online and local stores: yes
 - Quality: premium if the benefit is real; no assumed budget ceiling

@@ -40,7 +40,7 @@ Store outside the plugin source and outside Git (for example ~/.lifeops/commerce
 ## Deal-changing answers
 
 - Trade-in: <none | item and value>
-- Condition accepted: <new | open-box | refurbished>
+- Condition accepted: <new | open-box | refurbished | used>
 - Eligibility: <program, or none>
 - Timing: <need-by date, or flexible>
 

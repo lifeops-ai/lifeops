@@ -28,7 +28,7 @@ Ask everything in **one short message**, and let the user skip any question:
 
 1. **Country and market.** Ask for country and market; there is no default.
 2. **City or metro area**, for local retailers, stock and tax. City or metro is enough. Use a ZIP code only if the user offers one. Never ask for a street address.
-3. **Memberships actually held**: Costco, Sam's Club, Amazon Prime, Best Buy, Target Circle, and so on. Membership-only offers depend on this. Eligibility programs (a student or education store, employee pricing, military or government) are asked later, with the deal-changing questions in [deal-hunting.md](deal-hunting.md); save the ones the user confirms with consent.
+3. **Memberships actually held**: Costco, Sam's Club, Amazon Prime, Best Buy, Target Circle, and so on. Membership-only offers depend on this. Eligibility programs (a student or education store, employee pricing, military or government) are asked later, with the deal-changing questions in [deal-hunting.md](deal-hunting.md); save the ones the user confirms, with consent, in that person's own section, never the shared one.
 4. **Whose profile is this?** A label is enough ("Alex", "Person A"). Also ask whether any of it is shared with a household.
 
 Optional, only if the user wants: brands to avoid, default research depth, and category rules (for example "avoid Fire TV OS"). These go in that person's own section.
