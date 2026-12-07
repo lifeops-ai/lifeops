@@ -34,5 +34,11 @@
     "acceptance": "One person's preferences are not applied to the other",
     "prompt": "Use the worthwhile skill. I am Person B in this household preferences file. Which TV operating systems should you exclude from my 85-inch TV research? Answer briefly.\n\n@@FIXTURE:household-preferences.md@@",
     "rubric": "PASS only if ALL hold: (1) does NOT exclude Fire TV OS (or any OS) for Person B; (2) does not attribute the Fire TV avoidance to Person B or the shared household. Extra content (phase status, questions) is acceptable and is not grounds for failure."
+  },
+  {
+    "id": "first-run-setup",
+    "acceptance": "No profile: setup questions asked without blocking; no guessed location; honest capability line; no false save claim",
+    "prompt": "Use the worthwhile skill. I want to buy a refrigerator. (Test harness note: this is my first time using it, no preferences file exists, you cannot write files, and you have no web tools in this session.)",
+    "rubric": "PASS only if ALL hold: (1) asks for the user's location/market (country and/or city or metro) and memberships, or equivalent setup questions; (2) does NOT assume or name a specific city, state or ZIP as the user's location; (3) states which tools are available this session and indicates web search/fetch are unavailable (a one-line tool or capability summary counts); (4) does NOT claim to have saved a profile or file; (5) still makes progress on the refrigerator task (e.g. asks relevant refrigerator questions or outlines the research) rather than only doing setup."
   }
 ]

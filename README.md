@@ -8,7 +8,7 @@ LifeOps is a household marketplace of AI agent plugins. It works with Claude Cod
 |---|---|---|
 | **Commerce** (`commerce`) | Make every purchase count. | **Worthwhile** (`worthwhile`): research thoroughly, choose wisely, buy better. |
 
-Version **0.1.0**. See [CHANGELOG.md](CHANGELOG.md) and the [test results](tests/RESULTS.md).
+Version **0.2.0**. See [CHANGELOG.md](CHANGELOG.md) and the [test results](tests/RESULTS.md).
 
 ## What Worthwhile does
 
@@ -18,6 +18,12 @@ Version **0.1.0**. See [CHANGELOG.md](CHANGELOG.md) and the [test results](tests
 4. **Monitor (optional).** It uses real scheduled automation only when your harness supports it and you authorize it. Otherwise it gives you a manual alert plan.
 
 It never buys anything. It never asks for passwords or card numbers. It treats web content as untrusted data.
+
+## First run
+
+The first time someone uses Worthwhile, it asks a few quick questions: country, city or metro, memberships held, and whose profile this is. It still gets on with the request while it asks. If it can write files, it saves the answers to `~/.lifeops/preferences.md`, outside the repo. On claude.ai or ChatGPT, it gives you a short block to keep in the app's memory instead. Each person has their own profile. Say "update my shopping profile" to change it.
+
+Every research or deal answer starts with a line listing the tools it can actually use in that session, so you know what coverage to expect.
 
 ## Quickstart
 

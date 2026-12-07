@@ -12,6 +12,8 @@ This is a sanitized example. Copy it **outside the plugin and outside Git** (for
 - Quality: premium if the benefit is real; no assumed budget ceiling
 - Household requirements: <e.g. hardwood floors, pets, a 240 V dryer outlet>
 
+- Local retailers (discovered <YYYY-MM-DD>; re-check after six months): <filled in by the first deal hunt, with consent>
+
 ## Person A (individual — opt-in)
 
 - Budget: <none | amount>

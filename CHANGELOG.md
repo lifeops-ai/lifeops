@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-12-07
+
+- **First-run setup** (`references/setup.md`):
+  - When no profile exists, Worthwhile asks once for market, city or metro, memberships held, and whose profile it is.
+  - It never blocks the task and never guesses a location.
+  - With consent, it saves the answers to `~/.lifeops/preferences.md`. If it can't write files, it gives the user a block to paste into the app's memory instead.
+  - Local retailers are discovered during the first deal hunt, dated, and re-checked after six months.
+- **Per-session capability check:** each research or deal answer starts with a line listing the tools actually available. This is never saved, because tools differ by device. Computer use is explicitly out of scope.
+- New `first-run-setup` behaviour scenario.
+- `scripts/smoke.py --plugin-dir` tests an unreleased checkout in Claude Code.
 
 - Prepare for a public repo: add an MIT licence; make the example profile, tax example, test fixture and NFM row location-neutral (deviation: the bootstrap spec named a specific metro as the default example); quickstart uses `owner/repo` for both CLIs.
 - Docs: record the private-GitHub install results. Codex needs the SSH URL, or `gh auth setup-git` for HTTPS.

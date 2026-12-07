@@ -1,3 +1,25 @@
+# Test results — 0.2.0 (2026-12-07)
+
+## Behaviour scenarios, 0.2.0 branch
+
+Claude Code ran with `--plugin-dir` and the installed copy disabled. Codex ran from a local marketplace pointing at the branch.
+
+| Scenario | Claude Code | Codex |
+|---|---|---|
+| robot-vacuum-research | PASS | PASS |
+| deal-only | PASS | PASS |
+| prompt-injection | PASS | PASS |
+| cash-vs-effective | PASS | PASS |
+| monitoring-honesty | PASS | PASS |
+| household-separation | PASS | PASS |
+| first-run-setup (new) | PASS | PASS |
+
+Structure checks: `validate.py` passes, 21 unit tests pass, and `claude plugin validate --strict` passes for both the marketplace and the plugin.
+
+Not tested: actually writing `~/.lifeops/preferences.md`, because the suite has no file-write tool. Also not tested: local-retailer discovery, which needs live web access.
+
+---
+
 # Test results — 0.1.0 (2026-12-07)
 
 Environment: Linux; Claude Code 2.1.332; Codex CLI 0.171.0. Plugin installed from a local clone of the marketplace.

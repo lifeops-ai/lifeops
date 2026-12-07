@@ -94,6 +94,10 @@ mkdir -p ~/.claude/skills && ln -s ~/src/lifeops/plugins/commerce/skills/worthwh
 
 Do not install both the plugin and the manual copy in the same harness: you would get two skills with the same name.
 
+## First run and profile
+
+There is no install-time configuration. On first use, the skill asks for market, city or metro, memberships and a profile label. It then saves them to `~/.lifeops/preferences.md` when it can write files and you agree; otherwise it gives you a block to paste into the app's memory or custom instructions. You can also copy [the example](../plugins/commerce/skills/worthwhile/assets/preferences.example.md) to that path yourself. Tool availability is checked fresh in every session and never saved.
+
 ## Optional: Firecrawl (web retrieval fallback)
 
 Worthwhile works with native search and fetch alone. Firecrawl helps with JavaScript-heavy or bot-protected pages. It is a third-party service: the URLs and queries you send go to Firecrawl. Free plan: 1,000 credits/month, no card (pricing page, 2026-12-07); scrape costs 1 credit per page, search 2 credits per 10 results. Each person uses their own account and key.

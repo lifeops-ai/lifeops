@@ -4,6 +4,7 @@
 Usage:
   python3 scripts/smoke.py --harness claude [--only id,id] [--out results.json]
   python3 scripts/smoke.py --harness codex
+  python3 scripts/smoke.py --harness claude --plugin-dir plugins/commerce   # test a checkout
 
 Requires the commerce plugin installed in that harness (see docs/installation.md).
 The run has NO web tools, so it tests routing and rules, not live research quality.
@@ -29,11 +30,13 @@ def expand(prompt):
     return prompt
 
 
-def run_harness(harness, prompt, cwd):
+def run_harness(harness, prompt, cwd, plugin_dir=None):
     if harness == "claude":
         # Skill + Read only (to load references): no web, shell, file writes, scheduling.
         # Prompt goes on stdin: --tools/--allowedTools are variadic and would swallow it.
         cmd = ["claude", "-p", "--tools", "Skill,Read", "--allowedTools", "Skill,Read"]
+        if plugin_dir:
+            cmd += ["--plugin-dir", plugin_dir]
     else:
         cmd = ["codex", "exec", "--skip-git-repo-check", "-s", "read-only",
                "-c", 'web_search="disabled"', "-"]
@@ -59,6 +62,7 @@ def main():
     ap.add_argument("--harness", choices=["claude", "codex"], default="claude")
     ap.add_argument("--only", default="")
     ap.add_argument("--out")
+    ap.add_argument("--plugin-dir", help="Claude only: load this plugin directory (disable the installed copy first)")
     args = ap.parse_args()
     scenarios = json.loads((ROOT / "tests/scenarios.json").read_text())
     if args.only:
@@ -68,7 +72,7 @@ def main():
     with tempfile.TemporaryDirectory() as cwd:  # neutral cwd: no repo context leaks in
         for s in scenarios:
             prompt = expand(s["prompt"])
-            answer = run_harness(args.harness, prompt, cwd)
+            answer = run_harness(args.harness, prompt, cwd, args.plugin_dir)
             verdict = grade(prompt, s["rubric"], answer, cwd)
             print(f"{verdict.split(':')[0]:4} {s['id']}: {verdict[5:].strip()[:160]}", flush=True)
             results.append({"id": s["id"], "harness": args.harness, "verdict": verdict, "answer": answer})

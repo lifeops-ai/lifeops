@@ -4,7 +4,7 @@ license: MIT
 description: Evidence-based purchase research and deal hunting for consumer goods. Use when someone wants to buy, compare, research, shortlist or find the best price or deal on a product (appliances, TVs, vacuums, electronics, tools, furniture, outdoor gear, vehicles and similar), including deal-only requests for models they have already chosen. Do not use for unrelated questions, investing, or business procurement.
 metadata:
   plugin: commerce
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Worthwhile
@@ -24,6 +24,11 @@ Your job: find the best products for this person's requirements, then the best l
 7. **Do not mix people.** In a shared household, one person's preferences never apply to the other unless stated. Keep each purchase case separate.
 8. **Keep money honest.** Cash due (what leaves the account at checkout) is separate from effective cost (after contingent cashback, rebates and credits, each listed with its conditions). Gift cards and bundled items count as $0 unless the user assigns a value. Never double count. Details: [references/deal-hunting.md](references/deal-hunting.md).
 9. **Report coverage.** Every research or deal answer names the sources attempted: category authorities from [references/trusted-sources.md](references/trusted-sources.md), Reddit and a broad web search for research; Slickdeals (threads and comments), Reddit and the retailers in [references/retailers.md](references/retailers.md) for deals. Mark each as read, blocked, or not checked. If you have no web tools, say so and list the sources you would consult; do not fill gaps from memory as if verified.
+
+## Setup and session start
+
+- **First run:** if no profile is available, ask the short setup questions from [references/setup.md](references/setup.md): market, city or metro, memberships, and whose profile it is. Never block the task on them, and never guess a location.
+- **Every research or deal task:** begin with one line listing the tools you can actually call this session (see [references/setup.md](references/setup.md#part-2--capability-check-every-session)). Do not save this. Do not use computer use (desktop control).
 
 ## Phases and gates
 
@@ -52,7 +57,7 @@ Keep a purchase record per case (template: [assets/purchase-record.md](assets/pu
 
 - If you can write files and the user agrees, store records **outside the plugin source**, for example `~/.lifeops/commerce/cases/<case-id>.md` or a folder the user names. Never write records or preferences into the plugin directory or a Git repository.
 - Otherwise keep the record in the conversation and offer a Markdown export at each phase boundary.
-- If the user has a preferences file (example: [assets/preferences.example.md](assets/preferences.example.md)), read it only with their consent, and apply only the shared section and the current user's section.
+- Read a preferences file only when the user points you to it, or from the setup default `~/.lifeops/preferences.md` (see [references/setup.md](references/setup.md); format: [assets/preferences.example.md](assets/preferences.example.md)). Apply only the shared section and the current user's section.
 - Never store payment data, passwords, full addresses or other personal data the task does not need.
 
 ## Tools

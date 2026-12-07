@@ -123,6 +123,13 @@ class SkillContract(unittest.TestCase):
     def test_fire_tv_rule_not_global(self):
         self.assertNotIn("Fire TV", self.skill)
 
+    def test_setup_rules(self):
+        setup = (self.refs / "setup.md").read_text()
+        for phrase in ("Never block the task", "Never guess a location", "Never store the capability result",
+                       "Computer use (desktop control) is out of scope", "Never claim a profile was saved"):
+            self.assertIn(phrase, setup)
+        self.assertIn("First run", self.skill)
+
     def test_every_reference_is_routed(self):
         for ref in self.refs.iterdir():
             self.assertIn(ref.name.removesuffix(".md"), self.skill, ref.name)
