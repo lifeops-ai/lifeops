@@ -15,6 +15,8 @@ Claude Code ran with `--plugin-dir` and the installed copy disabled. Codex ran f
 
 Structure checks: `validate.py` passes (including the new rule phrases), and `claude plugin validate --strict` passes for the marketplace and the plugin.
 
+Reruns after the final edits: `first-run-setup` on Claude Code failed 2 of 3 times because the answer said "I'd assume the US". The skill now forbids announcing a default country. After that fix it passed 2 of 3; the one failure was a self-contradictory grader verdict ("(1) is partly shaky … gets criterion (1) right") and no location was assumed. `optional-tools-absent` passed again.
+
 Not tested: the new research and deal steps on live web data (control query, page quotes, counter-evidence, recall checks), and the RTINGS and Keepa MCP servers themselves, which were never installed or run.
 
 ---

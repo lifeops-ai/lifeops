@@ -37,7 +37,7 @@ Rules:
 
 - **Never block the task.** Put the setup questions alongside the work. Deal-only requests, quick maths questions and urgent requests go ahead using clearly stated assumptions, with the setup offered at the end.
 - If the user skips setup, use only what they have said, state your assumptions, and do not ask again in this conversation.
-- Never guess a location from an IP address, the time zone, the language or other indirect signals. Ask.
+- Never guess a location or country from an IP address, the time zone, the language, the currency or other indirect signals, and do not announce a default such as "I'll assume the US". Ask, and keep advice market-neutral until the user answers.
 
 ### Saving
 

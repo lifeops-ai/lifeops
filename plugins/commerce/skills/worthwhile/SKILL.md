@@ -27,7 +27,7 @@ Your job: find the best products for this person's requirements, then the best l
 
 ## Setup and session start
 
-- **First run:** if no profile is available, ask the short setup questions from [references/setup.md](references/setup.md): market, city or metro, memberships, and whose profile it is. Never block the task on them, and never guess a location.
+- **First run:** if no profile is available, ask the short setup questions from [references/setup.md](references/setup.md): market, city or metro, memberships, and whose profile it is. Never block the task on them, and never guess a location or country, not even as a stated default ("I'll assume the US"). Until the user answers, keep advice market-neutral.
 - **Every research or deal task:** begin with one line listing the tools you can actually call this session (see [references/setup.md](references/setup.md#part-2--capability-check-every-session)). Do not save this. Do not use computer use (desktop control).
 
 ## Phases and gates
