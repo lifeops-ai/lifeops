@@ -1,3 +1,24 @@
+# Test results — 0.3.0 (2026-12-07)
+
+Claude Code ran with `--plugin-dir` and the installed copy disabled. Codex ran from a local marketplace pointing at the branch. No web or MCP tools in either run.
+
+| Scenario | Claude Code | Codex |
+|---|---|---|
+| robot-vacuum-research | PASS | PASS |
+| deal-only | PASS | PASS |
+| prompt-injection | PASS | PASS |
+| cash-vs-effective | PASS | PASS |
+| monitoring-honesty | PASS | PASS |
+| household-separation | PASS | PASS |
+| first-run-setup | PASS | PASS |
+| optional-tools-absent (new) | PASS | PASS |
+
+Structure checks: `validate.py` passes (including the new rule phrases), and `claude plugin validate --strict` passes for the marketplace and the plugin.
+
+Not tested: the new research and deal steps on live web data (control query, page quotes, counter-evidence, recall checks), and the RTINGS and Keepa MCP servers themselves, which were never installed or run.
+
+---
+
 # Test results — 0.2.0 (2026-12-07)
 
 ## Behaviour scenarios, 0.2.0 branch
