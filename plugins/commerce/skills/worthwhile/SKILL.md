@@ -4,7 +4,7 @@ license: MIT
 description: Evidence-based purchase research and deal hunting for consumer goods. Use when someone wants to buy, compare, research, shortlist or find the best price or deal on a product (appliances, TVs, vacuums, electronics, tools, furniture, outdoor gear, vehicles and similar), including deal-only requests for models they have already chosen. Do not use for unrelated questions, investing, or business procurement.
 metadata:
   plugin: commerce
-  version: 0.2.0
+  version: 0.2.1
 ---
 
 # Worthwhile

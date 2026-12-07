@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 — 2026-12-07
 
 - Docs: replace the spouse-onboarding section with plain claude.ai steps. claude.ai can add the marketplace straight from GitHub and keep it updated. Nobody needs repo access to use the plugin.
 - Docs: one short section for other Agent Skills tools (point them at the skill folder) instead of per-vendor steps; ChatGPT skill upload for eligible plans; private-repo access no longer assumes the GitHub CLI.
