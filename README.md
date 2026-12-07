@@ -41,7 +41,7 @@ codex plugin marketplace add karthicraghupathi/lifeops
 codex plugin add commerce@lifeops
 ```
 
-If you install from a **private** fork, run `gh auth setup-git` first, or use the SSH URL form with Codex (`git@github.com:OWNER/lifeops.git`); see [docs/installation.md](docs/installation.md).
+If you install from a **private** fork, set up Git access first (SSH or a credential helper), or use the SSH URL form with Codex (`git@github.com:OWNER/lifeops.git`); see [docs/installation.md](docs/installation.md).
 
 Start a new session, then try:
 
@@ -52,7 +52,7 @@ Start a new session, then try:
 - "Find the best price for this exact model; skip product research."
 - "Let me know when either drops below $800."
 
-Other coding agents (GitHub Copilot, Gemini CLI, Cursor, OpenCode, Goose, Amp, Windsurf and more): `gh skill install karthicraghupathi/lifeops worthwhile --agent universal --scope user`.
+Other coding agents (GitHub Copilot, Gemini CLI, Cursor, OpenCode, Goose, Amp, Windsurf and more) and chat apps without skill support (Gemini, ChatGPT Free/Plus/Pro): see [docs/installation.md](docs/installation.md#other-coding-agents-github-copilot-gemini-cli-cursor-opencode-goose-amp-windsurf-and-more).
 
 [docs/installation.md](docs/installation.md) has the full steps for each client: install, update, uninstall, cloud uploads, the manual skill fallback and the optional Firecrawl setup. [docs/compatibility.md](docs/compatibility.md) records what has been tested.
 
