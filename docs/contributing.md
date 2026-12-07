@@ -32,4 +32,4 @@
 
 ## Releases
 
-Tag `vX.Y.Z` after merging to `main`. Users update with the commands in [installation.md](installation.md#claude-code-cli-desktop-code-tab-and-vs-code-use-the-same-settings). Cloud uploads (claude.ai) are snapshots: rebuild with `python3 scripts/package.py` and re-upload.
+A release is the version bump merged to `main`. There are no GitHub releases or tags to maintain: every install route reads the repository. Do not publish a GitHub release; tools such as `gh skill install` prefer the latest release over `main`, so a stale one would pin people to an old version. Users update with the commands in [installation.md](installation.md#claude-code-cli-desktop-code-tab-and-vs-code-use-the-same-settings). If someone needs a zip for a manual upload, build it with `python3 scripts/package.py`.

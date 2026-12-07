@@ -2,8 +2,10 @@
 
 ## Unreleased
 
-- Docs: install steps for other Agent Skills clients (GitHub Copilot, Gemini CLI, OpenCode, Goose, Amp, Windsurf, Cursor) using each client's installer or a git clone into `~/.agents/skills` (`gh skill install` is an optional shortcut); ChatGPT skill upload for eligible plans; a single-file `worthwhile-instructions-<ver>.md` (built by `package.py`) for chat apps without skill support.
-- Docs: replace the spouse-onboarding section with plain claude.ai steps. claude.ai can add the marketplace straight from GitHub and keep it updated; the skill-only route is still a zip upload. Nobody needs repo access to use the plugin.
+- Docs: replace the spouse-onboarding section with plain claude.ai steps. claude.ai can add the marketplace straight from GitHub and keep it updated. Nobody needs repo access to use the plugin.
+- Docs: one short section for other Agent Skills tools (point them at the skill folder) instead of per-vendor steps; ChatGPT skill upload for eligible plans; private-repo access no longer assumes the GitHub CLI.
+- No GitHub releases: every install route reads the repository directly. `scripts/package.py` builds zips on request.
+- Skill: "one spouse's preferences" now reads "one person's preferences".
 
 ## 0.2.0 — 2026-12-07
 

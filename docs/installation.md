@@ -70,65 +70,27 @@ Documented by Anthropic, **untested** here. Cloud sessions do **not** read your 
 
 **Plugin from GitHub (recommended; updates itself).** <https://claude.ai/customize/plugins> → **Add** → **Add marketplace** → `OWNER/lifeops` (or the full GitHub URL), then install **Commerce**. For a private repo, the dialog asks you to connect GitHub and give the Claude GitHub App access to the repo. To get new versions, choose **Check for updates**, or turn on **Sync automatically**. The docs do not list which plans can add a personal marketplace; on Team and Enterprise an Owner decides whether members may. Source: <https://claude.com/docs/plugins/overview>.
 
-**Zip uploads (snapshots; re-upload after each release).** Download from the GitHub release, or build with `python3 scripts/package.py`:
+**Zip uploads (snapshots; only when the GitHub route is not available, for example a plan that cannot add plugins).** Ask the maintainer for a zip, or build one with `python3 scripts/package.py`. Re-upload after each new version.
 
 1. Plugin: <https://claude.ai/customize/plugins> → **Add** → **Upload plugin** → `commerce-plugin-<ver>.zip`.
 2. Skill only: <https://claude.ai/customize/skills> → **+** → **Create skill** → **Upload a skill** → `worthwhile-skill-<ver>.zip`. Skills cannot be installed from GitHub directly. They are available on all plans, including Free, and need code execution turned on (Team/Enterprise: an admin enables Skills). Source: <https://support.claude.com/en/articles/12512180-use-skills-in-claude>.
 
 ## ChatGPT (web, desktop, mobile) — untested
 
-ChatGPT itself (not Codex) can use skills on eligible Business, Enterprise, Healthcare and Edu plans, if the workspace allows it. Free, Plus and Pro are not mentioned in OpenAI's docs. Sidebar → **Plugins** → **Skills** → **Add** → **Upload from your computer**, then upload `worthwhile-skill-<ver>.zip` from the GitHub release. ChatGPT may mark an upload "Needs Review". It uses the skill automatically, or pick it with `@`. OpenAI does not document the accepted zip layout, so this route is untested. Source: <https://help.openai.com/en/articles/20001066-skills-in-chatgpt>.
+ChatGPT itself (not Codex) can use uploaded skills on eligible Business, Enterprise, Healthcare and Edu plans, if the workspace allows it. Sidebar → **Plugins** → **Skills** → **Add** → **Upload from your computer**, with a skill zip (see the zip route above). Source: <https://help.openai.com/en/articles/20001066-skills-in-chatgpt>.
 
-## Other coding agents (GitHub Copilot, Gemini CLI, Cursor, OpenCode, Goose, Amp, Windsurf and more)
+## Other tools (GitHub Copilot, Gemini CLI, Cursor, OpenCode and others)
 
-Worthwhile is a plain [Agent Skills](https://agentskills.io/) folder, so most coding agents can use it. You only need `git`.
-
-**1. Use the agent's own installer if it has one:**
-
-| Client | Install | User skill folder | Invoke |
-|---|---|---|---|
-| GitHub Copilot (CLI, VS Code agent mode) | VS Code: Agent Customizations → Browse (preview); or the copy step below | `~/.copilot/skills` or `~/.agents/skills` | Automatic, or `/worthwhile` |
-| Gemini CLI | `gemini skills install https://github.com/OWNER/lifeops --path plugins/commerce/skills/worthwhile --scope user` | `~/.gemini/skills` or `~/.agents/skills` | Automatic (asks consent) |
-| Amp | `amp skill add <url> --global` (subfolder support undocumented; the copy step below is safer) | `~/.config/agents/skills` or `~/.agents/skills` | Automatic |
-| OpenCode | Copy step below | `~/.config/opencode/skills`; also reads `~/.agents/skills`, `~/.claude/skills` | Automatic, or `@worthwhile` |
-| Goose | Copy step below | `~/.agents/skills`; also reads `~/.claude/skills` | Automatic, or `/skills worthwhile` |
-| Windsurf (Devin Local) | Copy step below | `~/.config/devin/skills` or `~/.agents/skills` | Automatic, or `/worthwhile` |
-| Cursor | Copy step below, into the folder its docs name | Cursor's docs could not be checked | — |
-
-**2. Or copy the folder with git (works for all of them).** `~/.agents/skills` is read by Codex, GitHub Copilot, Gemini CLI, OpenCode, Goose, Amp and Windsurf, per their docs:
+Worthwhile is a standard [Agent Skill](https://agentskills.io/). The skill is the folder `plugins/commerce/skills/worthwhile`. Install it the way your tool installs skills. Most tools read `~/.agents/skills`, so this usually works:
 
 ```bash
 git clone https://github.com/OWNER/lifeops.git ~/src/lifeops
 mkdir -p ~/.agents/skills
 ln -s ~/src/lifeops/plugins/commerce/skills/worthwhile ~/.agents/skills/worthwhile
-# later, to update:
-git -C ~/src/lifeops pull
+# update later with: git -C ~/src/lifeops pull
 ```
 
-On Windows, or for a client with its own folder, copy `plugins/commerce/skills/worthwhile` into that folder instead of linking it. Then copy it again after each update.
-
-**3. Optional shortcut if you already use the GitHub CLI** (`gh` 2.90 or later; `gh skill` is in preview). It finds the skill under `plugins/` and installs the latest release:
-
-```bash
-gh skill install OWNER/lifeops worthwhile --agent universal --scope user   # → ~/.agents/skills/worthwhile (tested)
-gh skill update                                                            # later
-```
-
-Use `--agent <name>` for a client with its own folder; `gh skill install --help` lists about 50.
-
-Install it **once per client**. Several clients read both `~/.agents/skills` and `~/.claude/skills`, and Claude Code also loads the plugin. Two copies give you two skills with the same name. If you use the Claude Code plugin, do not also put the skill in `~/.claude/skills`.
-
-Sources (read 2026-12-07): [Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md), [OpenCode](https://opencode.ai/docs/skills/), [Goose](https://block.github.io/goose/docs/guides/context-engineering/using-skills), [Amp](https://ampcode.com/docs/customize/skills), [Windsurf](https://docs.devin.ai/desktop/cascade/skills), [client list](https://agentskills.io/clients). Only the `gh skill install --agent universal` line was run here. None of these clients was tested with the skill.
-
-## Any other AI chat app (Gemini, ChatGPT Free/Plus/Pro, Claude Projects) — untested
-
-Apps without skill support can still follow the instructions as a project:
-
-1. Download `worthwhile-instructions-<ver>.md` from the GitHub release. It is the whole skill in one file.
-2. Create a **Gemini Gem**, a **ChatGPT Project or custom GPT**, or a **Claude Project**, and upload the file as knowledge. In the instructions box, write: "Follow the attached Worthwhile instructions for every shopping request."
-3. Shop inside that Gem, GPT or project.
-
-This is weaker than a real skill. It works only inside that project, it does not trigger by itself, and the app may not read every section. Check each app's current limits on instructions and files.
+Install it once per tool. A tool that reads several skill folders, or Claude Code with the plugin installed, would otherwise see two skills with the same name.
 
 ## First run and profile
 
