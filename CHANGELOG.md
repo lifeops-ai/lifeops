@@ -7,6 +7,7 @@ Ideas adapted (in our own words) from community shopping skills, reviewed read-o
 - **Research:** search four candidate pools and stop after two consecutive rounds with nothing new; a counter-evidence pass (faults, failures, recalls, a better alternative) before the shortlist, reporting "none found" rather than "safe"; the top pick needs two independent sources on the same variant, and store listings are never a spec source.
 - **Deals:** a control query before calling a retailer "not carried"; a final verification pass that quotes the page text for each presented offer and drops links that redirect; aggregator prices stay "reported" until seen on the retailer page; seller-risk and recall checks on the exact unit offered; a "Buy now or wait" recommendation with its evidence.
 - **Optional data tools:** RTINGS (`rtings-mcp`) for test data and Keepa (`keepa-mcp`, paid key) for Amazon price history, detected each session, read-only, never bundled, with fallbacks. ShopSavvy only if the user connects it. Install notes in docs/installation.md (untested).
+- **Fan out and converge:** independent research and deal lanes run in parallel where the harness supports it (sequentially otherwise), scaled to the purchase; helpers get only product terms and read-only rules, their output is treated as data, results converge in one reconcile and coverage step, and verification uses a fresh helper where possible.
 - New `optional-tools-absent` behaviour scenario; the validator checks the new rule phrases.
 
 ## 0.2.1 — 2026-12-07

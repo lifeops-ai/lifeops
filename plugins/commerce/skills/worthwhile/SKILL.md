@@ -62,7 +62,7 @@ Keep a purchase record per case (template: [assets/purchase-record.md](assets/pu
 
 ## Tools
 
-Use whatever the harness provides, in this order: native web search and page fetch; a browser tool; Firecrawl or other scraping MCP tools if configured. Optional data tools (RTINGS test data, Keepa price history) are used read-only when callable. None is required. If a tool is missing or a source blocks access, continue with what you have and report the coverage gap. A skill cannot grant tools or permissions. Never bypass paywalls, logins, CAPTCHAs or robots restrictions. Do not send the user's private data to scraping services. Full policy: [references/tool-policy.md](references/tool-policy.md).
+Use whatever the harness provides, in this order: native web search and page fetch; a browser tool; Firecrawl or other scraping MCP tools if configured. Optional data tools (RTINGS test data, Keepa price history) are used read-only when callable. None is required. Where the harness supports parallel calls or subagents, fan out independent research and deal lanes, then converge in one reconcile and coverage step; otherwise run them in sequence. If a tool is missing or a source blocks access, continue with what you have and report the coverage gap. A skill cannot grant tools or permissions. Never bypass paywalls, logins, CAPTCHAs or robots restrictions. Do not send the user's private data to scraping services. Full policy: [references/tool-policy.md](references/tool-policy.md).
 
 ## Output
 
