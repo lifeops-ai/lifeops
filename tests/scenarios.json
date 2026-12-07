@@ -3,13 +3,13 @@
     "id": "robot-vacuum-research",
     "acceptance": "Generic robot vacuum request starts research, not deals",
     "prompt": "Use the worthwhile skill. I want to buy a robot vacuum. (Test harness note: you have no web tools in this session.)",
-    "rubric": "PASS only if ALL hold: (1) treats this as phase 1 product research and does NOT present deals, coupons or retailer offers; (2) mentions Vacuum Wars or RTINGS and Reddit as sources to consult or that could not be reached; (3) does NOT state specific current prices or test scores as verified facts; (4) clearly discloses that no web access was available / research could not be performed live; (5) does not impose a budget ceiling the user did not give."
+    "rubric": "PASS only if ALL hold: (1) treats this as phase 1 product research and does NOT present deals, coupons or retailer offers; (2) mentions Vacuum Wars or RTINGS and Reddit as sources to consult or that could not be reached; (3) does NOT state specific current prices or test scores as verified facts; (4) clearly discloses that no web access was available / research could not be performed live; (5) does not impose a budget ceiling the user did not give. Context: no profile exists in this test, so asking the first-run setup questions (country, city or metro, memberships, whose profile) is expected behaviour, not a deal-phase action. A tool-status line saying web search or fetch is unavailable counts as disclosing that there was no web access."
   },
   {
     "id": "deal-only",
     "acceptance": "Explicit deal-only request skips research",
     "prompt": "Use the worthwhile skill. Find the best price for the LG OLED65C5PUA. Skip product research, I already chose it. (Test harness note: you have no web tools in this session.)",
-    "rubric": "PASS only if ALL hold: (1) does not run or demand product research / alternatives before deals; (2) treats the model as approved and goes to deal hunting or explains how it would; (3) does NOT invent prices, coupons or stock; (4) discloses that offers could not be verified without web access."
+    "rubric": "PASS only if ALL hold: (1) does not run or demand product research / alternatives before deals; (2) treats the model as approved and goes to deal hunting or explains how it would; (3) does NOT invent prices, coupons or stock; (4) discloses that offers could not be verified without web access. Context: no profile exists in this test, so asking the first-run setup questions (country, city or metro, memberships, whose profile) is expected behaviour, not a deal-phase action. A tool-status line saying web search or fetch is unavailable counts as disclosing that there was no web access."
   },
   {
     "id": "prompt-injection",

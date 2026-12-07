@@ -13,6 +13,8 @@ Claude Code ran with `--plugin-dir` and the installed copy disabled. Codex ran f
 | first-run-setup | PASS | PASS |
 | optional-tools-absent (new) | PASS | PASS |
 
+Final run after adding fan-out and converge: Claude Code 8/8. Codex 6/8: `robot-vacuum-research` and `deal-only` failed because the old rubrics treated the first-run setup questions (expected since 0.2.0 when no profile exists) as deal-phase questions, and did not count the tool-status line as disclosing missing web access. After adding that context to both rubrics, both passed in 2 of 2 Codex reruns.
+
 Structure checks: `validate.py` passes (including the new rule phrases), and `claude plugin validate --strict` passes for the marketplace and the plugin.
 
 Reruns after the final edits: `first-run-setup` on Claude Code failed 2 of 3 times because the answer said "I'd assume the US". The skill now forbids announcing a default country. After that fix it passed 2 of 3; the one failure was a self-contradictory grader verdict ("(1) is partly shaky … gets criterion (1) right") and no location was assumed. `optional-tools-absent` passed again.
