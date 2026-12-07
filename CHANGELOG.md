@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Prepare for a public repo: add an MIT licence; make the example profile, tax example, test fixture and NFM row location-neutral (deviation: the bootstrap spec named a specific metro as the default example); quickstart uses `owner/repo` for both CLIs.
 - Docs: record the private-GitHub install results. Codex needs the SSH URL, or `gh auth setup-git` for HTTPS.
 
 ## 0.1.0 — 2026-12-07

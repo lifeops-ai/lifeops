@@ -11,5 +11,7 @@
     "product-research",
     "deals",
     "household"
-  ]
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/karthicraghupathi/lifeops"
 }

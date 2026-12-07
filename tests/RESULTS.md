@@ -9,7 +9,7 @@ Environment: Linux; Claude Code 2.1.332; Codex CLI 0.171.0. Plugin installed fro
 | `python3 scripts/validate.py` | Pass |
 | `python3 -m unittest discover -s tests` (20 tests) | Pass |
 | `claude plugin validate . --strict` (marketplace) | Pass |
-| `claude plugin validate plugins/commerce --strict` | Pass. Directory-submission notes only: no LICENSE, no icon (intentional, see compatibility.md) |
+| `claude plugin validate plugins/commerce --strict` | Pass. Directory-submission note only: no icon (intentional, see compatibility.md). (LICENSE added after 0.1.0.) |
 | `codex plugin marketplace add` + `codex plugin add commerce@lifeops` | Pass; Codex reads `.agents/plugins/marketplace.json` |
 | `claude plugin marketplace add` + `claude plugin install commerce@lifeops` | Pass |
 | Private GitHub install, Claude Code (`claude plugin marketplace add karthicraghupathi/lifeops`) | Pass (SSH); install + discovery OK |

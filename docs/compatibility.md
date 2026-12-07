@@ -32,7 +32,7 @@ Neither CLI stores a GitHub token. Both run `git` with the machine's credentials
 | One canonical skill at `plugins/commerce/skills/worthwhile/` | Both Claude Code and Codex discover `skills/<name>/SKILL.md` under the plugin root. No duplication. |
 | Codex uses `.codex-plugin/plugin.json` (compatibility layout) | Matches the bootstrap layout; OpenAI documents it as supported. OpenAI now *recommends* a portable root `plugin.json` ("Agent Plugins" schema); adopting it is a possible later migration (see Known issues). |
 | Codex `interface` without `composerIcon`/`logo` | The submission reference lists them as required for directory submission; local install works without them (tested). Not submitting publicly. |
-| No `license` / LICENSE | Private household repo. `claude plugin validate` notes the plugin *directory* would refuse it; that does not affect installation. |
+| MIT licence | Root `LICENSE`, plus `license` in both plugin manifests and the skill frontmatter, so others may reuse it. |
 | No `.mcp.json` in the plugin | Optional integrations stay optional and keyless installs stay clean. |
 | Frontmatter `metadata.version` | Agent Skills allows string metadata; kept in lockstep with manifests by `scripts/validate.py`. |
 

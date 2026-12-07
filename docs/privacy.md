@@ -4,7 +4,7 @@
 
 | Data | Where | In Git? |
 |---|---|---|
-| Workflows, registries, templates, manifests | This repository | Yes (shared, private repo) |
+| Workflows, registries, templates, manifests | This repository | Yes (safe to publish: contains no personal data) |
 | Sanitized example preferences | `plugins/commerce/skills/worthwhile/assets/preferences.example.md` | Yes |
 | Your real preferences | Outside the repo, e.g. `~/.lifeops/preferences.md` | **No** |
 | Purchase records | Outside the repo, e.g. `~/.lifeops/commerce/cases/<case-id>.md` | **No** |

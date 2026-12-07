@@ -7,9 +7,9 @@ The repository is the marketplace. Its catalogs are:
 - `.claude-plugin/marketplace.json` (Claude Code; Codex and the ChatGPT desktop app can also read it)
 - `.agents/plugins/marketplace.json` (Codex; preferred by Codex when both exist — tested)
 
-Replace `OWNER` below with the GitHub account that hosts the private repo (`karthicraghupathi` for this household's copy).
+Replace `OWNER` below with the GitHub account that hosts the repo (`karthicraghupathi` for the original). The Git-access prerequisite below applies only to a **private** repo or fork.
 
-## Prerequisite: Git access to the private repo
+## Prerequisite (private repos only): Git access
 
 Both CLIs fetch Git marketplaces with your machine's own Git credentials. Neither has a token field.
 

@@ -2,7 +2,7 @@
 
 Intelligence for everyday life.
 
-LifeOps is a private household marketplace of AI agent plugins. It works with Claude Code and OpenAI Codex. The skills use the open [Agent Skills](https://agentskills.io/) format, so other clients can use them too.
+LifeOps is a household marketplace of AI agent plugins. It works with Claude Code and OpenAI Codex. The skills use the open [Agent Skills](https://agentskills.io/) format, so other clients can use them too.
 
 | Plugin | Tagline | Skills |
 |---|---|---|
@@ -24,16 +24,18 @@ It never buys anything. It never asks for passwords or card numbers. It treats w
 Claude Code:
 
 ```bash
-claude plugin marketplace add karthicraghupathi/lifeops     # private repo: run `gh auth setup-git` first
+claude plugin marketplace add karthicraghupathi/lifeops
 claude plugin install commerce@lifeops
 ```
 
 Codex:
 
 ```bash
-codex plugin marketplace add git@github.com:karthicraghupathi/lifeops.git   # SSH; the owner/repo form uses HTTPS and needs `gh auth setup-git`
+codex plugin marketplace add karthicraghupathi/lifeops
 codex plugin add commerce@lifeops
 ```
+
+If you install from a **private** fork, run `gh auth setup-git` first, or use the SSH URL form with Codex (`git@github.com:OWNER/lifeops.git`); see [docs/installation.md](docs/installation.md).
 
 Start a new session, then try:
 
@@ -48,8 +50,8 @@ Start a new session, then try:
 
 ## Spouse onboarding
 
-1. The repo owner adds the other person as a collaborator under GitHub **Settings → Collaborators**. Use their own account, and confirm it is the right one before you invite them.
-2. On each machine, the new collaborator runs `gh auth login` and `gh auth setup-git`, then follows the Quickstart.
+1. To contribute changes, the repo owner adds the other person as a collaborator under GitHub **Settings → Collaborators**. Use their own account, and confirm it is the right one before you invite them. To only *use* the plugin from a public repo, no GitHub account is needed for the Quickstart.
+2. On each machine, they follow the Quickstart. People who do not use a terminal can upload the skill zip to claude.ai instead (see [docs/installation.md](docs/installation.md#claudeai-web-desktop-mobile-chat-and-claude-code-on-the-web--untested)).
 3. Optional: they copy [the example preferences](plugins/commerce/skills/worthwhile/assets/preferences.example.md) to `~/.lifeops/preferences.md` and fill in only their own section. This file stays out of the repo. See [docs/privacy.md](docs/privacy.md).
 4. Cloud accounts (claude.ai, ChatGPT) do not sync with each other. Each person adds the plugin to each of their own accounts.
 
