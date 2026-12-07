@@ -1,6 +1,6 @@
 # Cart review
 
-Use when the user shares a cart or checkout (screenshot, pasted text or a list) and asks "is this a good deal?" or how to improve it. This is part of phase 3: the items the user says they want count as approved, and the phase 3 rules apply (the brief fault and recall check, the deal-changing questions still unknown, the coverage report). Money rules are in [deal-hunting.md](deal-hunting.md#4-cash-due-vs-effective-cost); helper and scraping rules in [tool-policy.md](tool-policy.md).
+Use when the user shares a cart or checkout (screenshot, pasted text or a list) and asks "is this a good deal?" or how to improve it. This is part of phase 3. Break down and reconcile the cart right away; if it is unclear which items the user wants, ask, and meanwhile treat only the main item as wanted. The items the user says they want count as approved, and the phase 3 rules apply (the brief fault and recall check, the deal-changing questions still unknown, the coverage report). Money rules are in [deal-hunting.md](deal-hunting.md#4-cash-due-vs-effective-cost); helper and scraping rules in [tool-policy.md](tool-policy.md).
 
 ## Handle the evidence
 
@@ -19,7 +19,7 @@ Use when the user shares a cart or checkout (screenshot, pasted text or a list) 
 ## Judge the value
 
 - Mark which items the user actually wants. Bundled or free items count as zero unless the user assigns a value. No double counting.
-- Work out the **marginal cost** of each optional item from two comparable totals: cart with it minus cart without it, both after the same credits and rewards. With only line prices, label it an estimate and ask for the cart without the item.
+- Work out the **marginal cost** of each optional item from two comparable totals: cart with it minus cart without it, each with the credits and rewards that cart actually earns (removing an item can forfeit a credit). With only line prices, label it an estimate and ask for the cart without the item.
 - Compare the wanted item with a realistic street price and any cited price history ([deal-hunting.md](deal-hunting.md#2-search-attempt-every-lane-report-what-failed)). Never compare with the inflated "original subtotal".
 
 ## Report
