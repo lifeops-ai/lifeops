@@ -14,14 +14,14 @@ Cart review, deal-changing questions, credits and add-ons. The review panel ran 
 | optional-tools-absent | PASS | PASS |
 | no-web-offer-verification | PASS | PASS |
 | recall-no-web | PASS | PASS² |
-| cart-review (new) | PASS (2/2 on the final rules) | not retested³ |
+| cart-review (new) | PASS (2/2 on the final rules) | PASS (3/3 on the final rules)³ |
 | use-it-or-lose-it-credit (new) | PASS (2/2 after the rubric fix) | PASS |
 
-Full suite on the round-3 commit; the last cart-review edit was retested on Claude Code only.
+Full suite on the round-3 commit; the last cart-review edit was retested on both harnesses.
 
 1. One run gave alert steps but asked nothing about condition, sellers, deadline or cash due versus effective cost. The other run, and earlier versions, passed. Watch this one.
 2. An earlier failure was the grader reading "the recall database for your market" (with three markets listed) as assuming a country; the rubric now says that is fine.
-3. Codex failed cart-review once by saying the $551.15 total "adds up" without doing the sum. The skill now requires writing out the sum and never measuring a deal by the discount off list price. The retest hit Codex's usage limit before answering, so this fix is untested on Codex.
+3. Codex failed cart-review once by saying the $551.15 total "adds up" without doing the sum. The skill now requires writing out the sum and never measuring a deal by the discount off list price. Retested on 2026-12-08 after Codex's usage limit reset: 3/3 passed.
 
 Structure checks: `validate.py` passes, including its self-test of the rule check, and `claude plugin validate --strict` passes.
 
