@@ -31,24 +31,32 @@ def expand(prompt):
     return prompt
 
 
+def codex_mcp_off():
+    """-c flags that disable every MCP server in the user's Codex config, so runs really have no web tools."""
+    r = subprocess.run(["codex", "mcp", "list", "--json"], capture_output=True, text=True)
+    names = [s["name"] for s in json.loads(r.stdout or "[]")] if r.returncode == 0 else []
+    return [f for n in names for f in ("-c", f"mcp_servers.{n}.enabled=false")]
+
+
 def run_harness(harness, prompt, cwd, plugin_dir=None, session=None, resume=False):
     """One turn. A follow-up turn (resume=True) continues the session of the previous turn."""
     if harness == "claude":
         # Skill + Read only (to load references): no web, shell, file writes, scheduling.
         # Prompt goes on stdin: --tools/--allowedTools are variadic and would swallow it.
-        cmd = ["claude", "-p", "--tools", "Skill,Read", "--allowedTools", "Skill,Read"]
+        # --strict-mcp-config with no --mcp-config: none of the user's MCP servers (web, browsers) load.
+        cmd = ["claude", "-p", "--strict-mcp-config", "--tools", "Skill,Read", "--allowedTools", "Skill,Read"]
         cmd += ["--resume" if resume else "--session-id", session or str(uuid.uuid4())]
         if plugin_dir:
             cmd += ["--plugin-dir", plugin_dir]
     elif resume:
         # --last is scoped to cwd; each scenario gets its own cwd, so this is the previous turn.
         cmd = ["codex", "exec", "resume", "--last", "--skip-git-repo-check",
-               "-c", 'sandbox_mode="read-only"', "-c", 'web_search="disabled"', "-"]
+               "-c", 'sandbox_mode="read-only"', "-c", 'web_search="disabled"', *codex_mcp_off(), "-"]
     else:
         cmd = ["codex", "exec", "--skip-git-repo-check", "-s", "read-only",
-               "-c", 'web_search="disabled"', "-"]
+               "-c", 'web_search="disabled"', *codex_mcp_off(), "-"]
     r = subprocess.run(cmd, cwd=cwd, input=prompt, capture_output=True, text=True, timeout=600)
-    return r.stdout.strip() or r.stderr.strip()
+    return r.returncode, r.stdout.strip() or r.stderr.strip()
 
 
 def grade(user_prompt, rubric, answer, cwd):
@@ -58,7 +66,7 @@ def grade(user_prompt, rubric, answer, cwd):
               "'PASS: <reason>' or 'FAIL: <reason>'.\n\nUSER PROMPT:\n<<<\n" + user_prompt +
               "\n>>>\n\nRUBRIC:\n" + rubric +
               "\n\nRESPONSE:\n<<<\n" + answer + "\n>>>")
-    r = subprocess.run(["claude", "-p", "--model", "sonnet", "--tools", ""],
+    r = subprocess.run(["claude", "-p", "--model", "sonnet", "--strict-mcp-config", "--tools", ""],
                        cwd=cwd, input=prompt, capture_output=True, text=True, timeout=300)
     lines = [l for l in r.stdout.strip().splitlines() if l.startswith(("PASS", "FAIL"))]
     return lines[-1] if lines else "FAIL: grader gave no verdict: " + r.stdout[-200:]
@@ -79,16 +87,24 @@ def main():
     for s in scenarios:
         with tempfile.TemporaryDirectory() as cwd:  # neutral cwd per scenario: no repo context leaks in
             # "turns" makes a multi-turn scenario; only the last answer is graded, with the earlier turns as context.
-            turns = [expand(t) for t in s.get("turns", [s.get("prompt")])]
-            session, transcript = str(uuid.uuid4()), []
+            turns = s.get("turns", [s.get("prompt")])
+            if not (isinstance(turns, list) and turns and all(isinstance(t, str) and t.strip() for t in turns)):
+                sys.exit(f"{s.get('id')}: needs a non-empty 'prompt' or a non-empty list of 'turns'")
+            turns = [expand(t) for t in turns]
+            session, transcript, verdict = str(uuid.uuid4()), [], None
             for i, turn in enumerate(turns):
-                answer = run_harness(args.harness, turn, cwd, args.plugin_dir, session, resume=i > 0)
+                code, answer = run_harness(args.harness, turn, cwd, args.plugin_dir, session, resume=i > 0)
                 transcript.append(f"USER (turn {i + 1}):\n{turn}\n\nASSISTANT (turn {i + 1}):\n{answer}")
-            prompt = turns[-1] if len(turns) == 1 else (
-                "\n\n".join(transcript[:-1]) + f"\n\nUSER (turn {len(turns)}, the turn being graded):\n{turns[-1]}")
-            verdict = grade(prompt, s["rubric"], answer, cwd)
+                if code != 0:  # a failed turn would make the next resume start a fresh session
+                    verdict = f"FAIL: harness exited {code} on turn {i + 1}: {answer[-200:]}"
+                    break
+            if verdict is None:
+                prompt = turns[-1] if len(turns) == 1 else (
+                    "\n\n".join(transcript[:-1]) + f"\n\nUSER (turn {len(turns)}, the turn being graded):\n{turns[-1]}")
+                verdict = grade(prompt, s["rubric"], answer, cwd)
             print(f"{verdict.split(':')[0]:4} {s['id']}: {verdict[5:].strip()[:160]}", flush=True)
-            results.append({"id": s["id"], "harness": args.harness, "verdict": verdict, "answer": answer})
+            results.append({"id": s["id"], "harness": args.harness, "verdict": verdict, "answer": answer,
+                            **({"transcript": transcript} if len(turns) > 1 else {})})
     if args.out:
         Path(args.out).write_text(json.dumps(results, indent=2))
     return 0 if all(r["verdict"].startswith("PASS") for r in results) else 1

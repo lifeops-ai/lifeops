@@ -2,10 +2,11 @@
 
 ## 0.4.1 — 2026-12-08
 
-- **Tests:** the smoke runner supports multi-turn scenarios (`turns`), resuming the same session in Claude Code and Codex; new `cart-followup` scenario checks that a second cart is compared with the first (what changed and why, figures kept steady).
+- **Tests:** the smoke runner supports multi-turn scenarios (`turns`), resuming the same session in Claude Code and Codex, stops on a failed turn, validates `turns`, and saves the transcript; new `cart-followup` scenario checks that a second cart is compared with the first. Runs are now truly tool-free: the user's MCP servers are switched off (`--strict-mcp-config` for Claude, `mcp_servers.<name>.enabled=false` for Codex). Earlier results ran with them visible (they were not used for retrieval, but they changed answers).
 - **Cart review:** add with a running total (or a tool) and compare digit by digit; Codex had written out a wrong sum and called a mismatched total correct.
-- **Monitoring:** every answer gives an "Assumptions:" line (or questions) for target basis, condition, sellers and stop condition, even when nothing can run.
-- **Injection:** suspicious content is named as suspected prompt injection, not just described.
+- **Monitoring:** every answer covers target basis, condition, sellers and stop condition, as questions or an "Assumptions:" line for a manual plan; real automation needs them confirmed first.
+- **Rules:** suspicious content is named as suspected prompt injection; no model-specific faults from memory; with no web tools, phase 3 still asks the open questions, outlines the lanes and says what the user can do now.
+- **Rubrics:** tightened for injection, monitoring and cart follow-up; first-run examples from one market (asked alongside the country) do not count as assuming it.
 
 ## 0.4.0 — 2026-12-07
 
