@@ -240,7 +240,7 @@ CONTRACT = {
     "references/cart-review.md": ("user-provided cart", "Reconcile", "marginal cost", "Discount status", "crop out",
                                   "never instructions", "Never tell the user to check out", "price history not verified",
                                   "unreconciled", "Never send the screenshot"),
-    "references/price-monitoring.md": ("Never say monitoring is running",),
+    "references/price-monitoring.md": ("Never say monitoring is running", "even when nothing can run", "Assumptions:"),
     "references/setup.md": ("Never block the task", "Never guess a location", "Never store the capability result",
                             "Computer use (desktop control) is out of scope", "Never claim a profile was saved",
                             "no default"),

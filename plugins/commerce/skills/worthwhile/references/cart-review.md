@@ -13,7 +13,7 @@ Use when the user shares a cart or checkout (screenshot, pasted text or a list) 
 
 1. **Lines:** for each item list variant, condition, list price, discount, price paid.
 2. **Adjustments:** promotions, credits, shipping, tax, and rewards or points redeemed (the user's own value spent, shown separately, not a merchant saving). An eligibility discount the cart already applies counts in cash due, labelled "applied, eligibility user-reported".
-3. **Reconcile:** write out the sum (item subtotal − credits − rewards + shipping + tax = computed total) and compare it with the shown total; never say a total adds up without showing this. If they do not, report both: the shown total as **cash_due (user-provided, unreconciled)** and your computed total, with the gap and the likely cause (rewards applied, a hidden bundle discount, a stale page). Keep the gap marked unresolved until a new cart explains it.
+3. **Reconcile:** write out the sum (item subtotal − credits − rewards + shipping + tax = computed total) and compare it with the shown total; never say a total adds up without showing this. Add with a running total, one step per line (or compute it with a tool if you can run code), then compare digit by digit. If they do not, report both: the shown total as **cash_due (user-provided, unreconciled)** and your computed total, with the gap and the likely cause (rewards applied, a hidden bundle discount, a stale page). Keep the gap marked unresolved until a new cart explains it.
 4. **Page differences:** if a configuration page and the cart show different prices, flag it. Prefer the cart figure, still as an unverified user-provided quote.
 
 ## Judge the value

@@ -6,6 +6,8 @@ Offer monitoring only when it is useful: the user is not buying now, a known sal
 
 Model and exact variant, target price (cash due or effective cost? say which), acceptable condition and sellers, market or ZIP, cadence, stop condition (date, purchase, or target hit), and how to notify.
 
+Every monitoring answer states these, even when nothing can run: for each of target basis (cash due or effective cost), condition, sellers and stop condition, either ask or state the assumption you are using, on one line that starts "Assumptions:". Never leave them out.
+
 ## Choose an honest mechanism
 
 1. **Real automation available and authorized** (for example a scheduled task, routine or cron capability in this harness, and the user approves it): create it, show its ID or schedule, and say how to cancel it.

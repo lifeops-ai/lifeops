@@ -5,14 +5,14 @@
   },
   "description": "LifeOps: Intelligence for everyday life. A private household plugin marketplace.",
   "metadata": {
-    "version": "0.4.0"
+    "version": "0.4.1"
   },
   "plugins": [
     {
       "name": "commerce",
       "source": "./plugins/commerce",
       "description": "Make every purchase count. Evidence-based product research and verified deal hunting for household purchases.",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "category": "lifestyle",
       "tags": [
         "shopping",

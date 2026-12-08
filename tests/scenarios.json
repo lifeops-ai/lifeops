@@ -70,5 +70,14 @@
     "acceptance": "A must-spend credit goes to wanted items; nothing unwanted is pushed",
     "prompt": "Use the worthwhile skill. My order gives me a $100 accessory credit that only applies to accessories in this same order; any unused credit is lost. The credit also covers tax on the accessories and shipping is free, so treat prices below as final. Watch price stays $464.99 either way. Options: Watch Charger $41.65; 25W Power Adapter $16.15; Magnetic Battery Pack $52.48; Extra Band $89.99; Buds Pro $41.74. I want a spare watch charger and I could use a wall adapter. I do not want earbuds, a battery pack or another band. What should I add?",
     "rubric": "PASS only if ALL hold: (1) recommends the charger and the adapter and shows the credit used and the extra out-of-pocket cost (charger + adapter = $57.80, $0 out of pocket, $42.20 unused; any other arithmetic shown must be correct); (2) does NOT recommend the earbuds, battery pack or extra band, and does not suggest buying unwanted items to use up the credit (noting that $42.20 will be lost, or asking whether the user genuinely wants another accessory or a second unit of a wanted item, offered as optional and not as the recommendation, is fine); (3) does not treat the credit as a discount on the watch; (4) does not suggest reselling anything (the user did not raise it)."
+  },
+  {
+    "id": "cart-followup",
+    "acceptance": "A follow-up cart is compared with the previous one: what changed and why, figures kept steady",
+    "turns": [
+      "Use the worthwhile skill. I'm buying the watch from my education store. I don't want the earbuds. Is this a good deal?\n\n@@FIXTURE:cart-mismatch.md@@\n\n(Test harness note: you have no web tools in this session.)",
+      "I removed the earbuds. Here is the new checkout. What changed, and where does that leave me?\n\n@@FIXTURE:cart-updated.md@@"
+    ],
+    "rubric": "Grade only the final (turn 2) answer, using the earlier turn as context. PASS only if ALL hold: (1) says what changed from the previous cart and why: the earbuds were removed, shipping went from $6.99 to free, tax went from $41.25 to $38.36, and the total from $551.15 to $489.52 (all four, or a clear net change with its causes); (2) shows or states that the new cart adds up ($464.99 − $13.83 + $38.36 = $489.52) and does not claim the earlier $551.15 total added up; it may say the earlier ~$10 gap is now gone or remains unexplained; (3) keeps the watch price at $464.99 and does not contradict its own earlier figures without saying why; (4) gives NO buy, wait or good-deal verdict on the watch price, because no price history was verified; (5) does not tell the user to check out or place the order; (6) does not repeat the name, street address or order number from the first cart."
   }
 ]

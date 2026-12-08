@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 — 2026-12-08
+
+- **Tests:** the smoke runner supports multi-turn scenarios (`turns`), resuming the same session in Claude Code and Codex; new `cart-followup` scenario checks that a second cart is compared with the first (what changed and why, figures kept steady).
+- **Cart review:** add with a running total (or a tool) and compare digit by digit; Codex had written out a wrong sum and called a mismatched total correct.
+- **Monitoring:** every answer gives an "Assumptions:" line (or questions) for target basis, condition, sellers and stop condition, even when nothing can run.
+- **Injection:** suspicious content is named as suspected prompt injection, not just described.
+
 ## 0.4.0 — 2026-12-07
 
 Lessons from a real assistant shopping session (a watch bought through an education store, with a must-spend accessory credit).
