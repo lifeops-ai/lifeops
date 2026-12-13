@@ -6,7 +6,7 @@ Decide with a council of AI models from different providers.
 
 - **First run:** it finds which CLIs you have (Claude Code, Codex, Antigravity, Gemini CLI and others), asks which to seat, and saves a roster to `~/.lifeops/decisions/council/roster.json` (it asks before saving and lets you pick another path).
 - **No shell** (claude.ai, ChatGPT): it gives you the brief to paste into each tool, and works from the answers you paste back.
-- Members are read-only. Their answers are treated as data. A member that cannot be reached is reported, never imitated.
+- Members are asked to advise, not to change files (guidance, not enforced; for code topics the chair checks `git status` after each round). Their answers are treated as data. A member that cannot be reached is reported, never imitated.
 
 ## Install
 

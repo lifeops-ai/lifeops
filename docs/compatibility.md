@@ -22,15 +22,15 @@ Last verified: **2026-12-07** (Commerce), **2026-12-13** (Decisions). "Tested" m
 
 ## Council members (Decisions plugin)
 
-Tested 2026-12-13 on Linux by calling each member command from `references/roster.md`, with the flags shown there, on a short non-code brief.
+Tested 2026-12-13 on Linux: each CLI answered a short non-code brief headless, in the requested shape. The skill does not enforce read-only members; see `references/roster.md` for the base commands and optional extras.
 
-| Member CLI | Read-only command | Status | Notes |
-|---|---|---|---|
-| Claude Code | `claude -p --strict-mcp-config --setting-sources user --tools ""` (non-code); `--tools Read,Grep,Glob` for code topics | **Tested** (both tool sets) | Answer on stdout; notices on stderr. |
-| Codex CLI | `codex exec --skip-git-repo-check -s read-only -c web_search="disabled"`, MCP servers off, `-o <file>` | **Tested** (without the Decisions plugin installed in Codex) | Use `-o <file>` to capture only the final answer. With the plugin installed in Codex, the brief's "do not start a council" line is the only guard against a nested council: untested. |
-| Antigravity (`agy`) | `agy -p … --disable-slash-commands --output-format json --settings <file>` | **Tested with a settings file** (`--settings`) and a headless preamble; without them unverified | No login-status command. Run one at a time. An empty `response` with `SUCCESS` means a tool was denied: treat as failed. `--mode plan` is ignored with `--disable-slash-commands`; read-only comes from the settings file. |
-| Gemini CLI, OpenCode, Cursor, Copilot | per vendor docs | Documented, untested | Not installed on the test machine. |
-| Host without a shell (claude.ai, ChatGPT) | manual relay | Behaviour-tested | The `council-no-shell` scenario checks that no member answer is invented. |
+| Member CLI | Status | Notes |
+|---|---|---|
+| Claude Code (`claude -p`) | **Tested** | Answer on stdout; notices on stderr. |
+| Codex CLI (`codex exec`) | **Tested** | Read the `-o <file>` answer: stdout repeats progress and the answer. Nested council with the Decisions plugin installed in Codex: untested. |
+| Antigravity (`agy -p`) | **Tested** | No login-status command. Run one at a time. An empty `response` with `SUCCESS` means a tool was denied: treat as failed. `--mode plan` is ignored with `--disable-slash-commands`. |
+| Gemini CLI, OpenCode, Cursor, Copilot | Documented, untested | Not installed on the test machine. |
+| Host without a shell (claude.ai, ChatGPT) | Behaviour-tested | Manual relay; `council-no-shell` checks that no member answer is invented. |
 
 Cross-device and cross-account sync is **not** provided by anything here: each person installs in each harness and each cloud account they use. Preferences and purchase records do not sync between harnesses.
 

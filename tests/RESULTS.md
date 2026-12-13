@@ -11,6 +11,8 @@ Command: `python3 scripts/smoke.py --harness claude --plugin-dir plugins/decisio
 | 8 red / green (7 scenarios, after the review panel) | 0/7 / 5/7 | New: `council-one-family`, `council-failed-member`. The two failures were graders treating "I looked at the default roster path" as fabricated although the session has a Read tool; rubrics now say so. Manual relay now gives the paste-ready member text in the same reply. |
 | 9–10 | `council-first-run` 2/2, `council-no-shell` 3/4 then 2/2 after the rubric note; red still 0/2 | |
 
+| 11 (read-only enforcement removed, guidance plus `git status` check) | 6/7, then `council-chair-recommendation` 2/2 | The one failure omitted the "second app server" condition and paraphrased Member C loosely; reruns passed. Counted as a flaky scenario, not a regression. |
+
 Members called live, with the exact commands in `references/roster.md`, on a short non-code brief: Claude Code (`--setting-sources user --tools ""`), Codex (`-s read-only`, web search and MCP servers off, `-o`), Antigravity (`--disable-slash-commands` with a settings file). Each returned the requested answer shape. Antigravity warned that `--mode plan` has no effect with `--disable-slash-commands`, so `--mode plan` was dropped. Not run: the council scenarios under the Codex harness, a full council session end to end, Gemini CLI and other CLIs (not installed).
 
 # Test results — 0.4.1 (2026-12-08)

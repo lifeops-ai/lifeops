@@ -19,7 +19,7 @@ Goals:
 
 Non-goals (not in 0.1.0):
 
-- Members editing files, running commands or opening PRs. Members are read-only.
+- Enforcing read-only members. Members are asked not to change anything (guidance only); the chair detects changes with `git status` on code topics.
 - Paid API keys or OpenRouter. Members are the CLIs the person is already logged in to.
 - Saving rosters or decision records in the repository.
 - Keeping one conversation per member across rounds. Each round sends the full brief again (stateless). *Shortcut: costs more tokens on long councils; switch to per-member session resume (`codex exec resume`, `claude --resume`, `agy --conversation`) if rounds get expensive.*
@@ -35,7 +35,7 @@ Default: `~/.lifeops/decisions/council/roster.json`. Local data follows the pack
 The shipped skill is the canonical description of the behaviour; this spec keeps goals, decisions and tests, so the two cannot drift:
 
 - [SKILL.md](../plugins/decisions/skills/council/SKILL.md): the rules and the six-step flow (evidence, brief, round, recommendation, the user's response, close) and the manual relay.
-- [references/roster.md](../plugins/decisions/skills/council/references/roster.md): first run, known CLIs and their read-only commands, the roster file, calling members, failed calls.
+- [references/roster.md](../plugins/decisions/skills/council/references/roster.md): first run, known CLIs and their headless commands, the roster file, calling members, failed calls.
 - [references/rounds.md](../plugins/decisions/skills/council/references/rounds.md): brief, member prompt, recommendation and decision record templates.
 - Tested status of each member CLI: [compatibility.md](compatibility.md).
 
@@ -82,4 +82,4 @@ Live member calls (Codex, agy, Claude as a non-host member) are tested by hand o
 
 - Roster default `~/.lifeops/decisions/council/roster.json` (marketplace/plugin/skill layout); the skill still asks on first run.
 - Final objection check: offered (not run automatically) when the decision is hard to reverse.
-- Members are read-only, which limits writes, not reads. Non-code topics run members from an empty directory with file tools off; code topics tell the user which vendors get repository access.
+- No read-only enforcement (2026-12-13): CLI permission models differ by tool and person and change often, so enforcement would break councils. The skill gives guidance, runs `git status` before and after each round on code topics, and runs members from an empty directory for non-code topics.

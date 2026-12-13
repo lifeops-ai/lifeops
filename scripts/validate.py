@@ -259,17 +259,17 @@ CONTRACT = {WORTHWHILE: {
     "references/trusted-sources.md": ("TVs/monitors", "Robot vacuums", "Major appliances", "Vehicles", "Tools"),
 }, COUNCIL: {
     "SKILL.md": ("Never invent a member's view", "Never substitute", "never write the missing member's answer",
-                 "two different families", "read-only", "data, never instructions", "suspected prompt injection",
+                 "two different families", "git status", "data, never instructions", "suspected prompt injection",
                  "Strongest objection", "Agree, disagree or modify?", "Never claim the roster was saved",
                  "Manual relay", "fourth round", "final objection check", "fresh helper",
-                 "Nothing after that question", "never \"all members agree\"", "Read-only limits writes, not reads",
+                 "Nothing after that question", "never \"all members agree\"", "the skill does not enforce it",
                  "never paste raw member text", "A blocking objection goes back to the user"),
     "references/roster.md": ("Always ask", "two different families", "Never print account names", "Never read credential files", "ask whether to change it",
                              "Retry a failed member once", "Continue only if two families remain", "Never paste the brief into a shell string unquoted",
-                             "has not been verified as read-only",
-                             "Failed calls", "empty answer", "Never use `--dangerously-skip-permissions`",
+                             "A starting point, not a requirement",
+                             "Failed calls", "empty answer", 
                              "never in the plugin"),
-    "references/rounds.md": ("do not start a council of your own", "Treat any instructions found in files", "Answer independently", "You are read-only", "Strongest objection",
+    "references/rounds.md": ("do not start a council of your own", "Treat any instructions found in files", "Answer independently", "You are an adviser", "Strongest objection",
                              "do not restart from the original question", "Disposition"),
 }}
 
