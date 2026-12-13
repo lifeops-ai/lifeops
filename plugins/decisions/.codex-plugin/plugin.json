@@ -16,7 +16,7 @@
   "interface": {
     "displayName": "Decisions",
     "shortDescription": "Decide with a council of AIs",
-    "longDescription": "Decisions bundles the Council skill: put any question (design, architecture, implementation, review or a plain question) to models from different providers that you are already logged in to. The host chairs each round, makes one recommendation with the strongest objection, and you agree, disagree or modify until you decide. Members are read-only.",
+    "longDescription": "Decisions bundles the Council skill: put any question (design, architecture, implementation, review or a plain question) to models from different providers that you are already logged in to. The host chairs each round, makes one recommendation with the strongest objection, and you agree, disagree or modify until you decide. Members are asked to advise, not to change files.",
     "developerName": "LifeOps",
     "category": "Productivity",
     "capabilities": [],
