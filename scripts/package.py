@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Build upload archives from the canonical sources into dist/ (gitignored).
 
-  dist/worthwhile-skill-<ver>.zip   claude.ai Customize > Skills upload (skill folder at zip root)
-  dist/commerce-plugin-<ver>.zip    claude.ai Customize > Plugins "Upload plugin"
+For every plugin under plugins/:
+  dist/<plugin>-plugin-<ver>.zip   claude.ai Customize > Plugins "Upload plugin"
+  dist/<skill>-skill-<ver>.zip     claude.ai Customize > Skills upload (skill folder at zip root)
 
-Archives are generated, never committed. Only the files listed by git (or the
-plugin tree) go in; private files such as preferences.md are refused.
+Archives are generated, never committed. Private files such as preferences.md
+or a council roster are refused.
 """
 import json
 import re
@@ -14,9 +15,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PLUGIN = ROOT / "plugins/commerce"
-SKILL = PLUGIN / "skills/worthwhile"
-FORBIDDEN = re.compile(r"(^|/)(\.env|preferences\.md|cases/|\.lifeops/|\.DS_Store)")
+FORBIDDEN = re.compile(r"(^|/)(\.env|preferences\.md|roster\.json|cases/|\.lifeops/|\.DS_Store)")
 
 
 def add_tree(zf, src, arc_root):
@@ -32,21 +31,22 @@ def add_tree(zf, src, arc_root):
     return count
 
 
+def build(zip_path, src, arc_root):
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+        n = add_tree(zf, src, arc_root)
+    with zipfile.ZipFile(zip_path) as zf:
+        assert zf.testzip() is None
+    print(f"{zip_path.relative_to(ROOT)}: {n} files")
+
+
 def main():
-    version = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text())["version"]
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
-    skill_zip = dist / f"worthwhile-skill-{version}.zip"
-    plugin_zip = dist / f"commerce-plugin-{version}.zip"
-    with zipfile.ZipFile(skill_zip, "w", zipfile.ZIP_DEFLATED) as zf:
-        n1 = add_tree(zf, SKILL, "worthwhile")
-    with zipfile.ZipFile(plugin_zip, "w", zipfile.ZIP_DEFLATED) as zf:
-        n2 = add_tree(zf, PLUGIN, "")
-    for z in (skill_zip, plugin_zip):
-        with zipfile.ZipFile(z) as zf:
-            assert zf.testzip() is None
-    print(f"{skill_zip.relative_to(ROOT)}: {n1} files")
-    print(f"{plugin_zip.relative_to(ROOT)}: {n2} files")
+    for plugin in sorted(p for p in (ROOT / "plugins").iterdir() if p.is_dir()):
+        version = json.loads((plugin / ".claude-plugin/plugin.json").read_text())["version"]
+        build(dist / f"{plugin.name}-plugin-{version}.zip", plugin, "")
+        for skill in sorted(s for s in (plugin / "skills").iterdir() if s.is_dir()):
+            build(dist / f"{skill.name}-skill-{version}.zip", skill, skill.name)
 
 
 if __name__ == "__main__":

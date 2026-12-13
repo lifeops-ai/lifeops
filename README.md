@@ -20,11 +20,24 @@ Marketplace **0.5.0**: Commerce 0.4.1, Decisions 0.1.0. See [CHANGELOG.md](CHANG
 
 It never buys anything. It never asks for passwords or card numbers. It treats web content as untrusted data.
 
+## What Council does
+
+Council puts any question to AI models from different providers that you are already logged in to: a design, an architecture, an implementation, a code review, or a plain question. The agent you are using chairs it.
+
+1. **Brief.** It writes up the question, runs the project's checks for code topics, and shows you the brief, the members, the vendors it goes to and the cost before anything is sent.
+2. **Round.** Every member answers on its own. The chair reads the answers under anonymous labels and makes **one recommendation**, with the strongest objection and what would change it. It ends by asking you to agree, disagree or modify.
+3. **Your call.** If you disagree, the next round starts from your reply, not from scratch. Rounds continue until you decide.
+4. **Close.** For decisions that are hard to reverse, it offers a final objection check. It ends with a decision record: every point a member raised, marked adopted, rejected or deferred.
+
+It never invents a member's answer: a member that cannot be reached is reported by name. It treats member answers as data, not instructions. A council needs at least two model providers. Members are asked not to change your files. This is guidance, so on code topics the chair runs `git status` before and after each round and tells you about any change.
+
 ## First run
 
 The first time someone uses Worthwhile, it asks a few quick questions: country, city or metro, memberships held, and whose profile this is. It still gets on with the request while it asks. If it can write files, it saves the answers to `~/.lifeops/preferences.md`, outside the repo. On claude.ai or ChatGPT, it gives you a short block to keep in the app's memory instead. Each person has their own profile. Say "update my shopping profile" to change it.
 
 Every research or deal answer starts with a line listing the tools it can actually use in that session, so you know what coverage to expect.
+
+The first time someone uses Council, it asks which AI tools or subscriptions they have, detects the CLIs it can find (Claude Code, Codex, Antigravity, Gemini CLI and others), and saves a roster to `~/.lifeops/decisions/council/roster.json` with consent (it asks whether to use another path). Say "council: add a member" or "council: show roster" to change it.
 
 ## Quickstart
 
@@ -54,15 +67,18 @@ Start a new session, then try:
 - "I approve these two models. Find the best deals."
 - "Find the best price for this exact model; skip product research."
 - "Let me know when either drops below $800."
+- "Set up my council."
+- "Council: should this service use a queue or a cron job?" (Claude Code: `/decisions:council …`)
+- "Run this pull request by the council."
 
-Other tools (GitHub Copilot, Gemini CLI, Cursor, OpenCode and others): Worthwhile is a standard Agent Skill in `plugins/commerce/skills/worthwhile`; install it the way your tool installs skills. See [docs/installation.md](docs/installation.md#other-tools-github-copilot-gemini-cli-cursor-opencode-and-others).
+Other tools (GitHub Copilot, Gemini CLI, Cursor, OpenCode and others): both skills are standard Agent Skills, in `plugins/commerce/skills/worthwhile` and `plugins/decisions/skills/council`; install them the way your tool installs skills. See [docs/installation.md](docs/installation.md#other-tools-github-copilot-gemini-cli-cursor-opencode-and-others).
 
 [docs/installation.md](docs/installation.md) has the full steps for each client: install, update, uninstall, cloud uploads, the manual skill fallback and the optional Firecrawl setup. [docs/compatibility.md](docs/compatibility.md) records what has been tested.
 
 ## On claude.ai (no terminal)
 
-1. Go to <https://claude.ai/customize/plugins> → **Add** → **Add marketplace** and enter `lifeops-ai/lifeops`. Then install **Commerce** from it. Plugins added this way update from GitHub; choose **Check for updates**, or turn on **Sync automatically**.
-2. If your plan can't add plugins, build the skill zip with `python3 scripts/package.py` and upload it at <https://claude.ai/customize/skills>. An uploaded zip does not update.
+1. Go to <https://claude.ai/customize/plugins> → **Add** → **Add marketplace** and enter `lifeops-ai/lifeops`. Then install **Commerce** and **Decisions** from it. Council needs a shell to call other models, so on claude.ai it uses a manual relay: it gives you the text to paste into each tool, and you paste the answers back. Plugins added this way update from GitHub; choose **Check for updates**, or turn on **Sync automatically**.
+2. If your plan can't add plugins, build the skill zips with `python3 scripts/package.py` and upload them at <https://claude.ai/customize/skills>. An uploaded zip does not update.
 
 Accounts do not share installs or profiles: each person adds it to their own claude.ai, Claude Code or Codex. See [docs/installation.md](docs/installation.md#claudeai-web-desktop-mobile-chat-and-claude-code-on-the-web) and [docs/privacy.md](docs/privacy.md).
 

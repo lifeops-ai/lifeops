@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Docs:** the README explains what Council does, its first run, and example prompts; installation covers Council on claude.ai (manual relay), the other-tools skill links, and the roster; tests/README covers the council scenarios, red/green runs and the Codex no-shell limit.
+- **Packaging:** `scripts/package.py` builds a plugin zip and skill zips for every plugin, and refuses `roster.json`.
+- **Validator:** fails when a plugin in the catalog is not installed in README.md or docs/installation.md.
 - **CI:** GitHub Actions runs `scripts/validate.py` on every push to `main` and every pull request (checkout pinned to a commit, read-only token).
 - **Docs:** wording for a public project: no "the other person", "you both" or "ask the maintainer".
 

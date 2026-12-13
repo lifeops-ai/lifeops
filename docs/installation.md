@@ -33,7 +33,7 @@ claude plugin install commerce@lifeops
 
 Inside a session the same commands exist as `/plugin marketplace add OWNER/lifeops` and `/plugin install commerce@lifeops`. Start a new session (or run `/reload-plugins`) after installing.
 
-**Invoke:** `/commerce:worthwhile I want to buy a robot vacuum`, or just describe the purchase; the skill triggers from its description (tested headless with `claude -p`).
+**Invoke:** `/commerce:worthwhile I want to buy a robot vacuum`, or just describe the purchase; the skill triggers from its description (tested headless with `claude -p`). Council: `/decisions:council <question>`, or say "council" or "ask the council".
 
 **Update:** third-party marketplaces do not auto-update by default.
 
@@ -70,12 +70,12 @@ The Codex IDE extension does not support plugins (per OpenAI docs); use the manu
 
 Documented by Anthropic, **untested** here. Cloud sessions do **not** read your local Claude Code settings or a repo's `extraKnownMarketplaces`. Each person adds the plugin to their own claude.ai account; Claude Code on the web then uses it in new sessions.
 
-**Plugin from GitHub (recommended; updates itself).** <https://claude.ai/customize/plugins> → **Add** → **Add marketplace** → `OWNER/lifeops` (or the full GitHub URL), then install **Commerce**. For a private repo, the dialog asks you to connect GitHub and give the Claude GitHub App access to the repo. To get new versions, choose **Check for updates**, or turn on **Sync automatically**. The docs do not list which plans can add a personal marketplace; on Team and Enterprise an Owner decides whether members may. Source: <https://claude.com/docs/plugins/overview>.
+**Plugin from GitHub (recommended; updates itself).** <https://claude.ai/customize/plugins> → **Add** → **Add marketplace** → `OWNER/lifeops` (or the full GitHub URL), then install **Commerce** and **Decisions**. Council cannot call other models from claude.ai (no shell), so it runs as a manual relay there: you paste its member text into each tool and paste the answers back. For a private repo, the dialog asks you to connect GitHub and give the Claude GitHub App access to the repo. To get new versions, choose **Check for updates**, or turn on **Sync automatically**. The docs do not list which plans can add a personal marketplace; on Team and Enterprise an Owner decides whether members may. Source: <https://claude.com/docs/plugins/overview>.
 
 **Zip uploads (snapshots; only when the GitHub route is not available, for example a plan that cannot add plugins).** Build one with `python3 scripts/package.py`. Re-upload after each new version.
 
-1. Plugin: <https://claude.ai/customize/plugins> → **Add** → **Upload plugin** → `commerce-plugin-<ver>.zip`.
-2. Skill only: <https://claude.ai/customize/skills> → **+** → **Create skill** → **Upload a skill** → `worthwhile-skill-<ver>.zip`. Skills cannot be installed from GitHub directly. They are available on all plans, including Free, and need code execution turned on (Team/Enterprise: an admin enables Skills). Source: <https://support.claude.com/en/articles/12512180-use-skills-in-claude>.
+1. Plugin: <https://claude.ai/customize/plugins> → **Add** → **Upload plugin** → `commerce-plugin-<ver>.zip` or `decisions-plugin-<ver>.zip`.
+2. Skill only: <https://claude.ai/customize/skills> → **+** → **Create skill** → **Upload a skill** → `worthwhile-skill-<ver>.zip` or `council-skill-<ver>.zip`. Skills cannot be installed from GitHub directly. They are available on all plans, including Free, and need code execution turned on (Team/Enterprise: an admin enables Skills). Source: <https://support.claude.com/en/articles/12512180-use-skills-in-claude>.
 
 ## ChatGPT (web, desktop, mobile) — untested
 
@@ -83,20 +83,23 @@ ChatGPT itself (not Codex) can use uploaded skills on eligible Business, Enterpr
 
 ## Other tools (GitHub Copilot, Gemini CLI, Cursor, OpenCode and others)
 
-Worthwhile is a standard [Agent Skill](https://agentskills.io/). The skill is the folder `plugins/commerce/skills/worthwhile`. Install it the way your tool installs skills. Most tools read `~/.agents/skills`, so this usually works:
+Worthwhile and Council are standard [Agent Skills](https://agentskills.io/), in the folders `plugins/commerce/skills/worthwhile` and `plugins/decisions/skills/council`. Install them the way your tool installs skills. Most tools read `~/.agents/skills`, so this usually works:
 
 ```bash
 git clone https://github.com/OWNER/lifeops.git ~/src/lifeops
 mkdir -p ~/.agents/skills
 ln -s ~/src/lifeops/plugins/commerce/skills/worthwhile ~/.agents/skills/worthwhile
+ln -s ~/src/lifeops/plugins/decisions/skills/council ~/.agents/skills/council
 # update later with: git -C ~/src/lifeops pull
 ```
 
 Install it once per tool. A tool that reads several skill folders, or Claude Code with the plugin installed, would otherwise see two skills with the same name.
 
-## First run and profile
+## First run, profile and roster
 
 There is no install-time configuration. On first use, the skill asks for market, city or metro, memberships and a profile label. It then saves them to `~/.lifeops/preferences.md` when it can write files and you agree; otherwise it gives you a block to paste into the app's memory or custom instructions. You can also copy [the example](../plugins/commerce/skills/worthwhile/assets/preferences.example.md) to that path yourself. Tool availability is checked fresh in every session and never saved.
+
+**Council:** no install-time configuration either. On first use it asks which AI tools or subscriptions you have, detects the CLIs on your `PATH` and their login status, and with your consent saves a roster to `~/.lifeops/decisions/council/roster.json` (it asks whether to use another path). Each member is the headless command you use for that CLI. See the skill's `references/roster.md` for starting points. Decision records go to the reply, a PR description, or with consent `~/.lifeops/decisions/council/records/`.
 
 ## Optional: Firecrawl (web retrieval fallback)
 
