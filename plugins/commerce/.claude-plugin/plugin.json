@@ -4,7 +4,7 @@
   "version": "0.4.1",
   "description": "Make every purchase count. Evidence-based product research and verified deal hunting for household purchases.",
   "author": {
-    "name": "LifeOps household"
+    "name": "LifeOps"
   },
   "keywords": [
     "shopping",
@@ -13,5 +13,5 @@
     "household"
   ],
   "license": "MIT",
-  "repository": "https://github.com/karthicraghupathi/lifeops"
+  "repository": "https://github.com/lifeops-ai/lifeops"
 }

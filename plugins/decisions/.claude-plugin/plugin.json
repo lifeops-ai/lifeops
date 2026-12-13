@@ -1,0 +1,18 @@
+{
+  "name": "decisions",
+  "displayName": "Decisions",
+  "version": "0.1.0",
+  "description": "Decide with a council of AI models from different providers. The host chairs, recommends, and you decide, round by round.",
+  "author": {
+    "name": "LifeOps"
+  },
+  "keywords": [
+    "decisions",
+    "council",
+    "multi-model",
+    "review",
+    "architecture"
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/lifeops-ai/lifeops"
+}

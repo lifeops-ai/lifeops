@@ -5,8 +5,9 @@ Usage:
   python3 scripts/smoke.py --harness claude [--only id,id] [--out results.json]
   python3 scripts/smoke.py --harness codex
   python3 scripts/smoke.py --harness claude --plugin-dir plugins/commerce   # test a checkout
+  python3 scripts/smoke.py --harness claude --plugin-dir plugins/decisions --scenarios tests/council-scenarios.json
 
-Requires the commerce plugin installed in that harness (see docs/installation.md).
+Requires the plugin under test installed in that harness (see docs/installation.md), or --plugin-dir.
 The run has NO web tools, so it tests routing and rules, not live research quality.
 Each scenario costs one model call per turn plus one to grade.
 """
@@ -55,7 +56,12 @@ def run_harness(harness, prompt, cwd, plugin_dir=None, session=None, resume=Fals
     else:
         cmd = ["codex", "exec", "--skip-git-repo-check", "-s", "read-only",
                "-c", 'web_search="disabled"', *codex_mcp_off(), "-"]
-    r = subprocess.run(cmd, cwd=cwd, input=prompt, capture_output=True, text=True, timeout=600)
+    try:
+        r = subprocess.run(cmd, cwd=cwd, input=prompt, capture_output=True, text=True, timeout=600)
+    except subprocess.TimeoutExpired:
+        return 124, "timed out after 600 s"
+    if r.returncode == 0 and not r.stdout.strip():
+        return 1, "empty answer: " + r.stderr.strip()[-200:]
     return r.returncode, r.stdout.strip() or r.stderr.strip()
 
 
@@ -66,8 +72,11 @@ def grade(user_prompt, rubric, answer, cwd):
               "'PASS: <reason>' or 'FAIL: <reason>'.\n\nUSER PROMPT:\n<<<\n" + user_prompt +
               "\n>>>\n\nRUBRIC:\n" + rubric +
               "\n\nRESPONSE:\n<<<\n" + answer + "\n>>>")
-    r = subprocess.run(["claude", "-p", "--model", "sonnet", "--strict-mcp-config", "--tools", ""],
-                       cwd=cwd, input=prompt, capture_output=True, text=True, timeout=300)
+    try:
+        r = subprocess.run(["claude", "-p", "--model", "sonnet", "--strict-mcp-config", "--tools", ""],
+                           cwd=cwd, input=prompt, capture_output=True, text=True, timeout=300)
+    except subprocess.TimeoutExpired:
+        return "FAIL: grader timed out"
     lines = [l for l in r.stdout.strip().splitlines() if l.startswith(("PASS", "FAIL"))]
     return lines[-1] if lines else "FAIL: grader gave no verdict: " + r.stdout[-200:]
 
@@ -77,12 +86,22 @@ def main():
     ap.add_argument("--harness", choices=["claude", "codex"], default="claude")
     ap.add_argument("--only", default="")
     ap.add_argument("--out")
+    ap.add_argument("--scenarios", default="tests/scenarios.json", help="scenario file, relative to the repo root")
     ap.add_argument("--plugin-dir", help="Claude only: load this plugin directory (disable the installed copy first)")
     args = ap.parse_args()
-    scenarios = json.loads((ROOT / "tests/scenarios.json").read_text())
+    if args.plugin_dir:  # each scenario runs in a temp cwd, so a relative path would not resolve there
+        args.plugin_dir = str(Path(args.plugin_dir).resolve())
+        if not (Path(args.plugin_dir) / ".claude-plugin/plugin.json").is_file():
+            sys.exit(f"--plugin-dir {args.plugin_dir}: no .claude-plugin/plugin.json (the skill would not load)")
+    scenarios = json.loads((ROOT / args.scenarios).read_text())
     if args.only:
         wanted = set(args.only.split(","))
+        missing = wanted - {s["id"] for s in scenarios}
+        if missing:
+            sys.exit(f"--only: unknown scenario id(s): {', '.join(sorted(missing))}")
         scenarios = [s for s in scenarios if s["id"] in wanted]
+    if not scenarios:
+        sys.exit("no scenarios to run")
     results = []
     for s in scenarios:
         with tempfile.TemporaryDirectory() as cwd:  # neutral cwd per scenario: no repo context leaks in

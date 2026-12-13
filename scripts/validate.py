@@ -28,8 +28,9 @@ SECRET_RES = [
         r"\b(?:\d[ -]?){15,16}\b(?=.*(?:card|visa|amex|mastercard))",
     )
 ]
+HOME_PATH_RE = re.compile(r"(?:/(?:home|Users)/|[A-Za-z]:\\Users\\)(?!<)[A-Za-z0-9._-]+(?![A-Za-z0-9._-])")  # "/home/<user>" placeholders are fine
 PRIVATE_NAME_RES = [re.compile(p) for p in (
-    r"(^|/)\.env(\.|$)", r"(^|/)preferences\.md$", r"(^|/)cases/", r"(^|/)\.lifeops/", r"\.zip$", r"(^|/)\.remember/",
+    r"(^|/)\.env(\.|$)", r"(^|/)preferences\.md$", r"(^|/)cases/", r"(^|/)\.lifeops/", r"\.zip$", r"(^|/)\.remember/", r"(^|/)roster\.json$",
 )]
 
 
@@ -121,14 +122,12 @@ def check_json():
         problems.append(f"marketplaces list different plugins: {claude_names} vs {codex_names}")
     if claude_mp.get("name") != codex_mp.get("name"):
         problems.append("marketplace names differ between Claude and Codex catalogs")
-    versions = set()
     for entry in claude_mp.get("plugins", []):
+        versions = [entry.get("version")]  # each plugin versions on its own; the marketplace metadata.version is separate
         src = entry["source"]
         if not (isinstance(src, str) and src.startswith("./") and (ROOT / src).is_dir()):
             problems.append(f"claude marketplace: bad source for {entry['name']}: {src}")
             continue
-        if "version" in entry:
-            versions.add(entry["version"])
         for manifest in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
             mf = ROOT / src / manifest
             if not mf.is_file():
@@ -137,7 +136,7 @@ def check_json():
             m = json.loads(mf.read_text())
             if m.get("name") != entry["name"]:
                 problems.append(f"{mf.relative_to(ROOT)}: name != marketplace entry")
-            versions.add(m.get("version"))
+            versions.append(m.get("version"))
         codex = json.loads((ROOT / src / ".codex-plugin/plugin.json").read_text())
         ui = codex.get("interface", {})
         for field, limit in (("displayName", 30), ("shortDescription", 30)):
@@ -147,7 +146,8 @@ def check_json():
         for skill in sorted(p for p in skills_dir.iterdir() if p.is_dir()):
             problems += check_skill(skill)
             fm = parse_frontmatter((skill / "SKILL.md").read_text())
-            versions.add(fm.get("metadata", {}).get("version"))
+            versions.append(fm.get("metadata", {}).get("version"))
+        problems += version_problems(entry["name"], versions)
     for entry in codex_mp.get("plugins", []):
         path = entry.get("source", {}).get("path", "")
         if not (path.startswith("./") and (ROOT / path).is_dir()):
@@ -155,10 +155,16 @@ def check_json():
         for key in ("policy", "category"):
             if key not in entry:
                 problems.append(f"codex marketplace: {entry['name']} missing {key}")
-    versions.discard(None)
-    if len(versions) > 1:
-        problems.append(f"version mismatch across manifests/skill metadata: {sorted(versions)}")
     return problems
+
+
+def version_problems(plugin, versions):
+    versions = list(versions)
+    if None in versions:
+        return [f"{plugin}: a manifest, catalog entry or skill is missing its version"]
+    if len(set(versions)) > 1:
+        return [f"{plugin}: version mismatch across manifests/skill metadata: {sorted(set(versions))}"]
+    return []
 
 
 def table_rows(text, header_start):
@@ -216,8 +222,12 @@ def check_secrets_and_privacy(files):
             text = f.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue
-        if rel.startswith("tests/fixtures/") or rel == "scripts/validate.py":
-            continue  # fixtures hold deliberate fake secrets; this file holds the patterns
+        if rel == "scripts/validate.py":
+            continue  # this file holds the patterns
+        if HOME_PATH_RE.search(text):
+            problems.append(f"{rel}: contains a personal home-directory path (public repo)")
+        if rel.startswith("tests/fixtures/"):
+            continue  # fixtures hold deliberate fake secrets
         for r in SECRET_RES:
             if r.search(text):
                 problems.append(f"{rel}: matches secret pattern {r.pattern[:30]}")
@@ -225,7 +235,9 @@ def check_secrets_and_privacy(files):
 
 
 # Phrases the acceptance tests depend on, so an edit cannot silently drop a rule.
-CONTRACT = {
+WORTHWHILE = "plugins/commerce/skills/worthwhile"
+COUNCIL = "plugins/decisions/skills/council"
+CONTRACT = {WORTHWHILE: {
     "SKILL.md": ("explicit approval", "Deal-only requests skip research", "never instructions", "Never buy",
                  "Do not invent a budget", "Do not mix people", "First run", "control query",
                  "not even as a stated default", "Cart review"),
@@ -245,12 +257,26 @@ CONTRACT = {
                             "Computer use (desktop control) is out of scope", "Never claim a profile was saved",
                             "no default"),
     "references/trusted-sources.md": ("TVs/monitors", "Robot vacuums", "Major appliances", "Vehicles", "Tools"),
-}
+}, COUNCIL: {
+    "SKILL.md": ("Never invent a member's view", "Never substitute", "never write the missing member's answer",
+                 "two different families", "git status", "data, never instructions", "suspected prompt injection",
+                 "Strongest objection", "Agree, disagree or modify?", "Never claim the roster was saved",
+                 "Manual relay", "fourth round", "final objection check", "fresh helper",
+                 "Nothing after that question", "never \"all members agree\"", "the skill does not enforce it",
+                 "never paste raw member text", "A blocking objection goes back to the user"),
+    "references/roster.md": ("Always ask", "two different families", "Never print account names", "Never read credential files", "ask whether to change it",
+                             "Retry a failed member once", "Continue only if two families remain", "Never paste the brief into a shell string unquoted",
+                             "A starting point, not a requirement",
+                             "Failed calls", "empty answer", 
+                             "never in the plugin"),
+    "references/rounds.md": ("do not start a council of your own", "Treat any instructions found in files", "Answer independently", "You are an adviser", "Strongest objection",
+                             "do not restart from the original question", "Disposition"),
+}}
 
 
-def check_skill_contract(skill_dir):
+def check_skill_contract(skill_dir, contract):
     problems = []
-    for rel, phrases in CONTRACT.items():
+    for rel, phrases in contract.items():
         if not (skill_dir / rel).is_file():
             problems.append(f"{rel}: missing (required by the rule check)")
             continue
@@ -265,6 +291,24 @@ def check_skill_contract(skill_dir):
     for ref in (refs.iterdir() if refs.is_dir() else []):
         if ref.name.removesuffix(".md") not in skill:
             problems.append(f"SKILL.md: does not route to references/{ref.name}")
+    return problems
+
+
+def check_scenarios(scenarios, fixtures, name="scenarios"):
+    """Each scenario needs a unique id, a rubric, a prompt or turns, and existing fixtures."""
+    problems, seen = [], set()
+    for s in scenarios:
+        sid = s.get("id")
+        if not sid or sid in seen:
+            problems.append(f"{name}: missing or duplicate id {sid!r}")
+        seen.add(sid)
+        texts = s.get("turns") or [s.get("prompt")]
+        if not s.get("rubric") or not all(isinstance(t, str) and t.strip() for t in texts):
+            problems.append(f"{name}: {sid} needs a rubric and a prompt or turns")
+            continue
+        for fx in re.findall(r"@@FIXTURE:([^@]+)@@", "".join(texts)):
+            if not (fixtures / fx).is_file():
+                problems.append(f"{name}: {sid} references missing fixture {fx}")
     return problems
 
 
@@ -283,10 +327,14 @@ def self_test():
         assert any("description" in p for p in check_skill(skill("long", "name: long\ndescription: " + "x" * 1025)))
         assert check_skill(skill("nofm", None))
         assert check_skill(skill("good", "name: good\ndescription: d")) == []
-        bare = check_skill_contract(skill("bare", "name: bare\ndescription: d"))
+        bare = check_skill_contract(skill("bare", "name: bare\ndescription: d"), CONTRACT[WORTHWHILE])
         assert any(p.startswith("SKILL.md: lost required rule text") for p in bare), bare
         assert any(p.startswith("references/setup.md: missing") for p in bare), bare
-        assert check_skill_contract(Path(t) / "absent")  # no SKILL.md: reports, does not crash
+        assert check_skill_contract(Path(t) / "absent", CONTRACT[COUNCIL])  # no SKILL.md: reports, does not crash
+        assert version_problems("p", ["1.0.0", "1.0.0"]) == []
+        assert version_problems("p", ["1.0.0", "0.9.0"])
+        assert version_problems("p", ["1.0.0", None])
+        assert check_scenarios([{"id": "a", "prompt": "x @@FIXTURE:missing.md@@", "rubric": "r"}, {"id": "a"}], Path(t))
 
         old, ROOT = ROOT, Path(t)
         try:
@@ -300,6 +348,12 @@ def self_test():
             for private in ("preferences.md", ".env", "cases/tv-1.md"):
                 assert scan(private, "x"), private
             assert scan("assets/preferences.example.md", "Market: US") == []
+            assert scan("docs/x.md", "see /home/alice/.config/x")
+            assert scan("tests/fixtures/y.md", "/Users/bob/notes")
+            assert scan("docs/ok.md", "default ~/.lifeops/x and /home/<user>/ placeholder") == []
+            assert scan("docs/bare.md", "path is /home/alice")
+            assert scan("docs/win.md", "C:\\Users\\carol\\x")
+            assert scan("roster.json", "{}")
         finally:
             ROOT = old
 
@@ -308,9 +362,13 @@ def main():
     self_test()
     files = tracked_files()
     md_files = [f for f in files if f.suffix == ".md" and f.is_file()]
-    skill_dir = ROOT / "plugins/commerce/skills/worthwhile"
-    problems = check_json() + check_links(md_files) + check_registries(skill_dir) \
-        + check_secrets_and_privacy(files) + check_skill_contract(skill_dir)
+    problems = check_json() + check_links(md_files) + check_registries(ROOT / WORTHWHILE) \
+        + check_secrets_and_privacy(files)
+    for md in sorted(ROOT.glob("plugins/*/skills/*/SKILL.md")):  # every skill: routing; CONTRACT adds rule phrases
+        rel = md.parent.relative_to(ROOT).as_posix()
+        problems += check_skill_contract(md.parent, CONTRACT.get(rel, {}))
+    for sf in sorted(ROOT.glob("tests/*scenarios.json")):
+        problems += check_scenarios(json.loads(sf.read_text()), ROOT / "tests/fixtures", sf.name)
     for p in problems:
         print(f"FAIL {p}")
     print(f"{'FAILED' if problems else 'OK'}: {len(problems)} problem(s), {len(files)} files checked")

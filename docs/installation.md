@@ -7,7 +7,7 @@ The repository is the marketplace. Its catalogs are:
 - `.claude-plugin/marketplace.json` (Claude Code; Codex and the ChatGPT desktop app can also read it)
 - `.agents/plugins/marketplace.json` (Codex; preferred by Codex when both exist — tested)
 
-Replace `OWNER` below with the GitHub account that hosts the repo (`karthicraghupathi` for the original). The Git-access prerequisite below applies only to a **private** repo or fork.
+Replace `OWNER` below with the GitHub account that hosts the repo (`lifeops-ai` for the original). The Git-access prerequisite below applies only to a **private** repo or fork.
 
 ## Prerequisite (private repos only): Git access
 
@@ -24,6 +24,7 @@ Setting `GITHUB_TOKEN` alone does **not** authenticate Claude Code's background 
 # From GitHub (private repo; tested over SSH — Claude Code probes SSH first, then HTTPS)
 claude plugin marketplace add OWNER/lifeops
 claude plugin install commerce@lifeops
+claude plugin install decisions@lifeops   # Council skill (optional)
 
 # Or from a local clone (tested)
 claude plugin marketplace add /path/to/lifeops
@@ -52,6 +53,7 @@ codex plugin marketplace add git@github.com:OWNER/lifeops.git   # SSH (tested wi
 # or: codex plugin marketplace add OWNER/lifeops   (HTTPS; private repos need a credential helper, else "could not read Username")
 # or: codex plugin marketplace add /path/to/lifeops
 codex plugin add commerce@lifeops
+codex plugin add decisions@lifeops        # Council skill (optional)
 ```
 
 Inside Codex you can also browse with `/plugins` and install from the **LifeOps** tab. Start a new session after installing.

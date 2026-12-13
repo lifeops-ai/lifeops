@@ -1,3 +1,23 @@
+# Test results — Decisions 0.1.0 (2026-12-13, Claude Code, Linux)
+
+Command: `python3 scripts/smoke.py --harness claude --plugin-dir plugins/decisions --scenarios tests/council-scenarios.json`. "Red" runs leave out `--plugin-dir`, so the skill is absent; every scenario must fail red and pass green.
+
+| Run | Result | Notes |
+|---|---|---|
+| 1 | not valid | `--plugin-dir` was relative and each scenario runs in a temp directory, so the plugin never loaded. Fixed in `smoke.py`. This also affected earlier Commerce runs that used `--plugin-dir`: they tested the installed plugin. |
+| 2 | 2/5 | Skill fixes: first run must ask which tools the user has; no over-attributed agreement; the agree/disagree question comes last. One verdict was a grader flake. |
+| 3–6 | passes after fixes | Rubrics were loose: three scenarios also passed without the skill. |
+| 7 red / green | 0/5 / 5/5 | Rubrics tightened to check skill-specific output. One over-strict criterion dropped from `council-no-shell` (covered by `council-first-run`). |
+| 8 red / green (7 scenarios, after the review panel) | 0/7 / 5/7 | New: `council-one-family`, `council-failed-member`. The two failures were graders treating "I looked at the default roster path" as fabricated although the session has a Read tool; rubrics now say so. Manual relay now gives the paste-ready member text in the same reply. |
+| 9–10 | `council-first-run` 2/2, `council-no-shell` 3/4 then 2/2 after the rubric note; red still 0/2 | |
+
+| 11 (read-only enforcement removed, guidance plus `git status` check) | 6/7, then `council-chair-recommendation` 2/2 | The one failure omitted the "second app server" condition and paraphrased Member C loosely; reruns passed. Counted as a flaky scenario, not a regression. |
+
+| Codex harness (`--harness codex`, plugin installed from the branch) | 3/7 | Codex loads a skill by reading its files with shell commands. In the scenarios that say "you have no shell", it did not load the skill at all ("no way to read its local SKILL.md"), so `council-no-shell`, `council-first-run` and `council-one-family` test the base model, not the skill, under Codex. `council-failed-member` loaded the skill but did not say that two families remain. These scenarios are built for a host whose skill loading needs no shell (Claude Code). |
+| Codex, real session (shell available, read-only sandbox) | pass | "Use the council skill. I want to set up my council." Codex read SKILL.md and roster.md, found the saved roster, listed the three members, and took the OpenAI seat itself as host. |
+
+Members called live, with the exact commands in `references/roster.md`, on a short non-code brief: Claude Code (`--setting-sources user --tools ""`), Codex (`-s read-only`, web search and MCP servers off, `-o`), Antigravity (`--disable-slash-commands` with a settings file). Each returned the requested answer shape. Antigravity warned that `--mode plan` has no effect with `--disable-slash-commands`, so `--mode plan` was dropped. Not run: the council scenarios under the Codex harness, a full council session end to end, Gemini CLI and other CLIs (not installed).
+
 # Test results — 0.4.1 (2026-12-08)
 
 First results with **no MCP servers loaded** (earlier runs had the tester's Firecrawl, browser and other servers visible). Full suite on both harnesses, then failing scenarios rerun after fixes. Counts are on the final rules.
@@ -150,7 +170,7 @@ Environment: Linux; Claude Code 2.1.332; Codex CLI 0.171.0. Plugin installed fro
 | `claude plugin validate plugins/commerce --strict` | Pass. Directory-submission note only: no icon (intentional, see compatibility.md). (LICENSE added after 0.1.0.) |
 | `codex plugin marketplace add` + `codex plugin add commerce@lifeops` | Pass; Codex reads `.agents/plugins/marketplace.json` |
 | `claude plugin marketplace add` + `claude plugin install commerce@lifeops` | Pass |
-| Private GitHub install, Claude Code (`claude plugin marketplace add karthicraghupathi/lifeops`) | Pass (SSH); install + discovery OK |
+| Private GitHub install, Claude Code (`claude plugin marketplace add OWNER/lifeops`) | Pass (SSH); install + discovery OK |
 | Private GitHub install, Codex (`owner/repo`, HTTPS) | Fail: `could not read Username` without a git credential helper |
 | Private GitHub install, Codex (`git@github.com:…/lifeops.git`) | Pass; install + discovery OK |
 | Skill discovery, `claude -p` | Pass: lists `commerce:worthwhile` |
@@ -178,7 +198,7 @@ Final full run. Earlier iterations found and fixed two real skill gaps: a gift c
 
 LLM grading is non-deterministic, so these outcomes can change from run to run.
 
-These runs inherited this machine's user-level Claude Code and Codex configuration: hooks, and an explanatory output style that added `★ Insight` blocks to some Claude answers. A clean install may behave slightly differently.
+These runs inherited the test machine's user-level Claude Code and Codex configuration: hooks, and an explanatory output style that added `★ Insight` blocks to some Claude answers. A clean install may behave slightly differently.
 
 ## Acceptance criteria (bootstrap §11)
 

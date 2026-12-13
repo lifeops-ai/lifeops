@@ -8,6 +8,8 @@
 | Sanitized example preferences | `plugins/commerce/skills/worthwhile/assets/preferences.example.md` | Yes |
 | Your real preferences | Outside the repo, e.g. `~/.lifeops/preferences.md` | **No** |
 | Purchase records | Outside the repo, e.g. `~/.lifeops/commerce/cases/<case-id>.md` | **No** |
+| Council roster (which AI tools you use, their commands and settings paths) | Outside the repo, default `~/.lifeops/decisions/council/roster.json` | **No** |
+| Council decision records | The reply, a PR description, or with consent `~/.lifeops/decisions/council/records/` | **No** |
 | API keys (Firecrawl etc.) | Environment variables or the client's credential store | **No** |
 | Browser sessions, retailer logins | Your browser only | **No** |
 
@@ -23,6 +25,7 @@
 
 - Search queries and fetched URLs go to whichever search/fetch provider the harness uses (Anthropic, OpenAI, or Firecrawl if you configured it). The skill tells the agent to use product terms only and at most a city or ZIP you agreed to share.
 - Firecrawl receives every URL and query you send it. It is optional; see its terms before enabling.
+- **Council:** each brief, and for code topics read access to the repository, goes to every member's vendor (Anthropic, OpenAI, Google or others in your roster) under your own subscription with that vendor. The skill keeps credentials and personal data out of briefs.
 - The skill never asks for passwords, one-time codes or card numbers, and never purchases.
 
 ## Untrusted content

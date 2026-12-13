@@ -1,0 +1,30 @@
+{
+  "name": "decisions",
+  "version": "0.1.0",
+  "description": "Decide with a council of AI models from different providers. The host chairs, recommends, and you decide, round by round.",
+  "author": {
+    "name": "LifeOps"
+  },
+  "keywords": [
+    "decisions",
+    "council",
+    "multi-model",
+    "review",
+    "architecture"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Decisions",
+    "shortDescription": "Decide with a council of AIs",
+    "longDescription": "Decisions bundles the Council skill: put any question (design, architecture, implementation, review or a plain question) to models from different providers that you are already logged in to. The host chairs each round, makes one recommendation with the strongest objection, and you agree, disagree or modify until you decide. Members are asked to advise, not to change files.",
+    "developerName": "LifeOps",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Set up my council.",
+      "Council: should this service use a queue or a cron job?"
+    ]
+  },
+  "license": "MIT",
+  "repository": "https://github.com/lifeops-ai/lifeops"
+}

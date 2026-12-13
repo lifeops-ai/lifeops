@@ -1,11 +1,11 @@
 {
   "name": "lifeops",
   "owner": {
-    "name": "LifeOps household"
+    "name": "LifeOps"
   },
-  "description": "LifeOps: Intelligence for everyday life. A private household plugin marketplace.",
+  "description": "LifeOps: Intelligence for everyday life. Open-source AI agent plugins for everyday decisions.",
   "metadata": {
-    "version": "0.4.1"
+    "version": "0.5.0"
   },
   "plugins": [
     {
@@ -17,6 +17,17 @@
       "tags": [
         "shopping",
         "deals"
+      ]
+    },
+    {
+      "name": "decisions",
+      "source": "./plugins/decisions",
+      "description": "Decide with a council of AI models from different providers. The host chairs, recommends, and you decide.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "tags": [
+        "decisions",
+        "council"
       ]
     }
   ]
