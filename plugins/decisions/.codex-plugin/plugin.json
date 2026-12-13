@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Decide with a council of AI models from different providers. The host chairs, recommends, and you decide, round by round.",
   "author": {
-    "name": "LifeOps household"
+    "name": "LifeOps"
   },
   "keywords": [
     "decisions",
@@ -17,7 +17,7 @@
     "displayName": "Decisions",
     "shortDescription": "Decide with a council of AIs",
     "longDescription": "Decisions bundles the Council skill: put any question (design, architecture, implementation, review or a plain question) to models from different providers that you are already logged in to. The host chairs each round, makes one recommendation with the strongest objection, and you agree, disagree or modify until you decide. Members are read-only.",
-    "developerName": "LifeOps household",
+    "developerName": "LifeOps",
     "category": "Productivity",
     "capabilities": [],
     "defaultPrompt": [
@@ -26,5 +26,5 @@
     ]
   },
   "license": "MIT",
-  "repository": "https://github.com/karthicraghupathi/lifeops"
+  "repository": "https://github.com/lifeops-ai/lifeops"
 }

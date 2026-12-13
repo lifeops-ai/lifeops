@@ -2,7 +2,7 @@
 
 ## 0.5.0 — 2026-12-13
 
-Marketplace 0.5.0 adds the Decisions plugin at 0.1.0. Commerce is unchanged (0.4.1).
+Marketplace 0.5.0 adds the Decisions plugin at 0.1.0. Commerce is unchanged (0.4.1). The repository moved to the `lifeops-ai` organization: install with `lifeops-ai/lifeops` (the old address redirects). The author is now "LifeOps" in every manifest.
 
 - **New plugin, Decisions, with the Council skill.** Put any question (design, architecture, implementation, review or a plain question) to AI models from different providers that you are logged in to. The host chairs: members answer independently, the chair makes one recommendation with the strongest objection and what would change it, and you agree, disagree or modify until you decide. Ends with a decision record. First run detects available CLIs and saves a roster (default `~/.lifeops/decisions/council/roster.json`, asked). Manual relay when no shell is available. Members are asked not to change anything, but this is guidance, not enforcement: on code topics the chair runs `git status` before and after each round and reports any change. Spec: [docs/council-spec.md](docs/council-spec.md).
 - **Validator:** plugins now version independently (the version lockstep is per plugin); rule checks run for every skill in `CONTRACT`; tracked files with home-directory paths fail (public repo).

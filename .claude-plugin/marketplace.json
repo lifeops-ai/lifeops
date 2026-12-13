@@ -1,9 +1,9 @@
 {
   "name": "lifeops",
   "owner": {
-    "name": "LifeOps household"
+    "name": "LifeOps"
   },
-  "description": "LifeOps: Intelligence for everyday life. A private household plugin marketplace.",
+  "description": "LifeOps: Intelligence for everyday life. Open-source AI agent plugins for everyday decisions.",
   "metadata": {
     "version": "0.5.0"
   },

@@ -2,7 +2,7 @@
 
 Intelligence for everyday life.
 
-LifeOps is a household marketplace of AI agent plugins. It works with Claude Code and OpenAI Codex. The skills use the open [Agent Skills](https://agentskills.io/) format, so other clients can use them too.
+LifeOps is a marketplace of AI agent plugins for everyday life. It works with Claude Code and OpenAI Codex. The skills use the open [Agent Skills](https://agentskills.io/) format, so other clients can use them too.
 
 | Plugin | Tagline | Skills |
 |---|---|---|
@@ -31,7 +31,7 @@ Every research or deal answer starts with a line listing the tools it can actual
 Claude Code:
 
 ```bash
-claude plugin marketplace add karthicraghupathi/lifeops
+claude plugin marketplace add lifeops-ai/lifeops
 claude plugin install commerce@lifeops
 claude plugin install decisions@lifeops   # optional: the Council skill
 ```
@@ -39,7 +39,7 @@ claude plugin install decisions@lifeops   # optional: the Council skill
 Codex:
 
 ```bash
-codex plugin marketplace add karthicraghupathi/lifeops
+codex plugin marketplace add lifeops-ai/lifeops
 codex plugin add commerce@lifeops
 codex plugin add decisions@lifeops        # optional: the Council skill
 ```
@@ -61,7 +61,7 @@ Other tools (GitHub Copilot, Gemini CLI, Cursor, OpenCode and others): Worthwhil
 
 ## On claude.ai (no terminal)
 
-1. Go to <https://claude.ai/customize/plugins> → **Add** → **Add marketplace** and enter `karthicraghupathi/lifeops`. Then install **Commerce** from it. Plugins added this way update from GitHub; choose **Check for updates**, or turn on **Sync automatically**.
+1. Go to <https://claude.ai/customize/plugins> → **Add** → **Add marketplace** and enter `lifeops-ai/lifeops`. Then install **Commerce** from it. Plugins added this way update from GitHub; choose **Check for updates**, or turn on **Sync automatically**.
 2. If your plan can't add plugins, ask the maintainer for the skill zip and upload it at <https://claude.ai/customize/skills>. An uploaded zip does not update.
 
 Accounts do not share installs or profiles: each person adds it to their own claude.ai, Claude Code or Codex. See [docs/installation.md](docs/installation.md#claudeai-web-desktop-mobile-chat-and-claude-code-on-the-web) and [docs/privacy.md](docs/privacy.md).

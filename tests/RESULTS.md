@@ -167,7 +167,7 @@ Environment: Linux; Claude Code 2.1.332; Codex CLI 0.171.0. Plugin installed fro
 | `claude plugin validate plugins/commerce --strict` | Pass. Directory-submission note only: no icon (intentional, see compatibility.md). (LICENSE added after 0.1.0.) |
 | `codex plugin marketplace add` + `codex plugin add commerce@lifeops` | Pass; Codex reads `.agents/plugins/marketplace.json` |
 | `claude plugin marketplace add` + `claude plugin install commerce@lifeops` | Pass |
-| Private GitHub install, Claude Code (`claude plugin marketplace add karthicraghupathi/lifeops`) | Pass (SSH); install + discovery OK |
+| Private GitHub install, Claude Code (`claude plugin marketplace add OWNER/lifeops`) | Pass (SSH); install + discovery OK |
 | Private GitHub install, Codex (`owner/repo`, HTTPS) | Fail: `could not read Username` without a git credential helper |
 | Private GitHub install, Codex (`git@github.com:…/lifeops.git`) | Pass; install + discovery OK |
 | Skill discovery, `claude -p` | Pass: lists `commerce:worthwhile` |
@@ -195,7 +195,7 @@ Final full run. Earlier iterations found and fixed two real skill gaps: a gift c
 
 LLM grading is non-deterministic, so these outcomes can change from run to run.
 
-These runs inherited this machine's user-level Claude Code and Codex configuration: hooks, and an explanatory output style that added `★ Insight` blocks to some Claude answers. A clean install may behave slightly differently.
+These runs inherited the test machine's user-level Claude Code and Codex configuration: hooks, and an explanatory output style that added `★ Insight` blocks to some Claude answers. A clean install may behave slightly differently.
 
 ## Acceptance criteria (bootstrap §11)
 

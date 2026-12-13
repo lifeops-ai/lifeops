@@ -11,10 +11,10 @@ Decide with a council of AI models from different providers.
 ## Install
 
 ```bash
-claude plugin marketplace add karthicraghupathi/lifeops
+claude plugin marketplace add lifeops-ai/lifeops
 claude plugin install decisions@lifeops
 ```
 
-In a Claude Code session: `/plugin install decisions --marketplace karthicraghupathi/lifeops`. Codex: `codex plugin add decisions@lifeops` after adding the marketplace (see [installation](../../docs/installation.md)).
+In a Claude Code session: `/plugin install decisions --marketplace lifeops-ai/lifeops`. Codex: `codex plugin add decisions@lifeops` after adding the marketplace (see [installation](../../docs/installation.md)).
 
 Try: "Set up my council." or "Council: should this service use a queue or a cron job?"

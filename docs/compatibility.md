@@ -1,6 +1,6 @@
 # Compatibility
 
-Last verified: **2026-12-07** (Commerce), **2026-12-13** (Decisions). "Tested" means exercised on this machine (Linux, Claude Code 2.1.332, Codex CLI 0.171.0). "Documented" means the vendor docs describe it but it was not run here. Re-check after vendor updates; these products change often.
+Last verified: **2026-12-07** (Commerce), **2026-12-13** (Decisions). "Tested" means exercised on the test machine (Linux, Claude Code 2.1.332, Codex CLI 0.171.0). "Documented" means the vendor docs describe it but it was not run here. Re-check after vendor updates; these products change often.
 
 ## Matrix
 
@@ -36,7 +36,7 @@ Cross-device and cross-account sync is **not** provided by anything here: each p
 
 ## Private GitHub marketplace
 
-Neither CLI stores a GitHub token. Both run `git` with the machine's credentials (`gh auth setup-git` or an SSH key). Claude Code docs: `GITHUB_TOKEN` in the environment alone does not authenticate background updates. Codex docs do not say how private repos authenticate. Live test on this machine (2026-12-07, private repo `karthicraghupathi/lifeops`): Claude Code `OWNER/repo` succeeded (it uses SSH when `ssh -T git@github.com` works). Codex `OWNER/repo` cloned over HTTPS and failed with `could not read Username` (no credential helper configured); the SSH URL succeeded. Details: [tests/RESULTS.md](../tests/RESULTS.md).
+Neither CLI stores a GitHub token. Both run `git` with the machine's credentials (`gh auth setup-git` or an SSH key). Claude Code docs: `GITHUB_TOKEN` in the environment alone does not authenticate background updates. Codex docs do not say how private repos authenticate. Live test on the test machine (2026-12-07, private repo, before the move to `lifeops-ai`): Claude Code `OWNER/repo` succeeded (it uses SSH when `ssh -T git@github.com` works). Codex `OWNER/repo` cloned over HTTPS and failed with `could not read Username` (no credential helper configured); the SSH URL succeeded. Details: [tests/RESULTS.md](../tests/RESULTS.md).
 
 ## Packaging decisions (and why)
 
