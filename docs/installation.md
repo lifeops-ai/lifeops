@@ -72,7 +72,7 @@ Documented by Anthropic, **untested** here. Cloud sessions do **not** read your 
 
 **Plugin from GitHub (recommended; updates itself).** <https://claude.ai/customize/plugins> → **Add** → **Add marketplace** → `OWNER/lifeops` (or the full GitHub URL), then install **Commerce**. For a private repo, the dialog asks you to connect GitHub and give the Claude GitHub App access to the repo. To get new versions, choose **Check for updates**, or turn on **Sync automatically**. The docs do not list which plans can add a personal marketplace; on Team and Enterprise an Owner decides whether members may. Source: <https://claude.com/docs/plugins/overview>.
 
-**Zip uploads (snapshots; only when the GitHub route is not available, for example a plan that cannot add plugins).** Ask the maintainer for a zip, or build one with `python3 scripts/package.py`. Re-upload after each new version.
+**Zip uploads (snapshots; only when the GitHub route is not available, for example a plan that cannot add plugins).** Build one with `python3 scripts/package.py`. Re-upload after each new version.
 
 1. Plugin: <https://claude.ai/customize/plugins> → **Add** → **Upload plugin** → `commerce-plugin-<ver>.zip`.
 2. Skill only: <https://claude.ai/customize/skills> → **+** → **Create skill** → **Upload a skill** → `worthwhile-skill-<ver>.zip`. Skills cannot be installed from GitHub directly. They are available on all plans, including Free, and need code execution turned on (Team/Enterprise: an admin enables Skills). Source: <https://support.claude.com/en/articles/12512180-use-skills-in-claude>.
