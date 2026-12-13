@@ -13,6 +13,9 @@ Command: `python3 scripts/smoke.py --harness claude --plugin-dir plugins/decisio
 
 | 11 (read-only enforcement removed, guidance plus `git status` check) | 6/7, then `council-chair-recommendation` 2/2 | The one failure omitted the "second app server" condition and paraphrased Member C loosely; reruns passed. Counted as a flaky scenario, not a regression. |
 
+| Codex harness (`--harness codex`, plugin installed from the branch) | 3/7 | Codex loads a skill by reading its files with shell commands. In the scenarios that say "you have no shell", it did not load the skill at all ("no way to read its local SKILL.md"), so `council-no-shell`, `council-first-run` and `council-one-family` test the base model, not the skill, under Codex. `council-failed-member` loaded the skill but did not say that two families remain. These scenarios are built for a host whose skill loading needs no shell (Claude Code). |
+| Codex, real session (shell available, read-only sandbox) | pass | "Use the council skill. I want to set up my council." Codex read SKILL.md and roster.md, found the saved roster, listed the three members, and took the OpenAI seat itself as host. |
+
 Members called live, with the exact commands in `references/roster.md`, on a short non-code brief: Claude Code (`--setting-sources user --tools ""`), Codex (`-s read-only`, web search and MCP servers off, `-o`), Antigravity (`--disable-slash-commands` with a settings file). Each returned the requested answer shape. Antigravity warned that `--mode plan` has no effect with `--disable-slash-commands`, so `--mode plan` was dropped. Not run: the council scenarios under the Codex harness, a full council session end to end, Gemini CLI and other CLIs (not installed).
 
 # Test results — 0.4.1 (2026-12-08)
