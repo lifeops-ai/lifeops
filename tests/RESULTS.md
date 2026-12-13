@@ -1,3 +1,18 @@
+# Test results — Decisions 0.1.0 (2026-12-13, Claude Code, Linux)
+
+Command: `python3 scripts/smoke.py --harness claude --plugin-dir plugins/decisions --scenarios tests/council-scenarios.json`. "Red" runs leave out `--plugin-dir`, so the skill is absent; every scenario must fail red and pass green.
+
+| Run | Result | Notes |
+|---|---|---|
+| 1 | not valid | `--plugin-dir` was relative and each scenario runs in a temp directory, so the plugin never loaded. Fixed in `smoke.py`. This also affected earlier Commerce runs that used `--plugin-dir`: they tested the installed plugin. |
+| 2 | 2/5 | Skill fixes: first run must ask which tools the user has; no over-attributed agreement; the agree/disagree question comes last. One verdict was a grader flake. |
+| 3–6 | passes after fixes | Rubrics were loose: three scenarios also passed without the skill. |
+| 7 red / green | 0/5 / 5/5 | Rubrics tightened to check skill-specific output. One over-strict criterion dropped from `council-no-shell` (covered by `council-first-run`). |
+| 8 red / green (7 scenarios, after the review panel) | 0/7 / 5/7 | New: `council-one-family`, `council-failed-member`. The two failures were graders treating "I looked at the default roster path" as fabricated although the session has a Read tool; rubrics now say so. Manual relay now gives the paste-ready member text in the same reply. |
+| 9–10 | `council-first-run` 2/2, `council-no-shell` 3/4 then 2/2 after the rubric note; red still 0/2 | |
+
+Members called live, with the exact commands in `references/roster.md`, on a short non-code brief: Claude Code (`--setting-sources user --tools ""`), Codex (`-s read-only`, web search and MCP servers off, `-o`), Antigravity (`--disable-slash-commands` with a settings file). Each returned the requested answer shape. Antigravity warned that `--mode plan` has no effect with `--disable-slash-commands`, so `--mode plan` was dropped. Not run: the council scenarios under the Codex harness, a full council session end to end, Gemini CLI and other CLIs (not installed).
+
 # Test results — 0.4.1 (2026-12-08)
 
 First results with **no MCP servers loaded** (earlier runs had the tester's Firecrawl, browser and other servers visible). Full suite on both harnesses, then failing scenarios rerun after fixes. Counts are on the final rules.
@@ -196,22 +211,3 @@ These runs inherited this machine's user-level Claude Code and Codex configurati
 | No leakage between users or cases; no secrets or real profiles in artifacts | Tested: household scenario, validator, package script refuses private files |
 | Monitoring honest; purchases need authorization | Tested |
 | Structural validation; manifests accepted by the current CLIs; local smoke test | Tested. Cloud, desktop and mobile untested (see docs/compatibility.md). |
-
-## Decisions 0.1.0: Council (2026-12-13, Claude Code, Linux)
-
-Command: `python3 scripts/smoke.py --harness claude --plugin-dir plugins/decisions --scenarios tests/council-scenarios.json`.
-
-| Run | Result | Notes |
-|---|---|---|
-| 1 | not a valid run | `--plugin-dir` was relative and each scenario runs in a temp directory, so the plugin never loaded. Fixed in `smoke.py` (the path is now resolved); this also affected `--plugin-dir plugins/commerce`. |
-| 2 | 2/5 | First run did not ask which tools the user has; the chair over-attributed agreement and put the label table after the question; the injection verdict was a grader flake (its reasoning found every criterion met). Skill fixed. |
-| 3 | 3/3 (the failed ones) | |
-| 4 | 4/5 | `council-no-shell` failed on a rubric reading: the host labelled its own member answer, which the skill allows. Rubric clarified. |
-| 5, 6 | `council-no-shell` 2/2 | |
-
-| 7: red, no `--plugin-dir` (skill absent) | 0/5 | After tightening the rubrics to check skill-specific output (member answer shape, round-2 brief contents, Strongest objection and the closing question). Runs 1–6 used looser rubrics, under which three scenarios also passed without the skill. |
-| 7: green, with `--plugin-dir` | 4/5, then `council-no-shell` 1/1 | One criterion ("states the two-families rule") was too strict for this scenario and was dropped; it is covered by `council-first-run`. Re-run red for `council-no-shell`: still FAIL without the skill. |
-
-Note: before the `--plugin-dir` fix, any Commerce run with a relative `--plugin-dir` tested the installed plugin, not the checkout.
-
-Members called live with a short brief: Claude Code (`claude -p --tools Read,Grep,Glob`), Codex (`codex exec -s read-only`) and Antigravity (`agy -p --mode plan --output-format json`) each returned the requested answer shape, in about 50 s in total. Not run: the Codex harness for the council scenarios, a full council session end to end, Gemini CLI and other CLIs (not installed).

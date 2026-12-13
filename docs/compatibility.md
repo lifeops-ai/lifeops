@@ -1,6 +1,6 @@
 # Compatibility
 
-Last verified: **2026-12-07**. "Tested" means exercised on this machine (Linux, Claude Code 2.1.332, Codex CLI 0.171.0). "Documented" means the vendor docs describe it but it was not run here. Re-check after vendor updates; these products change often.
+Last verified: **2026-12-07** (Commerce), **2026-12-13** (Decisions). "Tested" means exercised on this machine (Linux, Claude Code 2.1.332, Codex CLI 0.171.0). "Documented" means the vendor docs describe it but it was not run here. Re-check after vendor updates; these products change often.
 
 ## Matrix
 
@@ -22,13 +22,13 @@ Last verified: **2026-12-07**. "Tested" means exercised on this machine (Linux, 
 
 ## Council members (Decisions plugin)
 
-Tested 2026-12-13 on Linux by calling each member command from `references/roster.md` with a short brief.
+Tested 2026-12-13 on Linux by calling each member command from `references/roster.md`, with the flags shown there, on a short non-code brief.
 
 | Member CLI | Read-only command | Status | Notes |
 |---|---|---|---|
-| Claude Code | `claude -p --strict-mcp-config --tools Read,Grep,Glob` | **Tested** | Answer on stdout; notices on stderr. |
-| Codex CLI | `codex exec --skip-git-repo-check -s read-only` | **Tested** (without the Decisions plugin installed in Codex) | Use `-o <file>` to capture only the final answer. With the plugin installed in Codex, the brief's "do not start a council" line is the only guard against a nested council: untested. |
-| Antigravity (`agy`) | `agy -p … --mode plan --disable-slash-commands --output-format json` | **Tested with a settings file** (`--settings`) and a headless preamble; without them unverified | No login-status command. Run one at a time. An empty `response` with `SUCCESS` means a tool was denied: treat as failed. |
+| Claude Code | `claude -p --strict-mcp-config --setting-sources user --tools ""` (non-code); `--tools Read,Grep,Glob` for code topics | **Tested** (both tool sets) | Answer on stdout; notices on stderr. |
+| Codex CLI | `codex exec --skip-git-repo-check -s read-only -c web_search="disabled"`, MCP servers off, `-o <file>` | **Tested** (without the Decisions plugin installed in Codex) | Use `-o <file>` to capture only the final answer. With the plugin installed in Codex, the brief's "do not start a council" line is the only guard against a nested council: untested. |
+| Antigravity (`agy`) | `agy -p … --disable-slash-commands --output-format json --settings <file>` | **Tested with a settings file** (`--settings`) and a headless preamble; without them unverified | No login-status command. Run one at a time. An empty `response` with `SUCCESS` means a tool was denied: treat as failed. `--mode plan` is ignored with `--disable-slash-commands`; read-only comes from the settings file. |
 | Gemini CLI, OpenCode, Cursor, Copilot | per vendor docs | Documented, untested | Not installed on the test machine. |
 | Host without a shell (claude.ai, ChatGPT) | manual relay | Behaviour-tested | The `council-no-shell` scenario checks that no member answer is invented. |
 

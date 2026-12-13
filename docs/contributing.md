@@ -14,7 +14,7 @@
 3. Run checks:
    ```bash
    python3 scripts/validate.py
-   claude plugin validate . --strict && claude plugin validate plugins/commerce --strict   # if Claude Code is installed
+   claude plugin validate . --strict && claude plugin validate plugins/commerce --strict && claude plugin validate plugins/decisions --strict   # if Claude Code is installed
    python3 scripts/smoke.py --harness claude   # optional, uses model calls; see tests/README.md
    ```
 4. **Bump the version** of each plugin you changed, in all four places, kept in lockstep per plugin by the validator: `plugins/<plugin>/.claude-plugin/plugin.json`, `plugins/<plugin>/.codex-plugin/plugin.json`, the plugin's entry in `.claude-plugin/marketplace.json`, and `metadata.version` in each of its `SKILL.md` files. Plugins version independently. Also bump the marketplace `metadata.version` in `.claude-plugin/marketplace.json`. Both harnesses pin the version: without a bump, installed copies do not update.
