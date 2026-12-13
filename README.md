@@ -9,7 +9,7 @@ LifeOps is a marketplace of AI agent plugins for everyday life. It works with Cl
 | **Commerce** (`commerce`) | Make every purchase count. | **Worthwhile** (`worthwhile`): research thoroughly, choose wisely, buy better. |
 | **Decisions** (`decisions`) | Several minds, one decision. | **Council** (`council`): put any question to AI models from different providers; the host recommends, you decide. See [plugins/decisions](plugins/decisions/README.md). |
 
-Marketplace **0.5.0**: Commerce 0.4.1, Decisions 0.1.0. See [CHANGELOG.md](CHANGELOG.md) and the [test results](tests/RESULTS.md).
+Marketplace **0.5.1**: Commerce 0.4.1, Decisions 0.1.0. See [CHANGELOG.md](CHANGELOG.md) and the [test results](tests/RESULTS.md).
 
 ## What Worthwhile does
 
@@ -90,6 +90,8 @@ Accounts do not share installs or profiles: each person adds it to their own cla
 plugins/commerce/                    the Commerce plugin (manifests + canonical skill)
 plugins/decisions/                   the Decisions plugin (Council skill)
 docs/                                installation, compatibility, privacy, contributing
+.github/                             CI workflow (validate + package) and Dependabot
+SECURITY.md                          how to report a vulnerability privately
 scripts/validate.py                  structural, secret and privacy checks (stdlib)
 scripts/package.py                   builds the claude.ai upload zips into dist/
 scripts/smoke.py                     behaviour scenarios against an installed harness
@@ -98,4 +100,4 @@ tests/                               behaviour scenarios, fictional fixtures, re
 
 ## Maintenance
 
-Before every commit, run `python3 scripts/validate.py`. For each release, bump the version in every manifest; installed copies do not update until you do. Change the source registries only through reviewed commits. [docs/contributing.md](docs/contributing.md) has the details.
+Before every commit, run `python3 scripts/validate.py`. For each release, bump the version of each plugin you changed (all its manifests and skills) and the marketplace version; installed copies do not update until you do. Report security problems privately, as described in [SECURITY.md](SECURITY.md). Change the source registries only through reviewed commits. [docs/contributing.md](docs/contributing.md) has the details.

@@ -2,7 +2,7 @@
 
 | Layer | Command | Cost | What it proves |
 |---|---|---|---|
-| Structure | `python3 scripts/validate.py` | free | Frontmatter, links, manifests, registries, secrets, private files, and that key skill rules are still present. A built-in self-test first proves the checks reject bad input. |
+| Structure | `python3 scripts/validate.py` | free | Frontmatter, links, manifests and catalogs (matching the folders in `plugins/`), registries, secrets, private files, install lines in the docs, and that key skill rules are still present. A built-in self-test first proves the checks reject bad input. |
 | Vendor validators | `claude plugin validate . --strict`, `claude plugin validate plugins/commerce --strict && claude plugin validate plugins/decisions --strict` | free | Claude Code accepts the marketplace and plugin |
 | Behaviour smoke | `python3 scripts/smoke.py --harness claude` or `--harness codex` | ~28 model calls (one per turn plus one grade per scenario) | Routing and rules in `scenarios.json` (acceptance tests) without web tools |
 
