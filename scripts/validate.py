@@ -312,10 +312,12 @@ def check_scenarios(scenarios, fixtures, name="scenarios"):
     return problems
 
 
-def check_docs_cover(plugin_names, docs):
-    """Every plugin in the catalog is installed in each user-facing doc (name@marketplace)."""
+def check_docs_cover(plugin_names, docs, marketplace):
+    """Every plugin in the catalog is installed in each user-facing doc (name@marketplace, whole token)."""
+    def has(name, text):
+        return re.search(rf"(?<![\w.@-]){re.escape(name)}@{re.escape(marketplace)}(?![\w@-]|\.\w)", text)
     return [f"{name}: missing from {doc}" for doc, text in docs.items()
-            for name in plugin_names if f"{name}@lifeops" not in text]
+            for name in plugin_names if not has(name, text)]
 
 
 def self_test():
@@ -337,7 +339,9 @@ def self_test():
         assert any(p.startswith("SKILL.md: lost required rule text") for p in bare), bare
         assert any(p.startswith("references/setup.md: missing") for p in bare), bare
         assert check_skill_contract(Path(t) / "absent", CONTRACT[COUNCIL])  # no SKILL.md: reports, does not crash
-        assert check_docs_cover(["a", "b"], {"README.md": "a@lifeops"}) == ["b: missing from README.md"]
+        assert check_docs_cover(["a", "b"], {"R": "a@m", "I": "install a@m b@m."}, "m") == ["b: missing from R"]
+        for near in ("x-b@m", "b@m.ai", "b@m-beta", "b@mm"):
+            assert check_docs_cover(["b"], {"R": near}, "m") == ["b: missing from R"], near
         assert version_problems("p", ["1.0.0", "1.0.0"]) == []
         assert version_problems("p", ["1.0.0", "0.9.0"])
         assert version_problems("p", ["1.0.0", None])
@@ -374,8 +378,9 @@ def main():
     for md in sorted(ROOT.glob("plugins/*/skills/*/SKILL.md")):  # every skill: routing; CONTRACT adds rule phrases
         rel = md.parent.relative_to(ROOT).as_posix()
         problems += check_skill_contract(md.parent, CONTRACT.get(rel, {}))
-    names = [p["name"] for p in json.loads((ROOT / ".claude-plugin/marketplace.json").read_text()).get("plugins", [])]
-    problems += check_docs_cover(names, {d: (ROOT / d).read_text(encoding="utf-8") for d in ("README.md", "docs/installation.md")})
+    catalog = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+    docs = {d: (ROOT / d).read_text(encoding="utf-8") if (ROOT / d).is_file() else "" for d in ("README.md", "docs/installation.md")}
+    problems += check_docs_cover([p.get("name") for p in catalog.get("plugins") or []], docs, catalog.get("name", ""))
     for sf in sorted(ROOT.glob("tests/*scenarios.json")):
         problems += check_scenarios(json.loads(sf.read_text()), ROOT / "tests/fixtures", sf.name)
     for p in problems:
