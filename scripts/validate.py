@@ -101,7 +101,8 @@ def check_links(md_files):
 
 
 def check_json():
-    problems = []
+    problems = [f"{c}: missing" for c in (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json")
+                if not (ROOT / c).is_file()]
     for jf in ROOT.glob("**/*.json"):
         if ".git" in jf.parts:
             continue
@@ -120,6 +121,9 @@ def check_json():
     codex_names = {p["name"] for p in codex_mp.get("plugins", [])}
     if claude_names != codex_names:
         problems.append(f"marketplaces list different plugins: {claude_names} vs {codex_names}")
+    plugin_dirs = {p.name for p in (ROOT / "plugins").iterdir() if p.is_dir()} if (ROOT / "plugins").is_dir() else set()
+    if plugin_dirs != claude_names:  # package.py zips every folder in plugins/, so each must be in the catalog
+        problems.append(f"plugins/ folders and catalog differ: {sorted(plugin_dirs ^ claude_names)}")
     if claude_mp.get("name") != codex_mp.get("name"):
         problems.append("marketplace names differ between Claude and Codex catalogs")
     for entry in claude_mp.get("plugins", []):
@@ -365,6 +369,17 @@ def self_test():
             assert scan("docs/bare.md", "path is /home/alice")
             assert scan("docs/win.md", "C:\\Users\\carol\\x")
             assert scan("roster.json", "{}")
+            cat = Path(t) / ".claude-plugin/marketplace.json"
+            assert check_json() and not any("invalid JSON" in p for p in check_json())  # catalogs missing: reported
+            cat.parent.mkdir()
+            cat.write_text("{")
+            assert any("invalid JSON" in p for p in check_json())
+            mp = '{"name": "m", "owner": {}, "plugins": []}'
+            cat.write_text(mp)
+            (Path(t) / ".agents/plugins").mkdir(parents=True)
+            (Path(t) / ".agents/plugins/marketplace.json").write_text(mp)
+            (Path(t) / "plugins/stray").mkdir(parents=True)
+            assert any("folders and catalog differ" in p for p in check_json())
         finally:
             ROOT = old
 
@@ -378,7 +393,10 @@ def main():
     for md in sorted(ROOT.glob("plugins/*/skills/*/SKILL.md")):  # every skill: routing; CONTRACT adds rule phrases
         rel = md.parent.relative_to(ROOT).as_posix()
         problems += check_skill_contract(md.parent, CONTRACT.get(rel, {}))
-    catalog = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+    try:
+        catalog = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        catalog = {}  # check_json has already reported it
     docs = {d: (ROOT / d).read_text(encoding="utf-8") if (ROOT / d).is_file() else "" for d in ("README.md", "docs/installation.md")}
     problems += check_docs_cover([p.get("name") for p in catalog.get("plugins") or []], docs, catalog.get("name", ""))
     for sf in sorted(ROOT.glob("tests/*scenarios.json")):
