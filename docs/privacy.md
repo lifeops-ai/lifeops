@@ -19,7 +19,7 @@
 
 - Each person uses their own Claude/ChatGPT accounts and their own API keys. Nobody needs repo access to use the plugin.
 - Preferences are split into **Shared** (market, region, memberships actually held, household requirements) and **per-person** sections (budget, brand likes/dislikes, category rules such as "avoid Fire TV OS"). Both are opt-in. The skill applies only Shared plus the current person's section, and never assumes one person's preference applies to the other.
-- Nothing synchronizes between harnesses or accounts. If you want the same preferences everywhere, keep one file in a private location you both control (not this repo) and point each harness at it.
+- Nothing synchronizes between harnesses or accounts. If you want the same preferences everywhere, keep one file in a private location you control (not this repo) and point each harness at it.
 
 ## What leaves your machine
 

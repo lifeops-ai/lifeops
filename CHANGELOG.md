@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **CI:** GitHub Actions runs `scripts/validate.py` on every push to `main` and every pull request (checkout pinned to a commit, read-only token).
+- **Docs:** wording for a public project: no "the other person", "you both" or "ask the maintainer".
+
 ## 0.5.0 — 2026-12-13
 
 Marketplace 0.5.0 adds the Decisions plugin at 0.1.0. Commerce is unchanged (0.4.1). The repository moved to the `lifeops-ai` organization: install with `lifeops-ai/lifeops` (the old address redirects). The author is now "LifeOps" in every manifest.

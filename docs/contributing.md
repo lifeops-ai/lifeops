@@ -18,7 +18,7 @@
    python3 scripts/smoke.py --harness claude   # optional, uses model calls; see tests/README.md
    ```
 4. **Bump the version** of each plugin you changed, in all four places, kept in lockstep per plugin by the validator: `plugins/<plugin>/.claude-plugin/plugin.json`, `plugins/<plugin>/.codex-plugin/plugin.json`, the plugin's entry in `.claude-plugin/marketplace.json`, and `metadata.version` in each of its `SKILL.md` files. Plugins version independently. Also bump the marketplace `metadata.version` in `.claude-plugin/marketplace.json`. Both harnesses pin the version: without a bump, installed copies do not update.
-5. Add a `CHANGELOG.md` entry. Open a PR for the other person to review.
+5. Add a `CHANGELOG.md` entry. Open a PR. CI runs `scripts/validate.py` on every pull request.
 
 ## Registries
 
