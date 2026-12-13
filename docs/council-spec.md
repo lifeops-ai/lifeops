@@ -28,7 +28,7 @@ Non-goals (not in 0.1.0):
 
 ### Location
 
-Default: `~/.lifeops/decisions/council.json`, beside the `~/.lifeops/` files that Commerce already uses and outside every repository. On first run the skill states the default and asks whether to use another path. If the person picks another path, the skill tells them it will ask for that path in later sessions, unless the harness memory records it. Never write the roster inside the plugin or a Git repository.
+Default: `~/.lifeops/decisions/council/roster.json`. Local data follows the package layout: `~/.lifeops/` is the marketplace (data shared across plugins, such as Commerce's `preferences.md`), `~/.lifeops/<plugin>/` holds data shared by a plugin's skills, and `~/.lifeops/<plugin>/<skill>/` holds one skill's data. All of it is outside every repository. On first run the skill states the default and asks whether to use another path. If the person picks another path, the skill tells them it will ask for that path in later sessions, unless the harness memory records it. Never write the roster inside the plugin or a Git repository.
 
 ### Shape
 
@@ -135,7 +135,7 @@ The labels are mapped back to member names after the recommendation, in a short 
 ### 6. Close
 
 - **Final objection check** (default: offered when the decision is hard to reverse, e.g. a data model, a public API, a vendor or infrastructure choice; the user can always ask for it or skip it). One short round: "Any blocking objection to this decision?"
-- **Decision record**: the question, the decision, rounds held, members and families, every member point with its disposition (adopted / rejected, with the reason / deferred), the evidence used, and any member that failed. For work that ends in a pull request, the record goes in the PR description. Otherwise it goes in the reply, and with consent to a file the user names.
+- **Decision record**: the question, the decision, rounds held, members and families, every member point with its disposition (adopted / rejected, with the reason / deferred), the evidence used, and any member that failed. For work that ends in a pull request, the record goes in the PR description. Otherwise it goes in the reply, and with consent to `~/.lifeops/decisions/council/records/<YYYY-MM-DD>-<slug>.md` or a file the user names.
 
 ## Manual relay (no shell)
 
@@ -180,7 +180,7 @@ Both marketplace catalogs get a `decisions` entry (category Productivity). The p
 
 Live member calls (Codex, agy, Claude as a non-host member) are tested by hand on this machine and recorded in `tests/RESULTS.md`.
 
-## Open questions
+## Decisions taken
 
-1. The final objection check defaults to "offered for decisions that are hard to reverse". Change it to always or never?
-2. The roster default moved from `~/.config/lifeops/council.json` (discussed) to `~/.lifeops/decisions/council.json`, to sit with Commerce's `~/.lifeops/` files. OK?
+- Roster default `~/.lifeops/decisions/council/roster.json` (marketplace/plugin/skill layout); the skill still asks on first run.
+- Final objection check: offered (not run automatically) when the decision is hard to reverse; the user can always ask for it or skip it.
