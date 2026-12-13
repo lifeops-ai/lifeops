@@ -90,6 +90,8 @@ Accounts do not share installs or profiles: each person adds it to their own cla
 plugins/commerce/                    the Commerce plugin (manifests + canonical skill)
 plugins/decisions/                   the Decisions plugin (Council skill)
 docs/                                installation, compatibility, privacy, contributing
+.github/                             CI workflow (validate + package) and Dependabot
+SECURITY.md                          how to report a vulnerability privately
 scripts/validate.py                  structural, secret and privacy checks (stdlib)
 scripts/package.py                   builds the claude.ai upload zips into dist/
 scripts/smoke.py                     behaviour scenarios against an installed harness
@@ -98,4 +100,4 @@ tests/                               behaviour scenarios, fictional fixtures, re
 
 ## Maintenance
 
-Before every commit, run `python3 scripts/validate.py`. For each release, bump the version in every manifest; installed copies do not update until you do. Change the source registries only through reviewed commits. [docs/contributing.md](docs/contributing.md) has the details.
+Before every commit, run `python3 scripts/validate.py`. For each release, bump the version of each plugin you changed (all its manifests and skills) and the marketplace version; installed copies do not update until you do. Report security problems privately, as described in [SECURITY.md](SECURITY.md). Change the source registries only through reviewed commits. [docs/contributing.md](docs/contributing.md) has the details.

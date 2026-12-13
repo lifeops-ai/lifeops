@@ -2,8 +2,9 @@
 
 ## 0.5.1 — 2026-12-13
 
-Repository-only release: no plugin changed (Commerce 0.4.1, Decisions 0.1.0), so installed plugins need no update.
+Repository-only release, and the first under the versioning rule in docs/contributing.md: no plugin changed (Commerce 0.4.1, Decisions 0.1.0), so installed plugins need no update.
 
+- **Docs:** the marketplace versioning rule (minor when a plugin is added or removed, patch otherwise) in docs/contributing.md; README layout and maintenance, the new-plugin checklist and the test table match the current checks.
 - **Security:** SECURITY.md explains how to report a vulnerability privately through GitHub. Dependabot keeps the pinned GitHub Actions current.
 - **Validator:** a missing, malformed or wrongly shaped catalog (wrong types, entries without names, non-UTF-8) is reported instead of crashing; every folder in `plugins/` must be in the catalog with its source pointing to that folder, and symlinked plugin folders are reported (`package.py` zips each real folder).
 - **Docs:** the README explains what Council does, its first run, and example prompts; installation covers Council on claude.ai (manual relay), the other-tools skill links, and the roster; tests/README covers the council scenarios, red/green runs and the Codex no-shell limit.
