@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Security:** SECURITY.md explains how to report a vulnerability privately through GitHub. Dependabot keeps the pinned GitHub Actions current.
+- **Validator:** a missing, malformed or wrongly shaped catalog (wrong types, entries without names, non-UTF-8) is reported instead of crashing; every folder in `plugins/` must be in the catalog with its source pointing to that folder, and symlinked plugin folders are reported (`package.py` zips each real folder).
 - **Docs:** the README explains what Council does, its first run, and example prompts; installation covers Council on claude.ai (manual relay), the other-tools skill links, and the roster; tests/README covers the council scenarios, red/green runs and the Codex no-shell limit.
 - **Packaging:** `scripts/package.py` builds a plugin zip and skill zips for every plugin. It packages only git-tracked files, refuses symlinks and private names (`roster.json`, `records/`, `preferences.md`, `.env`, any case), checks a plain version and unique zip names before writing anything, and writes each zip atomically. CI runs it on every PR.
 - **Validator:** fails when a plugin in the catalog is not installed in README.md or docs/installation.md (whole `name@marketplace` token, marketplace name from the catalog).

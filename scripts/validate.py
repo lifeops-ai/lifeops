@@ -101,18 +101,30 @@ def check_links(md_files):
 
 
 def check_json():
-    problems = []
+    problems = [f"{c}: missing" for c in (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json")
+                if not (ROOT / c).is_file()]
     for jf in ROOT.glob("**/*.json"):
         if ".git" in jf.parts:
             continue
         try:
             json.loads(jf.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as e:
+        except (UnicodeDecodeError, json.JSONDecodeError) as e:
             problems.append(f"{jf.relative_to(ROOT)}: invalid JSON: {e}")
     if problems:
         return problems
-    claude_mp = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
-    codex_mp = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
+    claude_mp = load_catalog(".claude-plugin/marketplace.json")
+    codex_mp = load_catalog(".agents/plugins/marketplace.json")
+    for label, mp, source_ok in ((".claude-plugin/marketplace.json", claude_mp, lambda s, n: s == f"./plugins/{n}"),
+                                 (".agents/plugins/marketplace.json", codex_mp,
+                                  lambda s, n: isinstance(s, dict) and s.get("path") == f"./plugins/{n}")):
+        if mp is None:
+            problems.append(f"{label}: must be an object with a plugins list of objects with string names")
+            continue
+        for e in mp["plugins"]:
+            if not source_ok(e.get("source"), e["name"]):
+                problems.append(f"{label}: {e['name']} source must point to ./plugins/{e['name']}")
+    if problems:
+        return problems
     for key in ("name", "owner", "plugins"):
         if key not in claude_mp:
             problems.append(f".claude-plugin/marketplace.json: missing {key}")
@@ -120,6 +132,11 @@ def check_json():
     codex_names = {p["name"] for p in codex_mp.get("plugins", [])}
     if claude_names != codex_names:
         problems.append(f"marketplaces list different plugins: {claude_names} vs {codex_names}")
+    entries = list((ROOT / "plugins").iterdir()) if (ROOT / "plugins").is_dir() else []
+    problems += [f"plugins/{p.name}: symlink (package.py skips it)" for p in entries if p.is_symlink()]
+    plugin_dirs = {p.name for p in entries if p.is_dir() and not p.is_symlink()}
+    if plugin_dirs != claude_names:  # package.py zips every folder in plugins/, so each must be in the catalog
+        problems.append(f"plugins/ folders and catalog differ: {sorted(plugin_dirs ^ claude_names)}")
     if claude_mp.get("name") != codex_mp.get("name"):
         problems.append("marketplace names differ between Claude and Codex catalogs")
     for entry in claude_mp.get("plugins", []):
@@ -156,6 +173,17 @@ def check_json():
             if key not in entry:
                 problems.append(f"codex marketplace: {entry['name']} missing {key}")
     return problems
+
+
+def load_catalog(rel):
+    """The parsed catalog if it has the expected shape, else None (check_json reports it)."""
+    try:
+        mp = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    ok = isinstance(mp, dict) and isinstance(mp.get("plugins"), list) and all(
+        isinstance(e, dict) and isinstance(e.get("name"), str) for e in mp["plugins"])
+    return mp if ok else None
 
 
 def version_problems(plugin, versions):
@@ -367,20 +395,44 @@ def self_test():
             assert scan("roster.json", "{}")
         finally:
             ROOT = old
+    with tempfile.TemporaryDirectory() as t:  # catalog checks, in a clean tree
+        old, ROOT = ROOT, Path(t)
+        try:
+            claude, codex = Path(t) / ".claude-plugin/marketplace.json", Path(t) / ".agents/plugins/marketplace.json"
+            assert sum(": missing" in p for p in check_json()) == 2
+            for f in (claude, codex):
+                f.parent.mkdir(parents=True)
+            def cats(c, x):
+                claude.write_text(c)
+                codex.write_text(x)
+                return check_json()
+            empty = '{"name": "m", "owner": {}, "plugins": []}'
+            assert cats(empty, empty) == []
+            assert any("invalid JSON" in p for p in cats("{", empty))
+            for bad in ("[]", "null", '{"plugins": null}', '{"plugins": [{}]}'):
+                assert any("must be an object" in p for p in cats(bad, empty)), bad
+            assert any("must point to ./plugins/a" in p for p in cats(
+                '{"name": "m", "owner": {}, "plugins": [{"name": "a", "source": "./other/a"}]}', empty))
+            (Path(t) / "plugins/stray").mkdir(parents=True)
+            assert any("folders and catalog differ" in p for p in cats(empty, empty))
+        finally:
+            ROOT = old
 
 
 def main():
     self_test()
     files = tracked_files()
     md_files = [f for f in files if f.suffix == ".md" and f.is_file()]
-    problems = check_json() + check_links(md_files) + check_registries(ROOT / WORTHWHILE) \
-        + check_secrets_and_privacy(files)
+    problems = check_json() + check_links(md_files) + check_secrets_and_privacy(files)
+    if (ROOT / WORTHWHILE).is_dir():  # if it is gone, check_json reports the catalog mismatch
+        problems += check_registries(ROOT / WORTHWHILE)
     for md in sorted(ROOT.glob("plugins/*/skills/*/SKILL.md")):  # every skill: routing; CONTRACT adds rule phrases
         rel = md.parent.relative_to(ROOT).as_posix()
         problems += check_skill_contract(md.parent, CONTRACT.get(rel, {}))
-    catalog = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
-    docs = {d: (ROOT / d).read_text(encoding="utf-8") if (ROOT / d).is_file() else "" for d in ("README.md", "docs/installation.md")}
-    problems += check_docs_cover([p.get("name") for p in catalog.get("plugins") or []], docs, catalog.get("name", ""))
+    catalog = load_catalog(".claude-plugin/marketplace.json")  # None: check_json has already reported it
+    if catalog and isinstance(catalog.get("name"), str):
+        docs = {d: (ROOT / d).read_text(encoding="utf-8") if (ROOT / d).is_file() else "" for d in ("README.md", "docs/installation.md")}
+        problems += check_docs_cover([p["name"] for p in catalog["plugins"]], docs, catalog["name"])
     for sf in sorted(ROOT.glob("tests/*scenarios.json")):
         problems += check_scenarios(json.loads(sf.read_text()), ROOT / "tests/fixtures", sf.name)
     for p in problems:
