@@ -22,7 +22,7 @@ Use no model flag: each CLI's default is the vendor's current flagship. Set effo
 |---|---|---|---|
 | Claude Code `claude` | anthropic | `claude auth status`: read only the `loggedIn` field | `claude -p --strict-mcp-config --tools Read,Grep,Glob` |
 | Codex `codex` | openai | `codex login status` | `codex exec --skip-git-repo-check -s read-only -c model_reasoning_effort="high" -` |
-| Antigravity `agy` | google | none: "installed, login not checked"; offer one test prompt (costs one model call) | `agy -p "<brief>" --mode plan --effort high --output-format json --print-timeout 540s` (brief as an argument; `input: "arg"`) |
+| Antigravity `agy` | google | none: "installed, login not checked"; offer one test prompt (costs one model call) | `agy -p "<brief>" --mode plan --disable-slash-commands --effort high --output-format json --print-timeout 540s` (brief as an argument; `input: "arg"`) |
 | Gemini CLI `gemini` | google | none known: "not checked" | from the vendor docs; must be read-only |
 | Others (OpenCode, Cursor, Copilot…) | per model | vendor status command, else "not checked" | from the vendor docs; must be read-only |
 

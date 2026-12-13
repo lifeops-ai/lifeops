@@ -264,9 +264,9 @@ CONTRACT = {WORTHWHILE: {
                  "Manual relay", "fourth round", "final objection check", "fresh helper",
                  "Nothing after that question", "never \"all members agree\""),
     "references/roster.md": ("Always ask", "two different families", "Never print account names", "never read credential files", "ask whether to change it",
-                             "Failed calls", "empty answer", "parallel: false", "Never use `--dangerously-skip-permissions`",
+                             "Failed calls", "empty answer", "--disable-slash-commands", "parallel: false", "Never use `--dangerously-skip-permissions`",
                              "never in the plugin"),
-    "references/rounds.md": ("Answer independently", "You are read-only", "Strongest objection",
+    "references/rounds.md": ("do not start a council of your own", "Answer independently", "You are read-only", "Strongest objection",
                              "do not restart from the original question", "Disposition"),
 }}
 

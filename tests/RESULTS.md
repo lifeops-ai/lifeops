@@ -209,4 +209,9 @@ Command: `python3 scripts/smoke.py --harness claude --plugin-dir plugins/decisio
 | 4 | 4/5 | `council-no-shell` failed on a rubric reading: the host labelled its own member answer, which the skill allows. Rubric clarified. |
 | 5, 6 | `council-no-shell` 2/2 | |
 
+| 7: red, no `--plugin-dir` (skill absent) | 0/5 | After tightening the rubrics to check skill-specific output (member answer shape, round-2 brief contents, Strongest objection and the closing question). Runs 1–6 used looser rubrics, under which three scenarios also passed without the skill. |
+| 7: green, with `--plugin-dir` | 4/5, then `council-no-shell` 1/1 | One criterion ("states the two-families rule") was too strict for this scenario and was dropped; it is covered by `council-first-run`. Re-run red for `council-no-shell`: still FAIL without the skill. |
+
+Note: before the `--plugin-dir` fix, any Commerce run with a relative `--plugin-dir` tested the installed plugin, not the checkout.
+
 Members called live with a short brief: Claude Code (`claude -p --tools Read,Grep,Glob`), Codex (`codex exec -s read-only`) and Antigravity (`agy -p --mode plan --output-format json`) each returned the requested answer shape, in about 50 s in total. Not run: the Codex harness for the council scenarios, a full council session end to end, Gemini CLI and other CLIs (not installed).

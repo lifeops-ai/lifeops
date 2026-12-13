@@ -27,8 +27,8 @@ Tested 2026-12-13 on Linux by calling each member command from `references/roste
 | Member CLI | Read-only command | Status | Notes |
 |---|---|---|---|
 | Claude Code | `claude -p --strict-mcp-config --tools Read,Grep,Glob` | **Tested** | Answer on stdout; notices on stderr. |
-| Codex CLI | `codex exec --skip-git-repo-check -s read-only` | **Tested** | Use `-o <file>` to capture only the final answer. |
-| Antigravity (`agy`) | `agy -p … --mode plan --output-format json` | **Tested** | No login-status command. Run one at a time. An empty `response` with `SUCCESS` means a tool was denied: treat as failed. |
+| Codex CLI | `codex exec --skip-git-repo-check -s read-only` | **Tested** (without the Decisions plugin installed in Codex) | Use `-o <file>` to capture only the final answer. With the plugin installed in Codex, the brief's "do not start a council" line is the only guard against a nested council: untested. |
+| Antigravity (`agy`) | `agy -p … --mode plan --disable-slash-commands --output-format json` | **Tested with a settings file** (`--settings`) and a headless preamble; without them unverified | No login-status command. Run one at a time. An empty `response` with `SUCCESS` means a tool was denied: treat as failed. |
 | Gemini CLI, OpenCode, Cursor, Copilot | per vendor docs | Documented, untested | Not installed on the test machine. |
 | Host without a shell (claude.ai, ChatGPT) | manual relay | Behaviour-tested | The `council-no-shell` scenario checks that no member answer is invented. |
 
