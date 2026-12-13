@@ -9,7 +9,7 @@ LifeOps is a marketplace of AI agent plugins for everyday life. It works with Cl
 | **Commerce** (`commerce`) | Make every purchase count. | **Worthwhile** (`worthwhile`): research thoroughly, choose wisely, buy better. |
 | **Decisions** (`decisions`) | Several minds, one decision. | **Council** (`council`): put any question to AI models from different providers; the host recommends, you decide. See [plugins/decisions](plugins/decisions/README.md). |
 
-Marketplace **0.5.0**: Commerce 0.4.1, Decisions 0.1.0. See [CHANGELOG.md](CHANGELOG.md) and the [test results](tests/RESULTS.md).
+Marketplace **0.5.1**: Commerce 0.4.1, Decisions 0.1.0. See [CHANGELOG.md](CHANGELOG.md) and the [test results](tests/RESULTS.md).
 
 ## What Worthwhile does
 

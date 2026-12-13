@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.5.1 — 2026-12-13
+
+Repository-only release: no plugin changed (Commerce 0.4.1, Decisions 0.1.0), so installed plugins need no update.
 
 - **Security:** SECURITY.md explains how to report a vulnerability privately through GitHub. Dependabot keeps the pinned GitHub Actions current.
 - **Validator:** a missing, malformed or wrongly shaped catalog (wrong types, entries without names, non-UTF-8) is reported instead of crashing; every folder in `plugins/` must be in the catalog with its source pointing to that folder, and symlinked plugin folders are reported (`package.py` zips each real folder).
