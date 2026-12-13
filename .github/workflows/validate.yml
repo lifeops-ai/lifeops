@@ -20,3 +20,5 @@ jobs:
           persist-credentials: false
       - name: Structural checks (stdlib only)
         run: python3 scripts/validate.py
+      - name: Package archives (refuses private files and symlinks)
+        run: python3 scripts/package.py

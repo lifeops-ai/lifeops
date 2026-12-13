@@ -14,4 +14,16 @@ LLM grading is non-deterministic. If a scenario fails, rerun with `--only <id> -
 
 The runner uses your user-level harness configuration (installed plugins, hooks, output style), so results reflect that setup, not a pristine install.
 
+## Council scenarios
+
+`tests/council-scenarios.json` holds the Decisions plugin's scenarios. Run them against a checkout with:
+
+```bash
+python3 scripts/smoke.py --harness claude --plugin-dir plugins/decisions --scenarios tests/council-scenarios.json
+```
+
+- **Red, then green.** Every scenario must fail with the skill absent (leave out `--plugin-dir` and do not install the plugin) and pass with it. A scenario that passes without the skill tests the base model, not the skill: tighten its rubric.
+- **No shell in the runner,** so no member is really called. The scenarios check the rules that matter most then: never inventing a member's answer, the manual relay, the chair's recommendation format, injection in member answers, a single-family roster and a failed member. Live member calls are checked by hand and recorded in `RESULTS.md`.
+- **Codex as host:** Codex loads a skill by reading its files with shell commands, so scenarios that tell it "you have no shell" keep it from loading the skill at all. Under `--harness codex` those scenarios test the base model. Check Codex hosting with a real session instead.
+
 `fixtures/` holds fictional test data (a malicious review page and a fictional household profile).
