@@ -20,6 +20,18 @@ Last verified: **2026-12-07**. "Tested" means exercised on this machine (Linux, 
 | RTINGS / Keepa MCP (optional) | Local stdio MCP, version-pinned (see installation.md) | Documented, untested | Third-party; Keepa needs a paid API key. Read-only use only. Not reachable from cloud clients. |
 | Firecrawl MCP (optional) | Hosted HTTP MCP or npx | Documented, untested | No key used during implementation. Local MCP is not reachable from cloud clients. |
 
+## Council members (Decisions plugin)
+
+Tested 2026-12-13 on Linux by calling each member command from `references/roster.md` with a short brief.
+
+| Member CLI | Read-only command | Status | Notes |
+|---|---|---|---|
+| Claude Code | `claude -p --strict-mcp-config --tools Read,Grep,Glob` | **Tested** | Answer on stdout; notices on stderr. |
+| Codex CLI | `codex exec --skip-git-repo-check -s read-only` | **Tested** | Use `-o <file>` to capture only the final answer. |
+| Antigravity (`agy`) | `agy -p … --mode plan --output-format json` | **Tested** | No login-status command. Run one at a time. An empty `response` with `SUCCESS` means a tool was denied: treat as failed. |
+| Gemini CLI, OpenCode, Cursor, Copilot | per vendor docs | Documented, untested | Not installed on the test machine. |
+| Host without a shell (claude.ai, ChatGPT) | manual relay | Behaviour-tested | The `council-no-shell` scenario checks that no member answer is invented. |
+
 Cross-device and cross-account sync is **not** provided by anything here: each person installs in each harness and each cloud account they use. Preferences and purchase records do not sync between harnesses.
 
 ## Private GitHub marketplace

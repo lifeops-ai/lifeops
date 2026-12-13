@@ -5,6 +5,7 @@ Usage:
   python3 scripts/smoke.py --harness claude [--only id,id] [--out results.json]
   python3 scripts/smoke.py --harness codex
   python3 scripts/smoke.py --harness claude --plugin-dir plugins/commerce   # test a checkout
+  python3 scripts/smoke.py --harness claude --plugin-dir plugins/decisions --scenarios tests/council-scenarios.json
 
 Requires the commerce plugin installed in that harness (see docs/installation.md).
 The run has NO web tools, so it tests routing and rules, not live research quality.
@@ -77,9 +78,12 @@ def main():
     ap.add_argument("--harness", choices=["claude", "codex"], default="claude")
     ap.add_argument("--only", default="")
     ap.add_argument("--out")
+    ap.add_argument("--scenarios", default="tests/scenarios.json", help="scenario file, relative to the repo root")
     ap.add_argument("--plugin-dir", help="Claude only: load this plugin directory (disable the installed copy first)")
     args = ap.parse_args()
-    scenarios = json.loads((ROOT / "tests/scenarios.json").read_text())
+    if args.plugin_dir:  # each scenario runs in a temp cwd, so a relative path would not resolve there
+        args.plugin_dir = str(Path(args.plugin_dir).resolve())
+    scenarios = json.loads((ROOT / args.scenarios).read_text())
     if args.only:
         wanted = set(args.only.split(","))
         scenarios = [s for s in scenarios if s["id"] in wanted]

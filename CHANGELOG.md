@@ -1,5 +1,12 @@
 # Changelog
 
+## Marketplace 0.5.0: Decisions 0.1.0 — 2026-12-13
+
+- **New plugin, Decisions, with the Council skill.** Put any question (design, architecture, implementation, review or a plain question) to AI models from different providers that you are logged in to. The host chairs: members answer independently and read-only, the chair makes one recommendation with the strongest objection and what would change it, and you agree, disagree or modify until you decide. Ends with a decision record. First run detects available CLIs and saves a roster (default `~/.lifeops/decisions/council/roster.json`, asked). Manual relay when no shell is available. Spec: [docs/council-spec.md](docs/council-spec.md).
+- **Validator:** plugins now version independently (the version lockstep is per plugin); rule checks run for every skill in `CONTRACT`; tracked files with home-directory paths fail (public repo).
+- **Smoke runner:** `--scenarios <file>`; council scenarios in `tests/council-scenarios.json`.
+- Commerce is unchanged (0.4.1).
+
 ## 0.4.1 — 2026-12-08
 
 - **Tests:** the smoke runner supports multi-turn scenarios (`turns`), resuming the same session in Claude Code and Codex, stops on a failed turn, validates `turns`, and saves the transcript; new `cart-followup` scenario checks that a second cart is compared with the first. Runs are now truly tool-free: the user's MCP servers are switched off (`--strict-mcp-config` for Claude, `mcp_servers.<name>.enabled=false` for Codex). Earlier results ran with them visible (they were not used for retrieval, but they changed answers).

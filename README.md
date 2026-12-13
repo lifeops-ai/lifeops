@@ -7,6 +7,7 @@ LifeOps is a household marketplace of AI agent plugins. It works with Claude Cod
 | Plugin | Tagline | Skills |
 |---|---|---|
 | **Commerce** (`commerce`) | Make every purchase count. | **Worthwhile** (`worthwhile`): research thoroughly, choose wisely, buy better. |
+| **Decisions** (`decisions`) | Several minds, one decision. | **Council** (`council`): put any question to AI models from different providers; the host recommends, you decide. See [plugins/decisions](plugins/decisions/README.md). |
 
 Version **0.4.1**. See [CHANGELOG.md](CHANGELOG.md) and the [test results](tests/RESULTS.md).
 
@@ -32,6 +33,7 @@ Claude Code:
 ```bash
 claude plugin marketplace add karthicraghupathi/lifeops
 claude plugin install commerce@lifeops
+claude plugin install decisions@lifeops   # optional: the Council skill
 ```
 
 Codex:
@@ -39,6 +41,7 @@ Codex:
 ```bash
 codex plugin marketplace add karthicraghupathi/lifeops
 codex plugin add commerce@lifeops
+codex plugin add decisions@lifeops        # optional: the Council skill
 ```
 
 If you install from a **private** fork, set up Git access first (SSH or a credential helper), or use the SSH URL form with Codex (`git@github.com:OWNER/lifeops.git`); see [docs/installation.md](docs/installation.md).
@@ -69,6 +72,7 @@ Accounts do not share installs or profiles: each person adds it to their own cla
 .agents/plugins/marketplace.json     Codex catalog
 .claude-plugin/marketplace.json      Claude Code catalog (Codex can also read it)
 plugins/commerce/                    the Commerce plugin (manifests + canonical skill)
+plugins/decisions/                   the Decisions plugin (Council skill)
 docs/                                installation, compatibility, privacy, contributing
 scripts/validate.py                  structural, secret and privacy checks (stdlib)
 scripts/package.py                   builds the claude.ai upload zips into dist/

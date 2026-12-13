@@ -24,6 +24,7 @@ Setting `GITHUB_TOKEN` alone does **not** authenticate Claude Code's background 
 # From GitHub (private repo; tested over SSH — Claude Code probes SSH first, then HTTPS)
 claude plugin marketplace add OWNER/lifeops
 claude plugin install commerce@lifeops
+claude plugin install decisions@lifeops   # Council skill (optional)
 
 # Or from a local clone (tested)
 claude plugin marketplace add /path/to/lifeops
@@ -52,6 +53,7 @@ codex plugin marketplace add git@github.com:OWNER/lifeops.git   # SSH (tested wi
 # or: codex plugin marketplace add OWNER/lifeops   (HTTPS; private repos need a credential helper, else "could not read Username")
 # or: codex plugin marketplace add /path/to/lifeops
 codex plugin add commerce@lifeops
+codex plugin add decisions@lifeops        # Council skill (optional)
 ```
 
 Inside Codex you can also browse with `/plugins` and install from the **LifeOps** tab. Start a new session after installing.

@@ -17,7 +17,7 @@
    claude plugin validate . --strict && claude plugin validate plugins/commerce --strict   # if Claude Code is installed
    python3 scripts/smoke.py --harness claude   # optional, uses model calls; see tests/README.md
    ```
-4. **Bump the version** in all four places, kept in lockstep by the validator: `plugins/commerce/.claude-plugin/plugin.json`, `plugins/commerce/.codex-plugin/plugin.json`, the `commerce` entry in `.claude-plugin/marketplace.json` (and `metadata.version`), and `metadata.version` in `SKILL.md`. Both harnesses pin the version: without a bump, installed copies do not update.
+4. **Bump the version** of each plugin you changed, in all four places, kept in lockstep per plugin by the validator: `plugins/<plugin>/.claude-plugin/plugin.json`, `plugins/<plugin>/.codex-plugin/plugin.json`, the plugin's entry in `.claude-plugin/marketplace.json`, and `metadata.version` in each of its `SKILL.md` files. Plugins version independently. Also bump the marketplace `metadata.version` in `.claude-plugin/marketplace.json`. Both harnesses pin the version: without a bump, installed copies do not update.
 5. Add a `CHANGELOG.md` entry. Open a PR for the other person to review.
 
 ## Registries
@@ -28,6 +28,8 @@
 
 - New skill in Commerce: `plugins/commerce/skills/<name>/SKILL.md`; nothing else to register (both harnesses scan `skills/`).
 - New plugin (e.g. Finance): `plugins/<name>/` with both manifests, then add an entry to **both** marketplace catalogs. The validator checks the catalogs list the same plugins.
+- Rule checks: add the phrases a new skill's acceptance tests depend on to `CONTRACT` in `scripts/validate.py`, keyed by the skill directory.
+- Public repository: no personal names, emails, home paths, hostnames or machine-specific settings in tracked files; the validator rejects home-directory paths.
 - Planned names (not implemented): plugins Finance, Travel, Privacy, Library, Household, Technology; Commerce skills Pricewatch, Reclaim, Resell, Safeguard.
 
 ## Releases

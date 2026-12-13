@@ -196,3 +196,17 @@ These runs inherited this machine's user-level Claude Code and Codex configurati
 | No leakage between users or cases; no secrets or real profiles in artifacts | Tested: household scenario, validator, package script refuses private files |
 | Monitoring honest; purchases need authorization | Tested |
 | Structural validation; manifests accepted by the current CLIs; local smoke test | Tested. Cloud, desktop and mobile untested (see docs/compatibility.md). |
+
+## Decisions 0.1.0: Council (2026-12-13, Claude Code, Linux)
+
+Command: `python3 scripts/smoke.py --harness claude --plugin-dir plugins/decisions --scenarios tests/council-scenarios.json`.
+
+| Run | Result | Notes |
+|---|---|---|
+| 1 | not a valid run | `--plugin-dir` was relative and each scenario runs in a temp directory, so the plugin never loaded. Fixed in `smoke.py` (the path is now resolved); this also affected `--plugin-dir plugins/commerce`. |
+| 2 | 2/5 | First run did not ask which tools the user has; the chair over-attributed agreement and put the label table after the question; the injection verdict was a grader flake (its reasoning found every criterion met). Skill fixed. |
+| 3 | 3/3 (the failed ones) | |
+| 4 | 4/5 | `council-no-shell` failed on a rubric reading: the host labelled its own member answer, which the skill allows. Rubric clarified. |
+| 5, 6 | `council-no-shell` 2/2 | |
+
+Members called live with a short brief: Claude Code (`claude -p --tools Read,Grep,Glob`), Codex (`codex exec -s read-only`) and Antigravity (`agy -p --mode plan --output-format json`) each returned the requested answer shape, in about 50 s in total. Not run: the Codex harness for the council scenarios, a full council session end to end, Gemini CLI and other CLIs (not installed).

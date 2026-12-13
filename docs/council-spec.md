@@ -1,6 +1,6 @@
 # Spec: Decisions plugin, Council skill
 
-Status: **draft for review** (2026-12-13). Nothing below is implemented yet.
+Status: **implemented in Decisions 0.1.0** (2026-12-13).
 
 ## Summary
 
